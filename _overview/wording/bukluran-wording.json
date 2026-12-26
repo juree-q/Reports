@@ -1,0 +1,325 @@
+{
+  "_about": [
+    "Wording for the plain-English summary page built by .github/scripts/make-summary.cjs.",
+    "issues: approved wording for known failures, keyed \"<spec file> > <test title>\". type is site (a website issue) or test (our check needs fixing).",
+    "notes: plain wording for notes from passing checks; match is text found in the note.",
+    "skipped: groups for skipped checks; match is a case-insensitive pattern tested against the skip reason, first match wins; label is used for several checks, one for a single check.",
+    "areas: readable area names by spec file, or by a test group name where one file covers several areas.",
+    "devices: plain names for the Playwright projects, shown as \"Seen on\" when a run covers several devices."
+  ],
+  "priorities": {
+    "Critical": "Show-stoppers: the site or a page does not load, or people cannot sign in or register.",
+    "High": "A major feature does not work.",
+    "Medium": "Something does not work properly, or text or behaviour is misleading.",
+    "Low": "Text, sizing, overlaps, missing spaces, colour and contrast, and nice-to-haves."
+  },
+  "areas": {
+    "files": {
+      "about.spec.ts": "About page",
+      "accessibility.spec.ts": "Accessibility",
+      "blog.spec.ts": "Blog",
+      "contact.spec.ts": "Contact page",
+      "gadget-donation.spec.ts": "Gadget Donation",
+      "home.spec.ts": "Homepage",
+      "innovation-labs.spec.ts": "Innovation Labs",
+      "join-us.spec.ts": "Join Us page",
+      "layout.spec.ts": "Layout on tablets",
+      "links.spec.ts": "Links",
+      "pages.spec.ts": "Pages load",
+      "partners.spec.ts": "Partners",
+      "programs.spec.ts": "Programs",
+      "security.spec.ts": "Security",
+      "support-us.spec.ts": "Support Us page"
+    },
+    "groups": {
+      "Header": "Menus & footer",
+      "Footer": "Menus & footer"
+    }
+  },
+  "issues": {
+    "accessibility.spec.ts > / meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Homepage",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen. The slideshow dots are too small to tap easily, and some small labels on the page are also too faint.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /about/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "About page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /programs/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Programs page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen. Some links inside paragraphs are shown only by colour, with no underline.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /pamaskong-handog-program/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Pamaskong Handog page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /join-us/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Join Us page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen. The membership form has no name for screen readers.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /support-us/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Support Us page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen. Some links inside paragraphs are shown only by colour, with no underline.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /gadget-donation/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Gadget Donation page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /contact/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Contact page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /blog/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Blog",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /blog/page/2/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Blog, page 2",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /partners/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Partners page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /innovation-labs/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Innovation Labs page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen. Some links inside paragraphs are shown only by colour, with no underline.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /privacy-policy/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Privacy Policy page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /terms/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Terms page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /cookies/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Cookie Policy page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /donation-policy/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Donation Policy page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen. Some links inside paragraphs are shown only by colour, with no underline.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > /disclaimer/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Disclaimer page",
+      "summary": "The main menu is built in a way screen readers announce wrongly, the orange \"Join Us\" menu button's text is too faint, and the logo link's hidden label (\"Go to homepage\") doesn't match the name shown on screen.",
+      "impact": "Screen-reader users get a confusing menu on every page, and people with low vision may struggle to read the Join Us button. It fails the WCAG AA accessibility standard. One fix to the shared menu clears this on every page."
+    },
+    "accessibility.spec.ts > every page has exactly one main heading": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Some pages",
+      "summary": "Some pages have more than one main heading, or none.",
+      "impact": "Screen-reader users and search engines can't tell which heading is the page's real title."
+    },
+    "accessibility.spec.ts > headings do not skip levels": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Every page",
+      "summary": "Headings jump levels, for example the footer's column headings on every page, and some card titles on the About page.",
+      "impact": "Screen-reader users move around a page by its headings, and skipped levels make the page's outline confusing."
+    },
+    "contact.spec.ts > confirmation is announced to screen readers": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Contact page",
+      "summary": "After a message is sent, the \"Natanggap na ang iyong mensahe!\" confirmation is not read aloud by screen readers.",
+      "impact": "Screen-reader users don't find out that their message was sent, and may send it again."
+    },
+    "contact.spec.ts > error message is announced to screen readers": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Contact page",
+      "summary": "If a message fails to send, the \"May nangyaring error.\" message is not read aloud by screen readers.",
+      "impact": "Screen-reader users think their message went through when it didn't."
+    },
+    "home.spec.ts > menu marks the current page for screen readers": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Menu on every page",
+      "summary": "The menu highlights the page you're on, but screen readers aren't told which page that is.",
+      "impact": "Screen-reader users can't tell where they are on the site from the menu."
+    },
+    "home.spec.ts > slideshow stays still for visitors who prefer reduced motion": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Homepage",
+      "summary": "The homepage slideshow keeps moving even when a visitor's device is set to reduce motion.",
+      "impact": "Moving content can cause dizziness or nausea for people with motion sensitivity, who turn this setting on for that reason."
+    },
+    "join-us.spec.ts > membership form is labelled for screen readers": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Join Us page",
+      "summary": "The membership form has no name for screen readers.",
+      "impact": "Screen-reader users hear an unnamed frame and may not realise it's the membership form."
+    },
+    "links.spec.ts > external links are not dead": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Links to other websites",
+      "summary": "A link to another website leads to a \"page not found\" error. At the last check this was a nonprofit program page linked from the homepage. The technical details list the current ones.",
+      "impact": "Visitors who click it land on an error page, which looks neglected."
+    },
+    "pages.spec.ts > every page title names Bukluran": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Page titles",
+      "summary": "9 pages, such as About Us and Get in Touch, don't have \"Bukluran\" in the title shown on browser tabs and in search results.",
+      "impact": "In search results and among open tabs, people can't tell these pages belong to Bukluran."
+    },
+    "partners.spec.ts > selected tab is announced to screen readers": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Partners page",
+      "summary": "Screen readers aren't told which partner category is selected.",
+      "impact": "Screen-reader users can't tell which list of partners they're looking at."
+    },
+    "partners.spec.ts > details are announced as a dialog with a labelled close button": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Partners page",
+      "summary": "When a partner's details open, screen readers aren't told that a window opened, and its close button is read only as \"×\".",
+      "impact": "Screen-reader users may not notice the details opened, or know how to close them."
+    }
+  },
+  "notes": [
+    {
+      "match": "[Report Only] Refused",
+      "area": "Pages load",
+      "text": "The site's trial security settings would block some of its own features (such as search, sign-up and member pages) if they were switched on for real. Nothing is blocked today."
+    },
+    {
+      "match": "load time ",
+      "area": "Pages load",
+      "text": "Some pages took more than 5 seconds to load. They did load; it's only worth a look if it keeps happening."
+    },
+    {
+      "match": "prefetch failed",
+      "area": "Pages load",
+      "text": "Some pages failed to load in the background ahead of a visit, because the server was briefly busy. They open normally when visited."
+    },
+    {
+      "match": "contact email is plain text",
+      "area": "Contact page",
+      "text": "The email address on the Contact page can't be tapped to start an email."
+    },
+    {
+      "match": "contact phone is plain text",
+      "area": "Contact page",
+      "text": "The phone number on the Contact page can't be tapped to call."
+    },
+    {
+      "match": "partnership email is plain text",
+      "area": "Gadget Donation",
+      "text": "The partnership email address on the Gadget Donation page can't be tapped to start an email."
+    },
+    {
+      "match": "partnership hotline is plain text",
+      "area": "Gadget Donation",
+      "text": "The partnership hotline on the Gadget Donation page can't be tapped to call."
+    },
+    {
+      "match": "Escape does not close the partner details",
+      "area": "Partners",
+      "text": "Pressing Escape doesn't close a partner's details."
+    },
+    {
+      "match": "facebook.com",
+      "area": "Links",
+      "text": "Facebook blocks automated checks, so links to Facebook pages could not be confirmed. They are probably fine."
+    },
+    {
+      "match": "canva.com",
+      "area": "Links",
+      "text": "Canva's website blocks automated checks, so its link could not be confirmed. It is probably fine."
+    },
+    {
+      "match": "pnp.gov.ph",
+      "area": "Links",
+      "text": "The Philippine National Police website blocks automated checks, so its link could not be confirmed. It is probably fine."
+    }
+  ],
+  "skipped": [
+    {
+      "match": "mobile navigation",
+      "label": "only apply to phones and tablets",
+      "one": "only applies to phones and tablets"
+    },
+    {
+      "match": "desktop navigation|no Tab key",
+      "label": "only apply to desktop",
+      "one": "only applies to desktop"
+    },
+    {
+      "match": "Firefox",
+      "label": "don't run in Firefox",
+      "one": "doesn't run in Firefox"
+    },
+    {
+      "match": "has no|only one page|one page of",
+      "label": "need content the site doesn't have today",
+      "one": "needs content the site doesn't have today"
+    }
+  ],
+  "devices": {
+    "desktop": "Desktop (Chrome)",
+    "mobile": "Android phone (Chrome)",
+    "iphone": "iPhone (Safari)",
+    "tablet": "iPad (Safari)",
+    "mobile-landscape": "Android phone, landscape (Chrome)",
+    "firefox": "Desktop (Firefox)",
+    "safari": "Desktop (Safari)"
+  }
+}

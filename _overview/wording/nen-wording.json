@@ -1,0 +1,519 @@
+{
+  "_about": [
+    "Wording for the plain-English summary page built by .github/scripts/make-summary.cjs.",
+    "issues: approved wording for known failures, keyed \"<spec file> > <test title>\". type is site (a website issue) or test (our check needs fixing).",
+    "notes: plain wording for notes from passing checks; match is text found in the note.",
+    "skipped: groups for skipped checks; match is a case-insensitive pattern tested against the skip reason, first match wins; label is used for several checks, one for a single check.",
+    "areas: readable area names by spec file, or by a test group name where one file covers several areas.",
+    "devices: plain names for the Playwright projects, shown as \"Seen on\" when a run covers several devices."
+  ],
+  "priorities": {
+    "Critical": "Show-stoppers: the site or a page does not load, or people cannot sign in or register.",
+    "High": "A major feature does not work.",
+    "Medium": "Something does not work properly, or text or behaviour is misleading.",
+    "Low": "Text, sizing, overlaps, missing spaces, colour and contrast, and nice-to-haves."
+  },
+  "areas": {
+    "files": {
+      "accessibility.spec.ts": "Accessibility",
+      "consent.spec.ts": "Cookie consent",
+      "contact.spec.ts": "Contact",
+      "events.spec.ts": "Events",
+      "internships.spec.ts": "Internships",
+      "knowledge-hub.spec.ts": "Knowledge Hub",
+      "layout.spec.ts": "Layout on tablets",
+      "links.spec.ts": "Links",
+      "navigation.spec.ts": "Menus, footer & theme",
+      "newsletter.spec.ts": "Newsletter",
+      "pages.spec.ts": "Pages load",
+      "press-releases.spec.ts": "Press releases",
+      "search.spec.ts": "Search",
+      "security.spec.ts": "Security",
+      "account.spec.ts": "Sign in & sign-up",
+      "signup-email.spec.ts": "Sign in & sign-up",
+      "member.spec.ts": "Sign in & sign-up",
+      "landing-pages.spec.ts": "Page features",
+      "seo.spec.ts": "Search engines & feeds"
+    },
+    "groups": {}
+  },
+  "issues": {
+    "accessibility.spec.ts > / meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Homepage",
+      "summary": "The scrolling strip of partner logos repeats itself in a copy that is hidden from screen readers, but keyboard users can still tab into the hidden copy.",
+      "impact": "Keyboard users land on links they cannot see and that screen readers do not announce, which is confusing. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /strategic-communications/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Strategic Communications page",
+      "summary": "The scrolling strip of partner logos repeats itself in a copy that is hidden from screen readers, but keyboard users can still tab into the hidden copy. On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "Keyboard users land on links they cannot see and that screen readers do not announce, which is confusing. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /technology/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Technology page",
+      "summary": "The scrolling strip of partner logos repeats itself in a copy that is hidden from screen readers, but keyboard users can still tab into the hidden copy. On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "Keyboard users land on links they cannot see and that screen readers do not announce, which is confusing. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /strategic-communications/what-we-do/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "What We Do page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /strategic-communications/pricing/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Pricing page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /strategic-communications/sample-report/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Sample Report page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /publish-plus/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Publish+ page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /for-journalists/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "For Journalists page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /about/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "About page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /about/team/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Team page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /about/our-network/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Our Network page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /knowledge-hub/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Knowledge Hub",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /knowledge-hub/section/industry-insights/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Industry Insights page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /knowledge-hub/section/guides/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Guides page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /knowledge-hub/section/case-studies/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Case Studies page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /contact/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Contact page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /internships/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Internships page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /privacy/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Privacy page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /terms/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Terms page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /press-releases/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Press Releases page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /press-releases/page/2/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Press Releases, page 2",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /media-platform/events/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Events page",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /contact/form/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Contact form",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /press-releases/archive/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Press Releases archive",
+      "summary": "On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with larger fingers or shaky hands may tap the wrong thing. It fails the WCAG 2.2 AA accessibility standard. The button was made larger on most pages, but not on this one."
+    },
+    "accessibility.spec.ts > /tag/philippines/ meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Topic pages (such as Philippines)",
+      "summary": "The current page number at the bottom of the list is pink on red and too faint to read easily. On phones, the small button that hides the chat assistant is too small to tap easily.",
+      "impact": "People with low vision may not see which page they are on. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > headings do not skip levels": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Strategic Communications, Press Releases page 2, topic pages and Team page",
+      "summary": "Some headings skip a level (for example, jumping from a main heading straight to a sub-sub-heading).",
+      "impact": "Screen-reader users who jump between headings may think part of the page is missing. Visitors who can see the page are not affected."
+    },
+    "accessibility.spec.ts > /strategic-communications/pricing/ can be used with the keyboard and shows where focus is": {
+      "type": "site",
+      "severity": "Low",
+      "summary": "The three figures near the top (\"releases published\", \"countries covered\", \"partner organizations\") are links, but they show no outline when you move to them with the Tab key.",
+      "impact": "Keyboard users lose track of where they are on the page. It fails the WCAG AA accessibility standard.",
+      "page": "Pricing page"
+    },
+    "accessibility.spec.ts > /for-journalists/ can be used with the keyboard and shows where focus is": {
+      "type": "site",
+      "severity": "Low",
+      "summary": "The three figures near the top (\"releases published\", \"countries covered\", \"partner organizations\") are links, but they show no outline when you move to them with the Tab key.",
+      "impact": "Keyboard users lose track of where they are on the page. It fails the WCAG AA accessibility standard.",
+      "page": "For Journalists page"
+    },
+    "links.spec.ts > external links are not dead": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Homepage, Our Network and Contact pages",
+      "summary": "The Philippine Design Fest link (on the Homepage and Our Network page) goes to a page that no longer exists. The LinkedIn link on the Contact page points to \"nen-digital\", a LinkedIn page that does not exist; other pages use \"nendigital\", which works.",
+      "impact": "Visitors who click these links reach an error page instead of the partner or NEN Digital's LinkedIn."
+    },
+    "navigation.spec.ts > / Escape closes an open submenu": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Main menu (most pages)",
+      "summary": "Pressing Escape does not close an open menu dropdown, such as Services.",
+      "impact": "Keyboard users have to move away from the menu to close it, and it can cover the page meanwhile."
+    },
+    "navigation.spec.ts > /media-platform/events/ Escape closes an open submenu": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Main menu (Events, Contact form and Internships pages)",
+      "summary": "Pressing Escape does not close an open menu dropdown, such as Services.",
+      "impact": "Keyboard users have to move away from the menu to close it, and it can cover the page meanwhile."
+    },
+    "navigation.spec.ts > /media-platform/events/ submenu buttons tell screen readers whether the submenu is open": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Main menu (Events, Contact form and Internships pages)",
+      "summary": "When a menu dropdown opens, its button still tells screen readers it is closed.",
+      "impact": "Screen-reader users are told the menu is closed when it is open, which is misleading."
+    },
+    "pages.spec.ts > every page title names NEN Digital": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Publish+ page",
+      "summary": "The browser tab and search results show just \"Publish +\", without \"NEN Digital\". Every other page includes the name.",
+      "impact": "Visitors with several tabs open, and people seeing it in search results, can't tell whose page it is."
+    },
+    "search.spec.ts > the search scripts are served as JavaScript": {
+      "type": "site",
+      "severity": "High",
+      "page": "Search and sign-up popup (all pages)",
+      "summary": "Two of the site's scripts (search and the sign-up popup) are sent to browsers labelled as plain text instead of as scripts, so browsers refuse to run them.",
+      "impact": "Site search and the sign-up popup do not work anywhere on the site. This is likely one server setting for files under /content/files/."
+    },
+    "search.spec.ts > the search button opens a search box": {
+      "type": "site",
+      "severity": "High",
+      "page": "Search (all pages)",
+      "summary": "Clicking the search button does nothing: no search box opens.",
+      "impact": "Visitors cannot search the site. Cause: two of the site's scripts (search and the sign-up popup) are sent to browsers labelled as plain text instead of as scripts, so browsers refuse to run them."
+    },
+    "search.spec.ts > searching finds a recent release": {
+      "type": "site",
+      "severity": "High",
+      "page": "Search (all pages)",
+      "summary": "Searching for a recent press release is not possible, because the search box never opens.",
+      "impact": "Journalists and visitors cannot find releases by searching. Same cause as the search button."
+    },
+    "search.spec.ts > pressing / opens the newsroom search": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Search (all pages)",
+      "summary": "The \"/\" keyboard shortcut for search does nothing.",
+      "impact": "Keyboard users cannot open search with the shortcut. Same cause as the search button."
+    },
+    "signup-email.spec.ts > a new visitor receives the verification code by email": {
+      "type": "site",
+      "severity": "Critical",
+      "page": "Create account page",
+      "summary": "A test sign-up was accepted and the site said a 6-digit verification code was on its way, but no email arrived within 5 minutes, so the account could not be finished.",
+      "impact": "Nobody new can register, sign in, comment or send a release through their own account. No account exists until the email is verified."
+    },
+    "accessibility.spec.ts > / Tab never moves to something hidden or off the screen": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Homepage",
+      "summary": "On desktop, pressing Tab moves into the phone menu, which is hidden off the side of the screen: Sign in, Subscribe, every menu section, topic links and social links.",
+      "impact": "Keyboard users lose track of where they are on every visit: they have to press Tab about 26 times through things they cannot see before reaching the page. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /press-releases/ Tab never moves to something hidden or off the screen": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Press releases page",
+      "summary": "On desktop, pressing Tab moves into the phone menu, which is hidden off the side of the screen: Sign in, Subscribe, every menu section, topic links and social links.",
+      "impact": "Keyboard users lose track of where they are on every visit: they have to press Tab about 26 times through things they cannot see before reaching the page. It fails the WCAG AA accessibility standard."
+    },
+    "consent.spec.ts > a visitor can change their cookie choice later": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Every page",
+      "summary": "Once a visitor answers the cookie banner, there is no way to change their choice. The site has a cookie settings panel, but no link to open it anywhere — not in the footer and not in the Privacy Policy.",
+      "impact": "Visitors who accepted analytics cannot take it back, and visitors who declined cannot opt in. Privacy rules expect withdrawing consent to be as easy as giving it."
+    },
+    "accessibility.spec.ts > every page fits a 320-pixel-wide window (400% zoom) without sideways scrolling": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Press releases and two Knowledge Hub sections",
+      "summary": "When the page is zoomed in to 400% (or shown 320 pixels wide), the phone menu, which should be hidden off the side of the screen, makes the page wider than the screen (its Sign in, Subscribe and Home links stick out), so it scrolls sideways. Same cause as Tab moving into the hidden phone menu.",
+      "impact": "People with low vision who zoom in have to scroll sideways to read. It fails the WCAG AA reflow rule. Normal phones are not affected."
+    },
+    "seo.spec.ts > every page in the sitemap loads directly and is listed once": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Sitemap",
+      "summary": "The sitemap given to search engines lists two old addresses that now move elsewhere (/media-platform/ and /strategic-communications/case-studies/), and lists Publish+ and Knowledge Hub twice.",
+      "impact": "Search engines waste effort on duplicate and outdated addresses, which can slow down how fast new pages are picked up."
+    },
+    "seo.spec.ts > titles of articles, events, tag and author pages name NEN Digital and are not doubled": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Author page and Knowledge Hub articles",
+      "summary": "The author page's title reads \"NEN Digital - NEN Digital\", and the Knowledge Hub article's title (\"Local SEO Guide for 2027\") does not mention NEN Digital.",
+      "impact": "Browser tabs and search results look less tidy, and the article is harder to recognise as NEN Digital's in search results."
+    },
+    "account.spec.ts > passwords that do not match are caught before sending": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Choose a new password (from the reset email)",
+      "summary": "When someone sets a new password and the two boxes don't match, the page doesn't warn them and sends the form anyway. The server then refuses it with \"Passwords do not match.\" The sign-up page, by contrast, warns straight away and won't send.",
+      "impact": "No wrong password gets saved, but people only find the typo after sending, which is a small, avoidable annoyance."
+    },
+    "member.spec.ts > Flux's tip does not cover the button that sends a release": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Member area: Send a release",
+      "summary": "On the Send a release page, Flux's tip bubble pops up on top of the red \"Send to the newsroom\" button at some laptop screen sizes. In a 1280×720 window it hides the whole button, which can't be clicked until the member closes the tip (\"Got it\" or \"Hide Flux\"); at 1440×900 it covers most of it.",
+      "impact": "Members ready to send a paid release may think the button is broken or not see it at all, and could give up before sending."
+    },
+    "member.spec.ts > the empty notifications message lines up with the panel heading": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Member area: notifications",
+      "summary": "When there are no notifications, \"You are all caught up.\" sits right against the left edge of the panel, about 14 pixels out of line with the \"Notifications\" heading and the note below it.",
+      "impact": "It looks unfinished. Nothing stops working."
+    },
+    "member.spec.ts > the scoop form has room around its labels, so none are cut off": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Member area: Share a scoop",
+      "summary": "The Share a scoop form has no space inside its card, so \"What is the story?\" and \"Tell us more\" start 1 pixel from the card's edge, and the left side of the \"W\" can look cut off (it was seen cut during manual testing).",
+      "impact": "It looks broken. The form still works."
+    },
+    "member.spec.ts > the folded menu's arrow is fully visible and clickable": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Member area: side menu",
+      "summary": "When the side menu is folded, the arrow that opens it again sticks out past the menu and the top bar covers its right half, so only part of the arrow shows and its middle can't be clicked.",
+      "impact": "It looks odd and is harder to hit. Members can still reopen the menu with the menu (hamburger) button."
+    },
+    "member.spec.ts > only one button folds the menu on desktop": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Member area: side menu",
+      "summary": "On desktop, the menu (hamburger) button at the top and the arrow on the side menu do exactly the same thing: both fold the side menu and open it again.",
+      "impact": "Two buttons for one job is confusing and clutters the screen. Nothing stops working."
+    },
+    "accessibility.spec.ts > account and detail pages have exactly one main heading, without skipped levels": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Press releases, Knowledge Hub articles and the author page",
+      "summary": "On individual press releases, Knowledge Hub articles and the author page, the headings jump from the main title straight to third-level headings, skipping the second level.",
+      "impact": "Screen reader users who move around by headings may think a section is missing. Sighted visitors don't notice."
+    },
+    "accessibility.spec.ts > / text is readable in the dark theme": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Home page (dark theme)",
+      "summary": "In the dark theme, the small red badges above some headings on the home page are too faint against the background.",
+      "impact": "Harder to read for people with low vision when the dark theme is on. The light theme is fine."
+    },
+    "accessibility.spec.ts > /contact/ text is readable in the dark theme": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Contact page (dark theme)",
+      "summary": "In the dark theme, the small label above the main heading on the Contact page is too faint against the background.",
+      "impact": "Harder to read for people with low vision when the dark theme is on. The light theme is fine."
+    },
+    "contact.spec.ts > confirmation and error messages are announced to screen readers": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Contact form",
+      "summary": "The form has no message area ready on the page before it is sent. The \"sent\" or error message is added only afterwards, together with its text, and screen readers often don't read out a message added that way.",
+      "impact": "Blind visitors may not hear whether their message was sent or failed, and may send it again or give up."
+    },
+    "internships.spec.ts > confirmation and error messages are announced to screen readers": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Internship application form",
+      "summary": "The form has no message area ready on the page before it is sent. The \"sent\" or error message is added only afterwards, together with its text, and screen readers often don't read out a message added that way.",
+      "impact": "Blind visitors may not hear whether their message was sent or failed, and may send it again or give up."
+    },
+    "signup-email.spec.ts > a member who forgot their password gets an email that opens the reset page": {
+      "type": "site",
+      "severity": "High",
+      "page": "Password reset email",
+      "summary": "The password reset email arrives, but its \"choose a new password\" button leads to a page that never loads: the link first goes through the email provider's (Brevo) click-tracking address, which is not answering. Brevo also reported a service incident at the same time (24 Dec), so this may be temporary.",
+      "impact": "Members who forgot their password cannot get back into their account through the email while this lasts. The rest of the site works."
+    },
+    "signup-email.spec.ts > a newsletter sign-up sends a confirmation email that leads back to the site": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Newsletter confirmation email",
+      "summary": "The newsletter confirmation email arrives, but its confirm button leads to a page that never loads: the link first goes through the email provider's (Brevo) click-tracking address, which is not answering. Brevo also reported a service incident at the same time (24 Dec), so this may be temporary.",
+      "impact": "New subscribers cannot confirm, so they will not receive the newsletter until the link works again."
+    }
+  },
+  "notes": [
+    {
+      "match": "only looks in the current month",
+      "area": "Events",
+      "text": "Searching the events calendar only looks at the month on screen, so an event in another month is not found."
+    },
+    {
+      "match": "phone menu on theme pages ignores the Escape key",
+      "area": "Menus, footer & theme",
+      "text": "On phones, pressing Escape does not close the menu on most pages (this matters for keyboards attached to phones and tablets)."
+    },
+    {
+      "match": "opens in light mode even when the device is set to dark mode",
+      "area": "Menus, footer & theme",
+      "text": "The site opens in light mode even when the visitor's device is set to dark mode. Visitors can still switch it themselves."
+    },
+    {
+      "match": "facebook.com",
+      "area": "Links",
+      "text": "Facebook blocks automated checks, so links to Facebook pages could not be confirmed. They are probably fine."
+    },
+    {
+      "match": "linkedin.com/company/nendigital",
+      "area": "Links",
+      "text": "LinkedIn blocks automated checks, so the NEN Digital LinkedIn link could not be confirmed. It is probably fine."
+    },
+    {
+      "match": "local issuer certificate",
+      "area": "Links",
+      "text": "The CryptoBilis website's security certificate could not be checked automatically, so its links could not be confirmed. They open normally in a browser."
+    },
+    {
+      "match": "Timeout",
+      "area": "Links",
+      "text": "A partner website (such as Philippine Game Show) was too slow to answer, so its link could not be confirmed."
+    },
+    {
+      "match": "[429]",
+      "area": "Links",
+      "text": "Some partner and event websites refused because of too many checks at once, so their links could not be confirmed. They are probably fine."
+    }
+  ],
+  "skipped": [
+    {
+      "match": "no Tab key|menu button instead|no keyboard shortcut|no Escape key|phones have no keyboard|400% zoom",
+      "label": "only apply to desktop",
+      "one": "only applies to desktop"
+    },
+    {
+      "match": "phone layout only|desktop shows the full menu",
+      "label": "only apply to phones and tablets",
+      "one": "only applies to phones and tablets"
+    },
+    {
+      "match": "^no |has no|could not read",
+      "label": "need content the site doesn't have today",
+      "one": "needs content the site doesn't have today"
+    },
+    {
+      "match": "waiting for NEN Digital",
+      "label": "are on hold until NEN Digital confirms they're safe to send",
+      "one": "is on hold until NEN Digital confirms it's safe to send"
+    },
+    {
+      "match": "Needs the test account",
+      "label": "need the test account login, which is only on the Mac for now",
+      "one": "needs the test account login, which is only on the Mac for now"
+    }
+  ],
+  "devices": {
+    "desktop": "Desktop (Chrome)",
+    "mobile": "Android phone (Chrome)",
+    "iphone": "iPhone (Safari)",
+    "tablet": "iPad (Safari)",
+    "mobile-landscape": "Android phone, landscape (Chrome)",
+    "firefox": "Desktop (Firefox)",
+    "safari": "Desktop (Safari)"
+  }
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "when": "2026-12-24T17:43:10.183Z",
+    "source": "Local",
+    "passed": 393,
+    "failed": 13,
+    "issues": 7,
+    "skipped": 6,
+    "keys": [
+      "accessibility.spec.ts > headings do not skip levels",
+      "accessibility.spec.ts > the theme button meets WCAG 2.2 AA checks",
+      "contact.spec.ts > when the server is down, the visitor sees a plain error and keeps what they typed",
+      "contact.spec.ts > screen readers announce whether the message was sent",
+      "security.spec.ts > plain http redirects to https",
+      "security.spec.ts > the page security policy blocks nothing the site itself needs",
+      "speed.spec.ts > returning visitors do not download the site scripts again"
+    ],
+    "first": {
+      "accessibility.spec.ts > headings do not skip levels": "2026-12-24T17:43:10.183Z",
+      "accessibility.spec.ts > the theme button meets WCAG 2.2 AA checks": "2026-12-24T17:43:10.183Z",
+      "contact.spec.ts > when the server is down, the visitor sees a plain error and keeps what they typed": "2026-12-24T17:43:10.183Z",
+      "contact.spec.ts > screen readers announce whether the message was sent": "2026-12-24T17:43:10.183Z",
+      "security.spec.ts > plain http redirects to https": "2026-12-24T17:43:10.183Z",
+      "security.spec.ts > the page security policy blocks nothing the site itself needs": "2026-12-24T17:43:10.183Z",
+      "speed.spec.ts > returning visitors do not download the site scripts again": "2026-12-24T17:43:10.183Z"
+    },
+    "info": {
+      "accessibility.spec.ts > headings do not skip levels": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "On the Work and Research pages, the headings jump from the main heading straight to a third-level heading, skipping a level."
+      },
+      "accessibility.spec.ts > the theme button meets WCAG 2.2 AA checks": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The light/dark button shows the word \"Light\", but screen readers and voice control know it as \"Toggle dark mode\"."
+      },
+      "contact.spec.ts > when the server is down, the visitor sees a plain error and keeps what they typed": {
+        "area": "Contact form",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "If the server has a problem when someone sends the contact form, the page shows a technical message such as \"Unexpected token '<' … is not valid JSON\" instead of a plain explanation."
+      },
+      "contact.spec.ts > screen readers announce whether the message was sent": {
+        "area": "Contact form",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "After sending the contact form, the \"Message sent\" or error message appears on screen, but screen readers do not read it out."
+      },
+      "security.spec.ts > plain http redirects to https": {
+        "area": "Security",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "Opening the site with the older address that starts with \"http://\" shows the site without moving the visitor to the secure \"https://\" version."
+      },
+      "security.spec.ts > the page security policy blocks nothing the site itself needs": {
+        "area": "Security",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The site's own security settings block the small scripts Cloudflare adds to every page, including its visitor statistics. The browser reports this as an error on every page."
+      },
+      "speed.spec.ts > returning visitors do not download the site scripts again": {
+        "area": "Speed",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The server tells browsers not to keep the site's script files, even though those files never change, so returning visitors download them again on every visit."
+      }
+    },
+    "flaky": 0,
+    "notes": 4
+  },
+  {
+    "when": "2026-12-26T05:11:09.534Z",
+    "source": "Local",
+    "passed": 353,
+    "failed": 49,
+    "issues": 14,
+    "skipped": 10,
+    "keys": [
+      "keyboard.spec.ts > the theme button works from the keyboard",
+      "navigation.spec.ts > the header shows the studio name and every menu link",
+      "navigation.spec.ts > every featured project on the homepage is on the Work page, with the same details",
+      "security.spec.ts > the page security policy blocks nothing the site itself needs",
+      "theme.spec.ts > the theme button switches between dark and light",
+      "theme.spec.ts > the theme button tells screen readers whether dark mode is on",
+      "theme.spec.ts > the chosen theme stays when moving to another page and after reloading",
+      "theme.spec.ts > a visitor who chose dark earlier sees dark straight away",
+      "theme.spec.ts > a visitor who chose light earlier sees light straight away",
+      "theme.spec.ts > the text stays readable in both themes",
+      "work.spec.ts > the Work page lists every project page, and every card opens its own page",
+      "work.spec.ts > every project page matches its card on the Work page and leads back to Work",
+      "work.spec.ts > the browser Back and Forward buttons return to the right pages",
+      "layout.spec.ts > every menu link and the theme button are on screen without overlapping"
+    ],
+    "first": {
+      "keyboard.spec.ts > the theme button works from the keyboard": "2026-12-26T05:11:09.534Z",
+      "navigation.spec.ts > the header shows the studio name and every menu link": "2026-12-26T05:11:09.534Z",
+      "navigation.spec.ts > every featured project on the homepage is on the Work page, with the same details": "2026-12-26T05:11:09.534Z",
+      "security.spec.ts > the page security policy blocks nothing the site itself needs": "2026-12-24T17:43:10.183Z",
+      "theme.spec.ts > the theme button switches between dark and light": "2026-12-26T05:11:09.534Z",
+      "theme.spec.ts > the theme button tells screen readers whether dark mode is on": "2026-12-26T05:11:09.534Z",
+      "theme.spec.ts > the chosen theme stays when moving to another page and after reloading": "2026-12-26T05:11:09.534Z",
+      "theme.spec.ts > a visitor who chose dark earlier sees dark straight away": "2026-12-26T05:11:09.534Z",
+      "theme.spec.ts > a visitor who chose light earlier sees light straight away": "2026-12-26T05:11:09.534Z",
+      "theme.spec.ts > the text stays readable in both themes": "2026-12-26T05:11:09.534Z",
+      "work.spec.ts > the Work page lists every project page, and every card opens its own page": "2026-12-26T05:11:09.534Z",
+      "work.spec.ts > every project page matches its card on the Work page and leads back to Work": "2026-12-26T05:11:09.534Z",
+      "work.spec.ts > the browser Back and Forward buttons return to the right pages": "2026-12-26T05:11:09.534Z",
+      "layout.spec.ts > every menu link and the theme button are on screen without overlapping": "2026-12-26T05:11:09.534Z"
+    },
+    "info": {
+      "keyboard.spec.ts > the theme button works from the keyboard": {
+        "area": "Keyboard use",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website renamed the light/dark button, so our check could not find it; our check needs updating."
+      },
+      "navigation.spec.ts > the header shows the studio name and every menu link": {
+        "area": "Homepage, menu & footer",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website renamed the light/dark button, so our check could not find it; our check needs updating."
+      },
+      "navigation.spec.ts > every featured project on the homepage is on the Work page, with the same details": {
+        "area": "Homepage, menu & footer",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website changed how project names are marked up on the Work page, so our check could not read them; our check needs updating."
+      },
+      "security.spec.ts > the page security policy blocks nothing the site itself needs": {
+        "area": "Security",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The site's own security settings block the small scripts Cloudflare adds to every page, including its visitor statistics. The browser reports this as an error on every page."
+      },
+      "theme.spec.ts > the theme button switches between dark and light": {
+        "area": "Light & dark theme",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website renamed the light/dark button, so our check could not find it; our check needs updating."
+      },
+      "theme.spec.ts > the theme button tells screen readers whether dark mode is on": {
+        "area": "Light & dark theme",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website renamed the light/dark button, so our check could not find it; our check needs updating."
+      },
+      "theme.spec.ts > the chosen theme stays when moving to another page and after reloading": {
+        "area": "Light & dark theme",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website renamed the light/dark button, so our check could not find it; our check needs updating."
+      },
+      "theme.spec.ts > a visitor who chose dark earlier sees dark straight away": {
+        "area": "Light & dark theme",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website renamed the light/dark button, so our check could not find it; our check needs updating."
+      },
+      "theme.spec.ts > a visitor who chose light earlier sees light straight away": {
+        "area": "Light & dark theme",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website renamed the light/dark button, so our check could not find it; our check needs updating."
+      },
+      "theme.spec.ts > the text stays readable in both themes": {
+        "area": "Light & dark theme",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website renamed the light/dark button, so our check could not find it; our check needs updating."
+      },
+      "work.spec.ts > the Work page lists every project page, and every card opens its own page": {
+        "area": "Work & project pages",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website changed how project names are marked up on the Work page, so our check could not read them; our check needs updating."
+      },
+      "work.spec.ts > every project page matches its card on the Work page and leads back to Work": {
+        "area": "Work & project pages",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website changed how project names are marked up on the Work page, so our check could not read them; our check needs updating."
+      },
+      "work.spec.ts > the browser Back and Forward buttons return to the right pages": {
+        "area": "Work & project pages",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website changed how project names are marked up on the Work page, so our check could not read them; our check needs updating."
+      },
+      "layout.spec.ts > every menu link and the theme button are on screen without overlapping": {
+        "area": "Layout on tablets & small phones",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website renamed the light/dark button, so our check could not find it; our check needs updating."
+      }
+    },
+    "flaky": 0,
+    "notes": 3
+  },
+  {
+    "when": "2026-12-26T05:43:08.477Z",
+    "source": "Local",
+    "passed": 405,
+    "failed": 1,
+    "issues": 1,
+    "skipped": 6,
+    "keys": [
+      "security.spec.ts > the page security policy blocks nothing the site itself needs"
+    ],
+    "first": {
+      "security.spec.ts > the page security policy blocks nothing the site itself needs": "2026-12-24T17:43:10.183Z"
+    },
+    "info": {
+      "security.spec.ts > the page security policy blocks nothing the site itself needs": {
+        "area": "Security",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The site's own security settings block the small scripts Cloudflare adds to every page, including its visitor statistics. The browser reports this as an error on every page."
+      }
+    },
+    "flaky": 0,
+    "notes": 4
+  }
+]

@@ -1,0 +1,313 @@
+[
+  {
+    "when": "2026-12-22T10:52:31.702Z",
+    "source": "This Mac",
+    "passed": 669,
+    "failed": 80,
+    "issues": 30,
+    "skipped": 31,
+    "keys": [
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /programs/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /pamaskong-handog-program/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /join-us/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /support-us/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /gadget-donation/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /blog/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /blog/page/2/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /partners/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /innovation-labs/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /privacy-policy/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /terms/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /cookies/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /donation-policy/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /disclaimer/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > every page has exactly one main heading",
+      "accessibility.spec.ts > headings do not skip levels",
+      "contact.spec.ts > confirmation is announced to screen readers",
+      "contact.spec.ts > error message is announced to screen readers",
+      "home.spec.ts > site code and resources load without errors",
+      "home.spec.ts > menu marks the current page for screen readers",
+      "home.spec.ts > slideshow stays still for visitors who prefer reduced motion",
+      "join-us.spec.ts > membership form is labelled for screen readers",
+      "links.spec.ts > external links are not dead",
+      "pages.spec.ts > /join-us/ loads",
+      "pages.spec.ts > every page title names Bukluran",
+      "partners.spec.ts > selected tab is announced to screen readers",
+      "partners.spec.ts > details are announced as a dialog with a labelled close button"
+    ]
+  },
+  {
+    "when": "2026-12-22T15:30:24.382Z",
+    "source": "This Mac",
+    "passed": 669,
+    "failed": 78,
+    "issues": 28,
+    "skipped": 33,
+    "keys": [
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /programs/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /pamaskong-handog-program/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /join-us/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /support-us/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /gadget-donation/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /blog/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /blog/page/2/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /partners/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /innovation-labs/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /privacy-policy/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /terms/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /cookies/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /donation-policy/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /disclaimer/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > every page has exactly one main heading",
+      "accessibility.spec.ts > headings do not skip levels",
+      "contact.spec.ts > confirmation is announced to screen readers",
+      "contact.spec.ts > error message is announced to screen readers",
+      "home.spec.ts > menu marks the current page for screen readers",
+      "home.spec.ts > slideshow stays still for visitors who prefer reduced motion",
+      "join-us.spec.ts > membership form is labelled for screen readers",
+      "links.spec.ts > external links are not dead",
+      "pages.spec.ts > every page title names Bukluran",
+      "partners.spec.ts > selected tab is announced to screen readers",
+      "partners.spec.ts > details are announced as a dialog with a labelled close button"
+    ]
+  },
+  {
+    "when": "2026-12-22T16:31:05.770Z",
+    "source": "This Mac",
+    "passed": 671,
+    "failed": 78,
+    "issues": 28,
+    "skipped": 31,
+    "keys": [
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /programs/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /pamaskong-handog-program/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /join-us/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /support-us/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /gadget-donation/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /blog/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /blog/page/2/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /partners/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /innovation-labs/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /privacy-policy/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /terms/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /cookies/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /donation-policy/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /disclaimer/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > every page has exactly one main heading",
+      "accessibility.spec.ts > headings do not skip levels",
+      "contact.spec.ts > confirmation is announced to screen readers",
+      "contact.spec.ts > error message is announced to screen readers",
+      "home.spec.ts > menu marks the current page for screen readers",
+      "home.spec.ts > slideshow stays still for visitors who prefer reduced motion",
+      "join-us.spec.ts > membership form is labelled for screen readers",
+      "links.spec.ts > external links are not dead",
+      "pages.spec.ts > every page title names Bukluran",
+      "partners.spec.ts > selected tab is announced to screen readers",
+      "partners.spec.ts > details are announced as a dialog with a labelled close button"
+    ]
+  },
+  {
+    "when": "2026-12-23T06:16:56.322Z",
+    "source": "This Mac",
+    "passed": 747,
+    "failed": 2,
+    "issues": 1,
+    "skipped": 31,
+    "keys": [
+      "accessibility.spec.ts > every page has exactly one main heading"
+    ]
+  },
+  {
+    "when": "2026-12-23T15:34:47.355Z",
+    "source": "Local",
+    "passed": 747,
+    "failed": 2,
+    "issues": 1,
+    "skipped": 31,
+    "keys": [
+      "accessibility.spec.ts > every page has exactly one main heading"
+    ]
+  },
+  {
+    "when": "2026-12-23T18:42:24.869Z",
+    "source": "This Mac",
+    "passed": 747,
+    "failed": 2,
+    "issues": 1,
+    "skipped": 31,
+    "keys": [
+      "accessibility.spec.ts > every page has exactly one main heading"
+    ]
+  },
+  {
+    "when": "2026-12-24T06:32:25.079Z",
+    "source": "This Mac",
+    "passed": 749,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 31,
+    "keys": [],
+    "first": {},
+    "info": {},
+    "flaky": 0,
+    "notes": 10
+  },
+  {
+    "when": "2026-12-24T17:21:14.906Z",
+    "source": "Local",
+    "passed": 623,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 27,
+    "keys": [],
+    "first": {},
+    "info": {},
+    "flaky": 0,
+    "notes": 8
+  },
+  {
+    "when": "2026-12-24T18:37:55.367Z",
+    "source": "Local",
+    "passed": 654,
+    "failed": 12,
+    "issues": 8,
+    "skipped": 33,
+    "keys": [
+      "accessibility.spec.ts > recent articles meet WCAG 2.2 AA checks",
+      "accessibility.spec.ts > a \"Skip to content\" link is the first Tab stop and jumps past the menu",
+      "contact.spec.ts > answers made only of spaces are not sent",
+      "content.spec.ts > each legal page has real content, sections and a way to ask questions",
+      "search-and-sharing.spec.ts > every page has a description, its own address and a link preview",
+      "search-and-sharing.spec.ts > link preview pictures load and are big enough to show",
+      "search-and-sharing.spec.ts > the sitemap lists every public page, and every page it lists loads",
+      "small-phone.spec.ts > every page fits a 320-pixel screen, and the menu opens"
+    ],
+    "first": {
+      "accessibility.spec.ts > recent articles meet WCAG 2.2 AA checks": "2026-12-24T18:37:55.367Z",
+      "accessibility.spec.ts > a \"Skip to content\" link is the first Tab stop and jumps past the menu": "2026-12-24T18:37:55.367Z",
+      "contact.spec.ts > answers made only of spaces are not sent": "2026-12-24T18:37:55.367Z",
+      "content.spec.ts > each legal page has real content, sections and a way to ask questions": "2026-12-24T18:37:55.367Z",
+      "search-and-sharing.spec.ts > every page has a description, its own address and a link preview": "2026-12-24T18:37:55.367Z",
+      "search-and-sharing.spec.ts > link preview pictures load and are big enough to show": "2026-12-24T18:37:55.367Z",
+      "search-and-sharing.spec.ts > the sitemap lists every public page, and every page it lists loads": "2026-12-24T18:37:55.367Z",
+      "small-phone.spec.ts > every page fits a 320-pixel screen, and the menu opens": "2026-12-24T18:37:55.367Z"
+    },
+    "info": {
+      "accessibility.spec.ts > recent articles meet WCAG 2.2 AA checks": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "Some text inside recent blog articles (coloured badges, figures and quote names in the article's own boxes) is too faint against its background."
+      },
+      "accessibility.spec.ts > a \"Skip to content\" link is the first Tab stop and jumps past the menu": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "There is no \"Skip to content\" link, so keyboard users must go through the whole menu on every page before reaching the content."
+      },
+      "contact.spec.ts > answers made only of spaces are not sent": {
+        "area": "Contact page",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "The contact form sends a message whose name and text are only spaces."
+      },
+      "content.spec.ts > each legal page has real content, sections and a way to ask questions": {
+        "area": "Page content",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The Privacy, Terms, Cookie and Donation policies show their section titles as bold text rather than as headings."
+      },
+      "search-and-sharing.spec.ts > every page has a description, its own address and a link preview": {
+        "area": "Search & sharing",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "Most pages (About, Programs, Join Us, Support Us, Contact, Blog and the legal pages) have no description for search results, and the Blog page has no picture for link previews."
+      },
+      "search-and-sharing.spec.ts > link preview pictures load and are big enough to show": {
+        "area": "Search & sharing",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The About page's link-preview picture is a 60 x 60 pixel icon."
+      },
+      "search-and-sharing.spec.ts > the sitemap lists every public page, and every page it lists loads": {
+        "area": "Search & sharing",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The sitemap lists https://bukluran.com/home/, which only redirects to the homepage."
+      },
+      "small-phone.spec.ts > every page fits a 320-pixel screen, and the menu opens": {
+        "area": "Layout on small phones",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "On a 320-pixel-wide screen (the smallest common phone width), the homepage and the Cookie Policy are wider than the screen and scroll sideways."
+      }
+    },
+    "flaky": 0,
+    "notes": 10
+  },
+  {
+    "when": "2026-12-26T05:03:53.380Z",
+    "source": "Local",
+    "passed": 660,
+    "failed": 6,
+    "issues": 2,
+    "skipped": 33,
+    "keys": [
+      "accessibility.spec.ts > recent articles meet WCAG 2.2 AA checks",
+      "contact.spec.ts > long messages are kept in full"
+    ],
+    "first": {
+      "accessibility.spec.ts > recent articles meet WCAG 2.2 AA checks": "2026-12-24T18:37:55.367Z",
+      "contact.spec.ts > long messages are kept in full": "2026-12-26T05:03:53.380Z"
+    },
+    "info": {
+      "accessibility.spec.ts > recent articles meet WCAG 2.2 AA checks": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "Some text inside blog articles (coloured badges, small labels and titles in the article's own boxes) is too faint against its background."
+      },
+      "contact.spec.ts > long messages are kept in full": {
+        "area": "Contact page",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "Our check is out of date, not the website. The contact form now removes spaces at the start and end of a message before sending it, and our test message ended in a space."
+      }
+    },
+    "flaky": 0,
+    "notes": 11
+  },
+  {
+    "when": "2026-12-26T05:43:24.098Z",
+    "source": "Local",
+    "passed": 664,
+    "failed": 2,
+    "issues": 1,
+    "skipped": 33,
+    "keys": [
+      "accessibility.spec.ts > recent articles meet WCAG 2.2 AA checks"
+    ],
+    "first": {
+      "accessibility.spec.ts > recent articles meet WCAG 2.2 AA checks": "2026-12-24T18:37:55.367Z"
+    },
+    "info": {
+      "accessibility.spec.ts > recent articles meet WCAG 2.2 AA checks": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "Some text inside most of the recent blog articles (coloured badges, small labels, figures, column titles and source links in the article's own boxes) is too faint against its background. One article also shows a link by colour alone, and another has a table that can't be scrolled with a keyboard on phones."
+      }
+    },
+    "flaky": 0,
+    "notes": 11
+  }
+]

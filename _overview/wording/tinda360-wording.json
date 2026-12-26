@@ -1,0 +1,162 @@
+{
+  "name": "Tinda 360 website",
+  "_about": [
+    "Wording for the plain-English summary page built by .github/scripts/make-summary.cjs.",
+    "issues: approved wording for known failures, keyed \"<spec file> > <test title>\". type is site (a website issue) or test (our check needs fixing).",
+    "notes: plain wording for notes from passing checks; match is text found in the note.",
+    "skipped: groups for skipped checks; match is a case-insensitive pattern tested against the skip reason, first match wins; label is used for several checks, one for a single check.",
+    "areas: readable area names by spec file, or by a test group name where one file covers several areas.",
+    "devices: plain names for the Playwright projects, shown as \"Seen on\" when a run covers several devices."
+  ],
+  "title": "Tinda360-web checks",
+  "priorities": {
+    "Critical": "Show-stoppers: the site or a page does not load, people cannot sign in or register, or they cannot get the app.",
+    "High": "A major feature does not work.",
+    "Medium": "Something does not work properly, or text or behaviour is misleading.",
+    "Low": "Text, sizing, overlaps, missing spaces, colour and contrast, and nice-to-haves."
+  },
+  "areas": {
+    "files": {
+      "accessibility.spec.ts": "Accessibility",
+      "docs.spec.ts": "Policy, changelog & research pages",
+      "download.spec.ts": "Download the app",
+      "home.spec.ts": "Homepage & menus",
+      "language.spec.ts": "English & Filipino",
+      "layout.spec.ts": "Layout on tablets & small phones",
+      "links.spec.ts": "Links",
+      "pages.spec.ts": "Pages load",
+      "security.spec.ts": "Security",
+      "seo.spec.ts": "Search engines & link previews"
+    },
+    "groups": {
+      "Plain-text copies for AI tools": "AI summaries",
+      "Links in the AI summary": "AI summaries"
+    }
+  },
+  "issues": {
+    "download.spec.ts > the Download button gives visitors the app file": {
+      "type": "site",
+      "severity": "Critical",
+      "page": "Homepage, download section",
+      "summary": "The \"Download Tinda 360 APK\" button leads to a \"page not found\" error instead of the app. The file is kept on GitHub, in a project that is not visible to the public.",
+      "impact": "Nobody can download the app from the main button, which is what the website is for. Visitors have to notice and use the Google Drive mirror instead. Making the GitHub project public, or moving the file somewhere public, fixes this."
+    },
+    "download.spec.ts > tapping Download starts the download": {
+      "type": "site",
+      "severity": "Critical",
+      "page": "Homepage, download section",
+      "summary": "Tapping \"Download Tinda 360 APK\" does not start a download. The browser opens a GitHub \"page not found\" error instead.",
+      "impact": "This is what a visitor actually experiences when they try to get the app. It has the same cause as the broken Download button and is fixed by the same change."
+    },
+    "links.spec.ts > external links are not dead": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Homepage footer and Changelog",
+      "summary": "The \"GitHub\" link in the footer and every code-change link on the Changelog page lead to \"page not found\" errors. They all point to the GitHub project, which is not public.",
+      "impact": "The site says the app is open source, but visitors who try to see the source code or the changes find nothing. This can make the project look abandoned or untrustworthy. It is fixed by the same change as the download button."
+    },
+    "links.spec.ts > every link in llms.txt works": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "AI summary of the site (llms.txt)",
+      "summary": "The summary written for AI assistants and search tools links to the app download and the source code on GitHub, and both lead to \"page not found\" errors.",
+      "impact": "Tools that read this summary may send people to a download link that does not work. It is fixed by the same change as the download button."
+    },
+    "accessibility.spec.ts > /research meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Research paper",
+      "summary": "On phones the result tables are wider than the screen and scroll sideways, but people using a keyboard cannot reach them to scroll.",
+      "impact": "Keyboard and switch users cannot see the hidden columns of the tables. It fails the WCAG AA accessibility standard. On desktop the tables fit and this does not happen."
+    },
+    "pages.spec.ts > /privacy fits the screen": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Privacy Policy",
+      "summary": "On phones the Privacy Policy is wider than the screen, so the page slides sideways. A long Google web address in the Google Drive section does not wrap onto the next line. The smaller the phone, the worse it is: about 34 pixels on a typical Android phone and about 87 on a small budget one.",
+      "impact": "Reading on a phone feels a little loose and untidy. The text itself is all readable."
+    },
+    "download.spec.ts > visitors are told the app is for Android phones before they download it": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Homepage, top and download section",
+      "summary": "Neither the top of the homepage nor the download section says the app is for Android phones only. Android is only mentioned further down, in the research and screenshot sections.",
+      "impact": "iPhone visitors can tap Download and get a file their phone cannot open, with nothing telling them why. A short line such as \"For Android phones\" next to the Download button would prevent this."
+    },
+    "accessibility.spec.ts > /research can be used with the keyboard and shows where focus is": {
+      "type": "test",
+      "page": "Research paper",
+      "summary": "The keyboard check stops partway down the research page. Checked by hand, the Tab key reaches every link and table on the page, so the page itself works. The check gets stuck in the play controls of the videos recently added to the page.",
+      "impact": "Nothing for visitors. The check is being fixed to step past the videos."
+    }
+  },
+  "notes": [
+    {
+      "match": "does not say whether the menu is open",
+      "area": "Homepage & menus",
+      "text": "On phones, the menu button does not tell screen readers whether the menu is open or closed."
+    },
+    {
+      "match": "phone menu ignores the Escape key",
+      "area": "Homepage & menus",
+      "text": "On phones, pressing Escape does not close the menu (this matters for keyboards attached to phones and tablets)."
+    },
+    {
+      "match": "footer sits inside the main content area",
+      "area": "Accessibility",
+      "text": "The homepage footer is placed inside the main content, so screen readers do not announce it as the page footer."
+    },
+    {
+      "match": "Privacy Policy and Terms are only in English",
+      "area": "English & Filipino",
+      "text": "The Privacy Policy and Terms are only in English and have no language picker, so visitors who chose Filipino read them in English."
+    },
+    {
+      "match": "heavy on mobile data",
+      "area": "Pages load",
+      "text": "The homepage downloads more than 1 MB on a first visit, which is heavy for visitors on mobile data."
+    }
+  ],
+  "skipped": [
+    {
+      "match": "no Tab key|menu button instead",
+      "label": "only apply to desktop",
+      "one": "only applies to desktop"
+    },
+    {
+      "match": "phone layout only|desktops show the full menu",
+      "label": "only apply to phones and tablets",
+      "one": "only applies to phones and tablets"
+    },
+    {
+      "match": "iPhones cannot install Android apps",
+      "label": "do not apply to iPhones, which cannot install Android apps",
+      "one": "does not apply to iPhones, which cannot install Android apps"
+    },
+    {
+      "match": "cannot play MP4",
+      "label": "cannot be checked in Playwright's built-in Chrome, which cannot play MP4 videos",
+      "one": "cannot be checked in Playwright's built-in Chrome, which cannot play MP4 videos"
+    },
+    {
+      "match": "cannot scroll an iPhone page",
+      "label": "cannot be checked on iPhone",
+      "one": "cannot be checked on iPhone"
+    },
+    {
+      "match": "^no file to check",
+      "label": "need the app download to work first",
+      "one": "needs the app download to work first"
+    }
+  ],
+  "devices": {
+    "desktop": "Desktop (Chrome)",
+    "mobile": "Android phone (Chrome)",
+    "small-android": "Small Android phone (Chrome)",
+    "iphone": "iPhone (Safari)",
+    "tablet": "iPad (Safari)",
+    "mobile-landscape": "Android phone, landscape (Chrome)",
+    "firefox": "Desktop (Firefox)",
+    "safari": "Desktop (Safari)"
+  }
+}

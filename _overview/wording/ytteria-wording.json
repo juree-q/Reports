@@ -1,0 +1,151 @@
+{
+  "name": "Ytteria Studios & Tech",
+  "_about": [
+    "Wording for the plain-English summary page built by .github/scripts/make-summary.cjs.",
+    "issues: approved wording for known failures, keyed \"<spec file> > <test title>\". type is site (a website issue) or test (our check needs fixing).",
+    "notes: plain wording for notes from passing checks; match is text found in the note.",
+    "skipped: groups for skipped checks; match is a case-insensitive pattern tested against the skip reason, first match wins; label is used for several checks, one for a single check.",
+    "areas: readable area names by spec file, or by a test group name where one file covers several areas.",
+    "devices: plain names for the Playwright projects, shown as \"Seen on\" when a run covers several devices."
+  ],
+  "priorities": {
+    "Critical": "Show-stoppers: the site or a page does not load, or people cannot reach the studio.",
+    "High": "A major feature does not work.",
+    "Medium": "Something does not work properly, or text or behaviour is misleading.",
+    "Low": "Text, sizing, overlaps, missing spaces, colour and contrast, and nice-to-haves."
+  },
+  "areas": {
+    "files": {
+      "accessibility.spec.ts": "Accessibility",
+      "contact.spec.ts": "Contact form",
+      "keyboard.spec.ts": "Keyboard use",
+      "layout.spec.ts": "Layout on tablets & small phones",
+      "links.spec.ts": "Links",
+      "navigation.spec.ts": "Homepage, menu & footer",
+      "pages.spec.ts": "Pages load",
+      "security.spec.ts": "Security",
+      "seo.spec.ts": "Search engines & link previews",
+      "theme.spec.ts": "Light & dark theme",
+      "work.spec.ts": "Work & project pages",
+      "speed.spec.ts": "Speed"
+    },
+    "groups": {
+      "Research page": "Research",
+      "Other addresses": "Pages load"
+    }
+  },
+  "issues": {
+    "security.spec.ts > plain http redirects to https": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Every page",
+      "summary": "Opening the site with the older address that starts with \"http://\" shows the site without moving the visitor to the secure \"https://\" version.",
+      "impact": "A visitor who types the address without https, or follows an old link, browses without the protection of a secure connection until something moves them over. Everything still works, but information sent on that visit, such as a contact message, is not protected."
+    },
+    "security.spec.ts > the page security policy blocks nothing the site itself needs": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Every page",
+      "summary": "The site's own security settings block the small scripts Cloudflare adds to every page, including its visitor statistics. The browser reports this as an error on every page.",
+      "impact": "Visitors notice nothing, but Cloudflare's visitor statistics for the site are likely to record nothing, and Cloudflare's automatic bot detection cannot run. Allowing these scripts in the site's security settings fixes it."
+    },
+    "accessibility.spec.ts > the theme button meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Every page, top right",
+      "summary": "The light/dark button does not meet the accessibility checks: for example, the word it shows may differ from the name that screen readers and voice control use.",
+      "impact": "People who use a screen reader or control their device by voice may not be able to use the button. It fails the WCAG accessibility standard."
+    },
+    "accessibility.spec.ts > headings do not skip levels": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Work and Research",
+      "summary": "On the Work and Research pages, the headings jump from the main heading straight to a third-level heading, skipping a level.",
+      "impact": "Screen reader users who move around by headings may think part of the page is missing. Reading the page is not affected."
+    },
+    "contact.spec.ts > when the server is down, the visitor sees a plain error and keeps what they typed": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Contact",
+      "summary": "If the server has a problem when someone sends the contact form, the page shows a technical message such as \"Unexpected token '<' … is not valid JSON\" instead of a plain explanation.",
+      "impact": "The visitor cannot tell what went wrong or what to do next, and may give up on contacting the studio. What they typed is kept, so they can try again. Seen with a simulated server failure; no real message was sent."
+    },
+    "contact.spec.ts > screen readers announce whether the message was sent": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Contact",
+      "summary": "After sending the contact form, the \"Message sent\" or error message appears on screen, but screen readers do not read it out.",
+      "impact": "Blind visitors are not told whether their message was sent, so they may send it again or think it failed."
+    },
+    "speed.spec.ts > returning visitors do not download the site scripts again": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Every page",
+      "summary": "The server tells browsers not to keep the site's script files, even though those files never change, so returning visitors download them again on every visit.",
+      "impact": "Pages open a little slower for returning visitors and use more mobile data than needed. Everything still works."
+    }
+  },
+  "notes": [
+    {
+      "match": "ignores the device's light setting",
+      "area": "Light & dark theme",
+      "text": "The site always opens in dark mode on a first visit, even when the visitor's device is set to light mode."
+    },
+    {
+      "match": "ignores the device's dark setting",
+      "area": "Light & dark theme",
+      "text": "The site does not follow the visitor's dark mode setting on a first visit."
+    },
+    {
+      "match": "email delivery not tested",
+      "area": "Contact form",
+      "text": "These checks never send a real message: the form's reply is simulated. Whether messages actually reach the studio's inbox is checked by hand."
+    },
+    {
+      "match": "the Work filter resets when coming back",
+      "area": "Work & project pages",
+      "text": "After opening a project and pressing Back, the Work page forgets which filter the visitor had chosen and shows all projects again."
+    },
+    {
+      "match": "says nothing when copying fails",
+      "area": "Work & project pages",
+      "text": "If the browser does not allow copying, the \"Copy link\" button gives no sign that the link was not copied."
+    },
+    {
+      "match": "slow page:",
+      "area": "Speed",
+      "text": "Some pages took more than 3 seconds to load during this run."
+    },
+    {
+      "match": "heavy on mobile data",
+      "area": "Speed",
+      "text": "Some pages download more than 1 MB, which is heavy for visitors on mobile data."
+    }
+  ],
+  "skipped": [
+    {
+      "match": "REAL_SUBMISSION",
+      "label": "would send a real message to the studio, so they only run when asked",
+      "one": "would send a real message to the studio, so it only runs when asked"
+    },
+    {
+      "match": "header scrolls away",
+      "label": "only apply to wide screens",
+      "one": "only applies to wide screens"
+    },
+    {
+      "match": "no longer on the Work page|has no filters|does not state a picture size",
+      "label": "had nothing to check on the site today",
+      "one": "had nothing to check on the site today"
+    }
+  ],
+  "devices": {
+    "desktop": "Desktop (Chrome)",
+    "mobile": "Android phone (Chrome)",
+    "small-android": "Small Android phone (Chrome)",
+    "iphone": "iPhone (Safari)",
+    "tablet": "iPad (Safari)",
+    "mobile-landscape": "Android phone, landscape (Chrome)",
+    "safari": "Desktop (Safari)"
+  }
+}

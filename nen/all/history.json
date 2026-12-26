@@ -1,0 +1,688 @@
+[
+  {
+    "when": "2026-12-22T11:09:02.792Z",
+    "source": "Local",
+    "passed": 573,
+    "failed": 125,
+    "issues": 71,
+    "skipped": 65,
+    "keys": [
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/what-we-do/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/pricing/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/sample-report/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /technology/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /publish-plus/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /press-releases/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /press-releases/page/2/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /press-releases/archive/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /tag/philippines/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /for-journalists/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /media-platform/events/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/team/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/our-network/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/industry-insights/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/guides/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/case-studies/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/form/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /internships/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /privacy/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /terms/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > headings do not skip levels",
+      "accessibility.spec.ts > /strategic-communications/pricing/ can be used with the keyboard and shows where focus is",
+      "accessibility.spec.ts > /for-journalists/ can be used with the keyboard and shows where focus is",
+      "contact.spec.ts > valid inquiry is sent with the chosen topic and confirmed",
+      "contact.spec.ts > the button says it is sending and nothing can be sent twice",
+      "contact.spec.ts > the server’s own reason is shown when it gives one",
+      "internships.spec.ts > a complete application is sent and confirmed",
+      "internships.spec.ts > optional fields left empty are not sent",
+      "links.spec.ts > external links are not dead",
+      "navigation.spec.ts > / Escape closes an open submenu",
+      "navigation.spec.ts > /media-platform/events/ submenu buttons tell screen readers whether the submenu is open",
+      "navigation.spec.ts > /media-platform/events/ Escape closes an open submenu",
+      "newsletter.spec.ts > a valid email is sent and confirmed",
+      "newsletter.spec.ts > the server’s reason is shown when it refuses the email",
+      "newsletter.spec.ts > the journalists page has its own signup that sends the same request",
+      "pages.spec.ts > / loads",
+      "pages.spec.ts > /strategic-communications/ loads",
+      "pages.spec.ts > /strategic-communications/what-we-do/ loads",
+      "pages.spec.ts > /strategic-communications/pricing/ loads",
+      "pages.spec.ts > /strategic-communications/sample-report/ loads",
+      "pages.spec.ts > /technology/ loads",
+      "pages.spec.ts > /publish-plus/ loads",
+      "pages.spec.ts > /press-releases/ loads",
+      "pages.spec.ts > /press-releases/page/2/ loads",
+      "pages.spec.ts > /press-releases/archive/ loads",
+      "pages.spec.ts > /tag/philippines/ loads",
+      "pages.spec.ts > /for-journalists/ loads",
+      "pages.spec.ts > /media-platform/events/ loads",
+      "pages.spec.ts > /about/ loads",
+      "pages.spec.ts > /about/team/ loads",
+      "pages.spec.ts > /about/our-network/ loads",
+      "pages.spec.ts > /knowledge-hub/ loads",
+      "pages.spec.ts > /knowledge-hub/section/industry-insights/ loads",
+      "pages.spec.ts > /knowledge-hub/section/guides/ loads",
+      "pages.spec.ts > /knowledge-hub/section/case-studies/ loads",
+      "pages.spec.ts > /contact/ loads",
+      "pages.spec.ts > /contact/form/ loads",
+      "pages.spec.ts > /internships/ loads",
+      "pages.spec.ts > /privacy/ loads",
+      "pages.spec.ts > /terms/ loads",
+      "pages.spec.ts > every page title names NEN Digital",
+      "press-releases.spec.ts > opens from the list with its title, date, author and story",
+      "search.spec.ts > the search scripts are served as JavaScript",
+      "search.spec.ts > the search button opens a search box",
+      "search.spec.ts > searching finds a recent release",
+      "search.spec.ts > pressing / opens the newsroom search"
+    ]
+  },
+  {
+    "when": "2026-12-22T12:09:46.570Z",
+    "source": "Local",
+    "passed": 626,
+    "failed": 72,
+    "issues": 37,
+    "skipped": 65,
+    "keys": [
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/what-we-do/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/pricing/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/sample-report/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /technology/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /publish-plus/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /press-releases/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /press-releases/page/2/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /press-releases/archive/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /tag/philippines/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /for-journalists/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /media-platform/events/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/team/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/our-network/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/industry-insights/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/guides/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/case-studies/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/form/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /internships/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /privacy/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /terms/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > headings do not skip levels",
+      "accessibility.spec.ts > /strategic-communications/pricing/ can be used with the keyboard and shows where focus is",
+      "accessibility.spec.ts > /for-journalists/ can be used with the keyboard and shows where focus is",
+      "links.spec.ts > external links are not dead",
+      "navigation.spec.ts > / Escape closes an open submenu",
+      "navigation.spec.ts > /media-platform/events/ submenu buttons tell screen readers whether the submenu is open",
+      "navigation.spec.ts > /media-platform/events/ Escape closes an open submenu",
+      "pages.spec.ts > every page title names NEN Digital",
+      "search.spec.ts > the search scripts are served as JavaScript",
+      "search.spec.ts > the search button opens a search box",
+      "search.spec.ts > searching finds a recent release",
+      "search.spec.ts > pressing / opens the newsroom search"
+    ]
+  },
+  {
+    "when": "2026-12-22T15:04:22.576Z",
+    "source": "Local",
+    "passed": 631,
+    "failed": 67,
+    "issues": 37,
+    "skipped": 65,
+    "keys": [
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/what-we-do/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/pricing/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/sample-report/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /technology/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /publish-plus/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /press-releases/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /press-releases/page/2/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /press-releases/archive/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /tag/philippines/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /for-journalists/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /media-platform/events/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/team/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/our-network/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/industry-insights/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/guides/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/case-studies/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/form/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /internships/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /privacy/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /terms/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > headings do not skip levels",
+      "accessibility.spec.ts > /strategic-communications/pricing/ can be used with the keyboard and shows where focus is",
+      "accessibility.spec.ts > /for-journalists/ can be used with the keyboard and shows where focus is",
+      "links.spec.ts > external links are not dead",
+      "navigation.spec.ts > / Escape closes an open submenu",
+      "navigation.spec.ts > /media-platform/events/ submenu buttons tell screen readers whether the submenu is open",
+      "navigation.spec.ts > /media-platform/events/ Escape closes an open submenu",
+      "pages.spec.ts > every page title names NEN Digital",
+      "search.spec.ts > the search scripts are served as JavaScript",
+      "search.spec.ts > the search button opens a search box",
+      "search.spec.ts > searching finds a recent release",
+      "search.spec.ts > pressing / opens the newsroom search"
+    ]
+  },
+  {
+    "when": "2026-12-22T16:30:07.295Z",
+    "source": "Local",
+    "passed": 634,
+    "failed": 67,
+    "issues": 37,
+    "skipped": 62,
+    "keys": [
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/what-we-do/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/pricing/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /strategic-communications/sample-report/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /technology/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /publish-plus/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /press-releases/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /press-releases/page/2/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /press-releases/archive/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /tag/philippines/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /for-journalists/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /media-platform/events/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/team/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /about/our-network/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/industry-insights/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/guides/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/case-studies/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/form/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /internships/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /privacy/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /terms/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > headings do not skip levels",
+      "accessibility.spec.ts > /strategic-communications/pricing/ can be used with the keyboard and shows where focus is",
+      "accessibility.spec.ts > /for-journalists/ can be used with the keyboard and shows where focus is",
+      "links.spec.ts > external links are not dead",
+      "navigation.spec.ts > / Escape closes an open submenu",
+      "navigation.spec.ts > /media-platform/events/ submenu buttons tell screen readers whether the submenu is open",
+      "navigation.spec.ts > /media-platform/events/ Escape closes an open submenu",
+      "pages.spec.ts > every page title names NEN Digital",
+      "search.spec.ts > the search scripts are served as JavaScript",
+      "search.spec.ts > the search button opens a search box",
+      "search.spec.ts > searching finds a recent release",
+      "search.spec.ts > pressing / opens the newsroom search"
+    ]
+  },
+  {
+    "when": "2026-12-23T04:25:37.687Z",
+    "source": "Local",
+    "passed": 691,
+    "failed": 10,
+    "issues": 6,
+    "skipped": 62,
+    "keys": [
+      "accessibility.spec.ts > /media-platform/events/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/industry-insights/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/case-studies/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/form/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /internships/ meets WCAG 2.2 AA checks",
+      "pages.spec.ts > /publish-plus/ loads"
+    ]
+  },
+  {
+    "when": "2026-12-23T04:25:47.139Z",
+    "source": "Local",
+    "passed": 691,
+    "failed": 10,
+    "issues": 6,
+    "skipped": 62,
+    "keys": [
+      "accessibility.spec.ts > /media-platform/events/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/industry-insights/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /knowledge-hub/section/case-studies/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /contact/form/ meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /internships/ meets WCAG 2.2 AA checks",
+      "pages.spec.ts > /publish-plus/ loads"
+    ]
+  },
+  {
+    "when": "2026-12-23T11:03:06.246Z",
+    "source": "Local",
+    "passed": 701,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 62,
+    "keys": []
+  },
+  {
+    "when": "2026-12-23T11:51:14.303Z",
+    "source": "Local",
+    "passed": 896,
+    "failed": 13,
+    "issues": 8,
+    "skipped": 70,
+    "keys": [
+      "accessibility.spec.ts > / Tab never moves to something hidden or off the screen",
+      "accessibility.spec.ts > /press-releases/ Tab never moves to something hidden or off the screen",
+      "accessibility.spec.ts > every page fits a 320-pixel-wide window (400% zoom) without sideways scrolling",
+      "consent.spec.ts > a visitor can change their cookie choice later",
+      "search.spec.ts > Escape closes the search",
+      "seo.spec.ts > every page in the sitemap loads directly and is listed once",
+      "seo.spec.ts > titles of articles, events, tag and author pages name NEN Digital and are not doubled",
+      "signup-email.spec.ts > a new visitor receives the verification code by email"
+    ]
+  },
+  {
+    "when": "2026-12-23T12:55:01.288Z",
+    "source": "Local",
+    "passed": 899,
+    "failed": 10,
+    "issues": 6,
+    "skipped": 70,
+    "keys": [
+      "accessibility.spec.ts > / Tab never moves to something hidden or off the screen",
+      "accessibility.spec.ts > /press-releases/ Tab never moves to something hidden or off the screen",
+      "accessibility.spec.ts > every page fits a 320-pixel-wide window (400% zoom) without sideways scrolling",
+      "consent.spec.ts > a visitor can change their cookie choice later",
+      "seo.spec.ts > every page in the sitemap loads directly and is listed once",
+      "seo.spec.ts > titles of articles, events, tag and author pages name NEN Digital and are not doubled"
+    ]
+  },
+  {
+    "when": "2026-12-23T15:16:01.493Z",
+    "source": "Local",
+    "passed": 985,
+    "failed": 15,
+    "issues": 7,
+    "skipped": 70,
+    "keys": [
+      "accessibility.spec.ts > / Tab never moves to something hidden or off the screen",
+      "accessibility.spec.ts > /press-releases/ Tab never moves to something hidden or off the screen",
+      "accessibility.spec.ts > every page fits a 320-pixel-wide window (400% zoom) without sideways scrolling",
+      "account.spec.ts > passwords that do not match are caught before sending",
+      "consent.spec.ts > a visitor can change their cookie choice later",
+      "seo.spec.ts > every page in the sitemap loads directly and is listed once",
+      "seo.spec.ts > titles of articles, events, tag and author pages name NEN Digital and are not doubled"
+    ]
+  },
+  {
+    "when": "2026-12-23T16:52:15.101Z",
+    "source": "Local",
+    "passed": 1129,
+    "failed": 26,
+    "issues": 15,
+    "skipped": 72,
+    "keys": [
+      "accessibility.spec.ts > / Tab never moves to something hidden or off the screen",
+      "accessibility.spec.ts > /press-releases/ Tab never moves to something hidden or off the screen",
+      "accessibility.spec.ts > every page fits a 320-pixel-wide window (400% zoom) without sideways scrolling",
+      "accessibility.spec.ts > account and detail pages have exactly one main heading, without skipped levels",
+      "accessibility.spec.ts > / text is readable in the dark theme",
+      "accessibility.spec.ts > /contact/ text is readable in the dark theme",
+      "account.spec.ts > passwords that do not match are caught before sending",
+      "consent.spec.ts > a visitor can change their cookie choice later",
+      "member.spec.ts > Flux's tip does not cover the button that sends a release",
+      "member.spec.ts > the scoop form has room around its labels, so none are cut off",
+      "member.spec.ts > the folded menu's arrow is fully visible and clickable",
+      "member.spec.ts > only one button folds the menu on desktop",
+      "member.spec.ts > the empty notifications message lines up with the panel heading",
+      "seo.spec.ts > every page in the sitemap loads directly and is listed once",
+      "seo.spec.ts > titles of articles, events, tag and author pages name NEN Digital and are not doubled"
+    ]
+  },
+  {
+    "when": "2026-12-23T17:56:51.744Z",
+    "source": "Local",
+    "passed": 1119,
+    "failed": 36,
+    "issues": 17,
+    "skipped": 72,
+    "keys": [
+      "accessibility.spec.ts > / Tab never moves to something hidden or off the screen",
+      "accessibility.spec.ts > /press-releases/ Tab never moves to something hidden or off the screen",
+      "accessibility.spec.ts > every page fits a 320-pixel-wide window (400% zoom) without sideways scrolling",
+      "accessibility.spec.ts > account and detail pages have exactly one main heading, without skipped levels",
+      "accessibility.spec.ts > / text is readable in the dark theme",
+      "accessibility.spec.ts > /contact/ text is readable in the dark theme",
+      "account.spec.ts > passwords that do not match are caught before sending",
+      "consent.spec.ts > a visitor can change their cookie choice later",
+      "contact.spec.ts > confirmation and error messages are announced to screen readers",
+      "internships.spec.ts > confirmation and error messages are announced to screen readers",
+      "member.spec.ts > Flux's tip does not cover the button that sends a release",
+      "member.spec.ts > the scoop form has room around its labels, so none are cut off",
+      "member.spec.ts > the folded menu's arrow is fully visible and clickable",
+      "member.spec.ts > only one button folds the menu on desktop",
+      "member.spec.ts > the empty notifications message lines up with the panel heading",
+      "seo.spec.ts > every page in the sitemap loads directly and is listed once",
+      "seo.spec.ts > titles of articles, events, tag and author pages name NEN Digital and are not doubled"
+    ]
+  },
+  {
+    "when": "2026-12-24T05:55:27.307Z",
+    "source": "Local",
+    "passed": 933,
+    "failed": 34,
+    "issues": 19,
+    "skipped": 67,
+    "keys": [
+      "accessibility.spec.ts > / Tab never moves to something hidden or off the screen",
+      "accessibility.spec.ts > /press-releases/ Tab never moves to something hidden or off the screen",
+      "accessibility.spec.ts > every page fits a 320-pixel-wide window (400% zoom) without sideways scrolling",
+      "accessibility.spec.ts > account and detail pages have exactly one main heading, without skipped levels",
+      "accessibility.spec.ts > / text is readable in the dark theme",
+      "accessibility.spec.ts > /contact/ text is readable in the dark theme",
+      "account.spec.ts > passwords that do not match are caught before sending",
+      "consent.spec.ts > a visitor can change their cookie choice later",
+      "contact.spec.ts > confirmation and error messages are announced to screen readers",
+      "internships.spec.ts > confirmation and error messages are announced to screen readers",
+      "member.spec.ts > Flux's tip does not cover the button that sends a release",
+      "member.spec.ts > the scoop form has room around its labels, so none are cut off",
+      "member.spec.ts > the folded menu's arrow is fully visible and clickable",
+      "member.spec.ts > only one button folds the menu on desktop",
+      "member.spec.ts > the empty notifications message lines up with the panel heading",
+      "seo.spec.ts > every page in the sitemap loads directly and is listed once",
+      "seo.spec.ts > titles of articles, events, tag and author pages name NEN Digital and are not doubled",
+      "signup-email.spec.ts > a newsletter sign-up sends a confirmation email that leads back to the site",
+      "signup-email.spec.ts > a member who forgot their password gets an email that opens the reset page"
+    ],
+    "first": {
+      "accessibility.spec.ts > / Tab never moves to something hidden or off the screen": "2026-12-23T11:51:14.303Z",
+      "accessibility.spec.ts > /press-releases/ Tab never moves to something hidden or off the screen": "2026-12-23T11:51:14.303Z",
+      "accessibility.spec.ts > every page fits a 320-pixel-wide window (400% zoom) without sideways scrolling": "2026-12-23T11:51:14.303Z",
+      "accessibility.spec.ts > account and detail pages have exactly one main heading, without skipped levels": "2026-12-23T16:52:15.101Z",
+      "accessibility.spec.ts > / text is readable in the dark theme": "2026-12-23T16:52:15.101Z",
+      "accessibility.spec.ts > /contact/ text is readable in the dark theme": "2026-12-23T16:52:15.101Z",
+      "account.spec.ts > passwords that do not match are caught before sending": "2026-12-23T15:16:01.493Z",
+      "consent.spec.ts > a visitor can change their cookie choice later": "2026-12-23T11:51:14.303Z",
+      "contact.spec.ts > confirmation and error messages are announced to screen readers": "2026-12-23T17:56:51.744Z",
+      "internships.spec.ts > confirmation and error messages are announced to screen readers": "2026-12-23T17:56:51.744Z",
+      "member.spec.ts > Flux's tip does not cover the button that sends a release": "2026-12-23T16:52:15.101Z",
+      "member.spec.ts > the scoop form has room around its labels, so none are cut off": "2026-12-23T16:52:15.101Z",
+      "member.spec.ts > the folded menu's arrow is fully visible and clickable": "2026-12-23T16:52:15.101Z",
+      "member.spec.ts > only one button folds the menu on desktop": "2026-12-23T16:52:15.101Z",
+      "member.spec.ts > the empty notifications message lines up with the panel heading": "2026-12-23T16:52:15.101Z",
+      "seo.spec.ts > every page in the sitemap loads directly and is listed once": "2026-12-23T11:51:14.303Z",
+      "seo.spec.ts > titles of articles, events, tag and author pages name NEN Digital and are not doubled": "2026-12-23T11:51:14.303Z",
+      "signup-email.spec.ts > a newsletter sign-up sends a confirmation email that leads back to the site": "2026-12-24T05:55:27.307Z",
+      "signup-email.spec.ts > a member who forgot their password gets an email that opens the reset page": "2026-12-24T05:55:27.307Z"
+    },
+    "info": {
+      "accessibility.spec.ts > / Tab never moves to something hidden or off the screen": {
+        "area": "Accessibility",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "On desktop, pressing Tab moves into the phone menu, which is hidden off the side of the screen: Sign in, Subscribe, every menu section, topic links and social links."
+      },
+      "accessibility.spec.ts > /press-releases/ Tab never moves to something hidden or off the screen": {
+        "area": "Accessibility",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "On desktop, pressing Tab moves into the phone menu, which is hidden off the side of the screen: Sign in, Subscribe, every menu section, topic links and social links."
+      },
+      "accessibility.spec.ts > every page fits a 320-pixel-wide window (400% zoom) without sideways scrolling": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "When the page is zoomed in to 400% (or shown 320 pixels wide), the phone menu, which should be hidden off the side of the screen, makes the page wider than the screen (its Sign in, Subscribe and Home links stick out), so it scrolls sideways. Same cause as Tab moving into the hidden phone menu."
+      },
+      "accessibility.spec.ts > account and detail pages have exactly one main heading, without skipped levels": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "On individual press releases, Knowledge Hub articles and the author page, the headings jump from the main title straight to third-level headings, skipping the second level."
+      },
+      "accessibility.spec.ts > / text is readable in the dark theme": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "In the dark theme, the small red badges above some headings on the home page are too faint against the background."
+      },
+      "accessibility.spec.ts > /contact/ text is readable in the dark theme": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "In the dark theme, the small label above the main heading on the Contact page is too faint against the background."
+      },
+      "account.spec.ts > passwords that do not match are caught before sending": {
+        "area": "Sign in & sign-up",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "When someone sets a new password and the two boxes don't match, the page doesn't warn them and sends the form anyway. The server then refuses it with \"Passwords do not match.\" The sign-up page, by contrast, warns straight away and won't send."
+      },
+      "consent.spec.ts > a visitor can change their cookie choice later": {
+        "area": "Cookie consent",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "Once a visitor answers the cookie banner, there is no way to change their choice. The site has a cookie settings panel, but no link to open it anywhere — not in the footer and not in the Privacy Policy."
+      },
+      "contact.spec.ts > confirmation and error messages are announced to screen readers": {
+        "area": "Contact",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "The form has no message area ready on the page before it is sent. The \"sent\" or error message is added only afterwards, together with its text, and screen readers often don't read out a message added that way."
+      },
+      "internships.spec.ts > confirmation and error messages are announced to screen readers": {
+        "area": "Internships",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "The form has no message area ready on the page before it is sent. The \"sent\" or error message is added only afterwards, together with its text, and screen readers often don't read out a message added that way."
+      },
+      "member.spec.ts > Flux's tip does not cover the button that sends a release": {
+        "area": "Sign in & sign-up",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "On the Send a release page, Flux's tip bubble pops up on top of the red \"Send to the newsroom\" button at some laptop screen sizes. In a 1280×720 window it hides the whole button, which can't be clicked until the member closes the tip (\"Got it\" or \"Hide Flux\"); at 1440×900 it covers most of it."
+      },
+      "member.spec.ts > the scoop form has room around its labels, so none are cut off": {
+        "area": "Sign in & sign-up",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The Share a scoop form has no space inside its card, so \"What is the story?\" and \"Tell us more\" start 1 pixel from the card's edge, and the left side of the \"W\" can look cut off (it was seen cut during manual testing)."
+      },
+      "member.spec.ts > the folded menu's arrow is fully visible and clickable": {
+        "area": "Sign in & sign-up",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "When the side menu is folded, the arrow that opens it again sticks out past the menu and the top bar covers its right half, so only part of the arrow shows and its middle can't be clicked."
+      },
+      "member.spec.ts > only one button folds the menu on desktop": {
+        "area": "Sign in & sign-up",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "On desktop, the menu (hamburger) button at the top and the arrow on the side menu do exactly the same thing: both fold the side menu and open it again."
+      },
+      "member.spec.ts > the empty notifications message lines up with the panel heading": {
+        "area": "Sign in & sign-up",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "When there are no notifications, \"You are all caught up.\" sits right against the left edge of the panel, about 14 pixels out of line with the \"Notifications\" heading and the note below it."
+      },
+      "seo.spec.ts > every page in the sitemap loads directly and is listed once": {
+        "area": "Search engines & feeds",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The sitemap given to search engines lists two old addresses that now move elsewhere (/media-platform/ and /strategic-communications/case-studies/), and lists Publish+ and Knowledge Hub twice."
+      },
+      "seo.spec.ts > titles of articles, events, tag and author pages name NEN Digital and are not doubled": {
+        "area": "Search engines & feeds",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The author page's title reads \"NEN Digital - NEN Digital\", and the Knowledge Hub article's title (\"Local SEO Guide for 2027\") does not mention NEN Digital."
+      },
+      "signup-email.spec.ts > a newsletter sign-up sends a confirmation email that leads back to the site": {
+        "area": "Sign in & sign-up",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "The newsletter confirmation email arrives, but its confirm button leads to a page that never loads: the link first goes through the email provider's (Brevo) click-tracking address, which is not answering. Brevo also reported a service incident at the same time (24 Dec), so this may be temporary."
+      },
+      "signup-email.spec.ts > a member who forgot their password gets an email that opens the reset page": {
+        "area": "Sign in & sign-up",
+        "severity": "High",
+        "kind": "new",
+        "summary": "The password reset email arrives, but its \"choose a new password\" button leads to a page that never loads: the link first goes through the email provider's (Brevo) click-tracking address, which is not answering. Brevo also reported a service incident at the same time (24 Dec), so this may be temporary."
+      }
+    },
+    "flaky": 0,
+    "notes": 8
+  },
+  {
+    "when": "2026-12-26T04:41:39.103Z",
+    "source": "Local",
+    "passed": 940,
+    "failed": 27,
+    "issues": 11,
+    "skipped": 67,
+    "keys": [
+      "account.spec.ts > passwords that do not match are caught before sending",
+      "links.spec.ts > external links are not dead",
+      "member.spec.ts > Flux's tip does not cover the button that sends a release",
+      "member.spec.ts > the folded menu's arrow is fully visible and clickable",
+      "member.spec.ts > only one button folds the menu on desktop",
+      "pages.spec.ts > /press-releases/qa-no-such-release/ (a made-up address) is a proper not-found page",
+      "pages.spec.ts > /knowledge-hub/qa-no-such-article/ (a made-up address) is a proper not-found page",
+      "pages.spec.ts > /tag/qa-no-such-tag/ (a made-up address) is a proper not-found page",
+      "pages.spec.ts > /author/qa-no-such-author/ (a made-up address) is a proper not-found page",
+      "signup-email.spec.ts > a newsletter sign-up sends a confirmation email that leads back to the site",
+      "signup-email.spec.ts > a member who forgot their password gets an email that opens the reset page"
+    ],
+    "first": {
+      "account.spec.ts > passwords that do not match are caught before sending": "2026-12-23T15:16:01.493Z",
+      "links.spec.ts > external links are not dead": "2026-12-22T11:09:02.792Z",
+      "member.spec.ts > Flux's tip does not cover the button that sends a release": "2026-12-23T16:52:15.101Z",
+      "member.spec.ts > the folded menu's arrow is fully visible and clickable": "2026-12-23T16:52:15.101Z",
+      "member.spec.ts > only one button folds the menu on desktop": "2026-12-23T16:52:15.101Z",
+      "pages.spec.ts > /press-releases/qa-no-such-release/ (a made-up address) is a proper not-found page": "2026-12-26T04:41:39.103Z",
+      "pages.spec.ts > /knowledge-hub/qa-no-such-article/ (a made-up address) is a proper not-found page": "2026-12-26T04:41:39.103Z",
+      "pages.spec.ts > /tag/qa-no-such-tag/ (a made-up address) is a proper not-found page": "2026-12-26T04:41:39.103Z",
+      "pages.spec.ts > /author/qa-no-such-author/ (a made-up address) is a proper not-found page": "2026-12-26T04:41:39.103Z",
+      "signup-email.spec.ts > a newsletter sign-up sends a confirmation email that leads back to the site": "2026-12-24T05:55:27.307Z",
+      "signup-email.spec.ts > a member who forgot their password gets an email that opens the reset page": "2026-12-24T05:55:27.307Z"
+    },
+    "info": {
+      "account.spec.ts > passwords that do not match are caught before sending": {
+        "area": "Sign in & sign-up",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website now warns when the two passwords do not match and holds the form back. Our check still expected the old page."
+      },
+      "links.spec.ts > external links are not dead": {
+        "area": "Links",
+        "severity": "Medium",
+        "kind": "site",
+        "summary": "The Philippine Design Fest link (on the Homepage and Our Network page) goes to a page that no longer exists."
+      },
+      "member.spec.ts > Flux's tip does not cover the button that sends a release": {
+        "area": "Sign in & sign-up",
+        "severity": "Medium",
+        "kind": "site",
+        "summary": "On the Send a release page, Flux's tip bubble pops up on top of the red \"Send to the newsroom\" button at some laptop screen sizes. In a 1280×720 window it hides the whole button, which can't be clicked until the member closes the tip (\"Got it\" or \"Hide Flux\"); at 1440×900 it covers most of it."
+      },
+      "member.spec.ts > the folded menu's arrow is fully visible and clickable": {
+        "area": "Sign in & sign-up",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The arrow this check looked for is gone: one button now folds and opens the side menu. Our check still expected the arrow."
+      },
+      "member.spec.ts > only one button folds the menu on desktop": {
+        "area": "Sign in & sign-up",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website now has a single button for the side menu. Our check still expected the old second button."
+      },
+      "pages.spec.ts > /press-releases/qa-no-such-release/ (a made-up address) is a proper not-found page": {
+        "area": "Pages load",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The not-found page works and links to the homepage. Our check was looking for an older form of that link."
+      },
+      "pages.spec.ts > /knowledge-hub/qa-no-such-article/ (a made-up address) is a proper not-found page": {
+        "area": "Pages load",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The not-found page works and links to the homepage. Our check was looking for an older form of that link."
+      },
+      "pages.spec.ts > /tag/qa-no-such-tag/ (a made-up address) is a proper not-found page": {
+        "area": "Pages load",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The not-found page works and links to the homepage. Our check was looking for an older form of that link."
+      },
+      "pages.spec.ts > /author/qa-no-such-author/ (a made-up address) is a proper not-found page": {
+        "area": "Pages load",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The not-found page works and links to the homepage. Our check was looking for an older form of that link."
+      },
+      "signup-email.spec.ts > a newsletter sign-up sends a confirmation email that leads back to the site": {
+        "area": "Sign in & sign-up",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The confirmation email works: read in a different test inbox, it was complete and its button led to the right place. The inbox used by our check showed it blank."
+      },
+      "signup-email.spec.ts > a member who forgot their password gets an email that opens the reset page": {
+        "area": "Sign in & sign-up",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "Not confirmed. The password reset email arrives, but our test inbox shows it blank, so its button could not be checked. The inbox is the likely cause, but this has not been proven."
+      }
+    },
+    "flaky": 0,
+    "notes": 3
+  },
+  {
+    "when": "2026-12-26T05:21:47.002Z",
+    "source": "Local",
+    "passed": 975,
+    "failed": 5,
+    "issues": 4,
+    "skipped": 67,
+    "keys": [
+      "links.spec.ts > external links are not dead",
+      "member.spec.ts > Flux's tip does not cover the button that sends a release",
+      "signup-email.spec.ts > a newsletter sign-up sends a confirmation email that leads back to the site",
+      "signup-email.spec.ts > a member who forgot their password gets an email that opens the reset page"
+    ],
+    "first": {
+      "links.spec.ts > external links are not dead": "2026-12-22T11:09:02.792Z",
+      "member.spec.ts > Flux's tip does not cover the button that sends a release": "2026-12-23T16:52:15.101Z",
+      "signup-email.spec.ts > a newsletter sign-up sends a confirmation email that leads back to the site": "2026-12-24T05:55:27.307Z",
+      "signup-email.spec.ts > a member who forgot their password gets an email that opens the reset page": "2026-12-24T05:55:27.307Z"
+    },
+    "info": {
+      "links.spec.ts > external links are not dead": {
+        "area": "Links",
+        "severity": "Medium",
+        "kind": "site",
+        "summary": "The Philippine Design Fest link (on the Homepage and Our Network page) goes to a page that no longer exists."
+      },
+      "member.spec.ts > Flux's tip does not cover the button that sends a release": {
+        "area": "Sign in & sign-up",
+        "severity": "Medium",
+        "kind": "site",
+        "summary": "On the Send a release page, Flux's tip bubble pops up on top of the red \"Send to the newsroom\" button at some laptop screen sizes. In a 1280×720 window it hides the whole button, which can't be clicked until the member closes the tip (\"Got it\" or \"Hide Flux\"); at 1440×900 it covers most of it."
+      },
+      "signup-email.spec.ts > a newsletter sign-up sends a confirmation email that leads back to the site": {
+        "area": "Sign in & sign-up",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website limits how many of these requests one visitor can make in a short time. Our checks had already used up that limit today, so this one was refused. Earlier the same day, the confirmation email arrived and its button led to the right place."
+      },
+      "signup-email.spec.ts > a member who forgot their password gets an email that opens the reset page": {
+        "area": "Sign in & sign-up",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "The website limits how many of these requests one visitor can make in a short time. Our checks had already used up that limit today, so this one was refused. Earlier the same day, the reset email arrived, but our test inbox showed it blank, so its button has not been checked."
+      }
+    },
+    "flaky": 0,
+    "notes": 3
+  }
+]

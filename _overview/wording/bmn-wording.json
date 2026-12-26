@@ -1,0 +1,351 @@
+{
+  "name": "Banana Media Network",
+  "_about": [
+    "Wording for the plain-English summary page built by .github/scripts/make-summary.cjs.",
+    "issues: approved wording for known failures, keyed \"<spec file> > <test title>\". type is site (a website issue) or test (our check needs fixing).",
+    "notes: plain wording for notes from passing checks; match is text found in the note.",
+    "skipped: groups for skipped checks; match is a case-insensitive pattern tested against the skip reason, first match wins; label is used for several checks, one for a single check.",
+    "areas: readable area names by spec file, or by a test group name where one file covers several areas.",
+    "devices: plain names for the Playwright projects, shown as \"Seen on\" when a run covers several devices."
+  ],
+  "priorities": {
+    "Critical": "Show-stoppers: the site or a page does not load, or people cannot sign in or register.",
+    "High": "A major feature does not work.",
+    "Medium": "Something does not work properly, or text or behaviour is misleading.",
+    "Low": "Text, sizing, overlaps, missing spaces, colour and contrast, and nice-to-haves."
+  },
+  "areas": {
+    "files": {
+      "accessibility.spec.ts": "Accessibility",
+      "article.spec.ts": "Articles",
+      "business.spec.ts": "Advertise & press",
+      "consent.spec.ts": "Cookie consent",
+      "contact-and-sign-in.spec.ts": "Contact & sign in",
+      "events.spec.ts": "Events",
+      "faq.spec.ts": "FAQ",
+      "home.spec.ts": "Homepage",
+      "layout.spec.ts": "Menus, footer & theme",
+      "links.spec.ts": "Links",
+      "listings.spec.ts": "Archive, topics & feeds",
+      "markets.spec.ts": "Markets",
+      "newsletter.spec.ts": "Newsletter",
+      "pages.spec.ts": "Pages load",
+      "pagination.spec.ts": "Pagination",
+      "search.spec.ts": "Search",
+      "seo.spec.ts": "Search engines & sharing",
+      "signed-in/accessibility.spec.ts": "Accessibility (signed in)",
+      "signed-in/events.spec.ts": "Your events (signed in)",
+      "signed-in/manage.spec.ts": "Your posts (signed in)",
+      "signed-in/portal.spec.ts": "Account & dashboard (signed in)",
+      "signed-in/postings.spec.ts": "Your posts (signed in)",
+      "signed-in/press-releases.spec.ts": "Press releases (signed in)",
+      "signed-in/public-site.spec.ts": "Website while signed in",
+      "signed-in/sign-out.spec.ts": "Account & dashboard (signed in)",
+      "security.spec.ts": "Security settings",
+      "sign-in-with-account.spec.ts": "Contact & sign in"
+    },
+    "groups": {
+      "Builders": "Builders",
+      "Build page": "Builders",
+      "Build screenshots": "Builders",
+      "Jobs": "Jobs",
+      "Job page": "Jobs",
+      "BMN Space": "Space",
+      "Space pages": "Space",
+      "Managing your events (fake list)": "Your events (signed in)"
+    }
+  },
+  "issues": {
+    "accessibility.spec.ts > /contact-us/ has no serious accessibility problems": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Contact page",
+      "summary": "Some text is too faint against its background (8 places, such as the note under the contact options).",
+      "impact": "People with low vision, or reading on a phone in sunlight, may struggle to read it. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /about/ has no serious accessibility problems": {
+      "type": "site",
+      "severity": "Low",
+      "page": "About page",
+      "summary": "Some text is too faint against its background (20 places, such as the small labels above headings).",
+      "impact": "People with low vision, or reading on a phone in sunlight, may struggle to read it. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /faq/ has no serious accessibility problems": {
+      "type": "site",
+      "severity": "Low",
+      "page": "FAQ page",
+      "summary": "The small grey \"last updated\" line is too faint against its background.",
+      "impact": "Harder to read for people with low vision. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /editorial-policy/ has no serious accessibility problems": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Editorial Policy page",
+      "summary": "The small grey \"last updated\" line is too faint against its background.",
+      "impact": "Harder to read for people with low vision. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /corrections/ has no serious accessibility problems": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Corrections page",
+      "summary": "The small grey \"last updated\" line is too faint against its background.",
+      "impact": "Harder to read for people with low vision. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /privacy-policy/ has no serious accessibility problems": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Privacy Policy page",
+      "summary": "The small grey \"last updated\" line is too faint against its background.",
+      "impact": "Harder to read for people with low vision. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /terms/ has no serious accessibility problems": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Terms page",
+      "summary": "The small grey \"last updated\" line is too faint against its background.",
+      "impact": "Harder to read for people with low vision. It fails the WCAG AA accessibility standard."
+    },
+    "article.spec.ts > mute button says what it does": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Articles with audio",
+      "summary": "The sound button is labelled \"Unmute\" while audio is playing.",
+      "impact": "Screen-reader users hear the opposite of what the button does. Sighted visitors are not affected. This comes from Ghost's built-in audio player."
+    },
+    "community-boards.spec.ts > category breadcrumb opens Builders filtered to that category": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Build pages",
+      "summary": "Clicking a build's category (for example \"Artificial Intelligence\") opens Builders showing all builds instead of that category.",
+      "impact": "Visitors don't get the filtered list they clicked for."
+    },
+    "events.spec.ts > listing still shows events or a message": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Events page",
+      "summary": "If the events list fails to load, the page is left empty, with no events and no message.",
+      "impact": "Visitors may think there are no events, with no hint to try again."
+    },
+    "markets.spec.ts > the table says prices are unavailable": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Markets page",
+      "summary": "If prices fail to load, the table is blank. The \"Prices unavailable — Retry\" message exists but is hidden.",
+      "impact": "Visitors see an empty table with no explanation and no way to retry."
+    },
+    "signed-in/events.spec.ts > form messages are announced to screen readers": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "New event form (signed in)",
+      "summary": "Error and success messages on the form are not read aloud by screen readers.",
+      "impact": "Screen-reader users don't find out whether their event was sent or what needs fixing."
+    },
+    "signed-in/manage.spec.ts > the withdraw confirmation stays hidden until Withdraw is clicked": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Your events (signed in)",
+      "summary": "The \"Withdraw this submission?\" question shows straight away, before anyone clicks Withdraw.",
+      "impact": "It looks like a withdrawal is already in progress, which is confusing and makes accidental withdrawals more likely."
+    },
+    "signed-in/manage.spec.ts > Withdraw asks to confirm and Keep it cancels": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Your events (signed in)",
+      "summary": "Clicking \"Keep it\" doesn't close the \"Withdraw this submission?\" question.",
+      "impact": "Organisers can't cancel out of withdrawing cleanly."
+    },
+    "security.spec.ts > the report-only security policy has somewhere to send reports": {
+      "page": "Whole site",
+      "severity": "Low",
+      "summary": "The site sends a second, \"report-only\" copy of its security settings that has nowhere to send its reports, so Safari shows an error on every page.",
+      "impact": "Visitors aren't affected and pages work normally. The extra copy does nothing as it is, and the errors it causes in Safari can hide real problems. It should either be removed or given an address to send reports to."
+    },
+    "security.spec.ts > Cloudflare's bot check is not blocked on Space and sign-in pages": {
+      "page": "Space and sign-in pages",
+      "severity": "Medium",
+      "summary": "The Space pages and the sign-in, register and password-reset pages block Cloudflare's bot-check script.",
+      "impact": "The pages work normally, but Cloudflare can't check for bots there, so protection against automated sign-ups and sign-in attempts is weaker."
+    },
+    "article.spec.ts > FAQ data for search engines matches questions on the page": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Some articles",
+      "summary": "Some articles carry question-and-answer data for search engines (FAQ) whose questions aren't shown anywhere in the article.",
+      "impact": "Readers aren't affected. Google may show those questions in search results, and its rules say FAQ data must match what's on the page, so it can ignore or penalise it. The data is added by hand to each article."
+    },
+    "pages.spec.ts > /events/organiser/?o=qa-does-not-exist shows not found": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Organiser pages",
+      "summary": "An organiser page that doesn't exist loads as a normal page instead of a \"not found\" page. It says \"No events found for that organizer.\"",
+      "impact": "Visitors see a sensible message, but search engines treat every mistyped or removed organiser address as a real, empty page."
+    },
+    "home.spec.ts > Escape closes the mobile menu and puts focus back on the menu button": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Menu on phones and tablets",
+      "summary": "Pressing Escape does not close the open menu on phones and tablets.",
+      "impact": "Keyboard and screen reader users expect Escape to close a menu; they have to find the close button instead."
+    },
+    "accessibility.spec.ts > Events tabs move with the arrow keys, Home and End": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Events",
+      "summary": "The Events tabs do not respond to the arrow keys, Home or End.",
+      "impact": "Keyboard users have to tab through each tab instead of moving between them with the arrow keys, as tabs normally work."
+    },
+    "accessibility.spec.ts > Markets tabs move with the arrow keys, Home and End": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Markets",
+      "summary": "The Markets tabs only half work with the keyboard: the left arrow does nothing from the second tab, the FX tab cannot be reached with the arrows, and Home and End do nothing. The page counts 3 tabs where there are 4.",
+      "impact": "Keyboard users cannot reliably switch between market types."
+    },
+    "sign-in-with-account.spec.ts > says the address is already registered and points to sign in or reset": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Register",
+      "summary": "Registering with an email that already has an account sends the visitor to the sign-in page without saying why.",
+      "impact": "Someone who forgot they had an account is left confused about whether the account was made."
+    },
+    "accessibility.spec.ts > article page has no serious accessibility problems": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Articles",
+      "summary": "Some text on articles (the English-language label) does not stand out enough from its background.",
+      "impact": "Hard to read for people with low vision or on a bright screen."
+    },
+    "accessibility.spec.ts > author page has no serious accessibility problems": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Author pages",
+      "summary": "The stats box on author pages is read out with a different name from what it shows on screen.",
+      "impact": "People using voice control or a screen reader may not find it by what they see."
+    },
+    "signed-in/accessibility.spec.ts > /portal/press-release/new has no serious accessibility problems": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Press release form",
+      "summary": "The text toolbar buttons on the press release form are read out with different names from what they show (for example the Heading button).",
+      "impact": "People using voice control or a screen reader may not find the buttons by what they see."
+    }
+  },
+  "notes": [
+    {
+      "match": "Space logo text has no space",
+      "area": "Accessibility",
+      "text": "The BMN Space logo's hidden label for screen readers reads slightly differently from the logo on screen. Visitors see it correctly."
+    },
+    {
+      "match": "\"Keep me signed in\" is ticked by default",
+      "area": "Sign in",
+      "text": "\"Keep me signed in\" is already ticked on the sign-in page."
+    },
+    {
+      "match": "\"Ongoing\" tab is empty with no message",
+      "area": "Events",
+      "text": "When there are no ongoing events, the \"Ongoing\" tab is blank instead of saying so."
+    },
+    {
+      "match": "Escape does not close the Events Subscribe menu",
+      "area": "Events",
+      "text": "Pressing Escape doesn't close the Subscribe menu."
+    },
+    {
+      "match": "Book a 45-minute call",
+      "area": "Links",
+      "text": "\"Book a 45-minute call\" opens an outside booking site (cal.com). This is expected."
+    },
+    {
+      "match": "privacy.gov.ph",
+      "area": "Links",
+      "text": "The National Privacy Commission website blocks automated checks, so its link could not be confirmed. It is probably fine."
+    },
+    {
+      "match": "/tag/opinion/",
+      "area": "Links",
+      "text": "The sitemap still lists the old Opinion address. It forwards to Op-Ed, so visitors land on the right page."
+    },
+    {
+      "match": "Empty table shows no \"no results\" message",
+      "area": "Markets",
+      "text": "When a symbol search finds nothing, the table is blank instead of saying \"no results\"."
+    },
+    {
+      "match": "ERR_BLOCKED_BY_ORB",
+      "area": "Events",
+      "text": "An image from an event organiser's website (coinferencex.com) was blocked by the browser and did not load."
+    },
+    {
+      "match": "empty search-engine data block",
+      "area": "Search",
+      "text": "The search page has an empty block of search-engine data. The page is hidden from search engines, so this has no effect."
+    },
+    {
+      "match": "Clicking elsewhere does not close the Events Subscribe menu",
+      "area": "Events",
+      "text": "Clicking elsewhere on the page doesn't close the Subscribe menu."
+    },
+    {
+      "match": "ico.org.uk",
+      "area": "Links",
+      "text": "The UK Information Commissioner's Office website blocks automated checks, so its link could not be confirmed. It is probably fine."
+    }
+  ],
+  "skipped": [
+    {
+      "match": "too many tries",
+      "label": "were not checked: the site's sending limit turned the test away (nothing was sent)",
+      "one": "was not checked: the site's sending limit turned the test away (nothing was sent)"
+    },
+    {
+      "match": "mobile navigation",
+      "label": "only apply to phones and tablets",
+      "one": "only applies to phones and tablets"
+    },
+    {
+      "match": "desktop navigation|desktop check|touch screens",
+      "label": "only apply to desktop",
+      "one": "only applies to desktop"
+    },
+    {
+      "match": "clipboard permissions",
+      "label": "only run in Chrome",
+      "one": "only runs in Chrome"
+    },
+    {
+      "match": "Needs the test account|BMN_USER_EMAIL|Nobody signed in",
+      "label": "need the test account login, which this run didn't have",
+      "one": "needs the test account login, which this run didn't have"
+    },
+    {
+      "match": "BMN_UNSUBSCRIBE_URL",
+      "label": "need a newsletter unsubscribe link, which hasn't been saved yet",
+      "one": "needs a newsletter unsubscribe link, which hasn't been saved yet"
+    },
+    {
+      "match": "^Low to no impact issue found",
+      "label": "are known minor issues, switched off on purpose",
+      "one": "is a known minor issue, switched off on purpose"
+    },
+    {
+      "match": "Posts for real|turned off",
+      "label": "are switched off on purpose",
+      "one": "is switched off on purpose"
+    },
+    {
+      "match": "^no |\\bno .*(today|yet)\\b|\\btoday\\b|\\bevery .* has\\b|there are open|only one page|one page of|already fits|not offered|already saved|none of|is empty|has no|have no",
+      "label": "need content the site doesn't have today",
+      "one": "needs content the site doesn't have today"
+    }
+  ],
+  "devices": {
+    "desktop": "Desktop (Chrome)",
+    "signed-in": "Desktop (Chrome, signed in)",
+    "signed-in-android": "Android phone (Chrome, signed in)",
+    "signed-in-iphone": "iPhone (Safari, signed in)",
+    "mobile": "Android phone (Chrome)",
+    "iphone": "iPhone (Safari)",
+    "tablet": "iPad (Safari)"
+  }
+}

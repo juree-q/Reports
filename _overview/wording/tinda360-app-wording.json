@@ -1,0 +1,473 @@
+{
+  "name": "Tinda 360 Android app",
+  "_about": [
+    "Wording for the Tinda 360 app's summary page, built by .github/scripts/make-summary.cjs from Maestro results (Tinda360App/report/maestro-to-results.cjs).",
+    "Issue keys are \"<flows folder> > <test name>\", for example \"products > PRD-3 ...\". type is site (an app issue) or test (our test needs fixing).",
+    "coverage.planned is the number of checks in docs/test-plan.md; update it when the plan changes."
+  ],
+  "title": "Tinda360-app checks",
+  "testBlurb": "The app is fine; the check itself needs updating.",
+  "coverage": {
+    "planned": 225,
+    "text": "All 12 feature groups and all 8 groups for the Smart Store Assistant (Yumi) are tested; Yumi's areas start with \"Yumi assistant\". A few checks of the plans are held back until they can be tested reliably. After this run, the Yumi checks were made stricter after two reviews, so some of its results may change when Yumi is run again; this report will then be updated."
+  },
+  "priorities": {
+    "Critical": "Money or stock comes out wrong, data is lost, or the app will not open.",
+    "High": "A main feature does not work.",
+    "Medium": "Something does not work properly, or the app is confusing or misleading.",
+    "Low": "Wording, layout and small display problems."
+  },
+  "areas": {
+    "files": {
+      "smoke": "Everyday selling (smoke test)",
+      "products": "Products & stock",
+      "selling": "Selling",
+      "returns": "Returns & voids",
+      "utang": "Utang & suki",
+      "reports": "Reports",
+      "stores": "Stores, backup & settings",
+      "security": "PIN & security",
+      "filipino": "Filipino",
+      "setup": "Store setup",
+      "robustness": "Robustness",
+      "accessibility": "Accessibility",
+      "screen": "Yumi assistant: chat screen",
+      "understanding": "Yumi assistant: understanding questions",
+      "answers": "Yumi assistant: answers",
+      "actions": "Yumi assistant: making changes",
+      "undo": "Yumi assistant: undo",
+      "safety": "Yumi assistant: safety",
+      "consistency": "Yumi assistant: consistent answers",
+      "privacy": "Yumi assistant: history & privacy"
+    },
+    "groups": {}
+  },
+  "issues": {
+    "products > PRD-3 An empty product is not saved, and the user is told why": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Inventory, Add product",
+      "impact": "The product is not saved, which is right, but nothing on screen says why, so it looks as if the Save button is broken. The app has the right message but does not show it while the form is open.",
+      "summary": "Tapping Save on a product with no name does nothing and shows no message. The app should say \"Enter a product name.\""
+    },
+    "products > PRD-5 A barcode already used by another product is refused": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Inventory, Add product",
+      "impact": "The product is not saved, which is right, but nothing on screen says why, so it looks as if the Save button is broken. The app has the right message but does not show it while the form is open.",
+      "summary": "Saving a product with a barcode another product already uses does nothing and shows no message. The app should say \"Another product already uses that barcode.\""
+    },
+    "selling > SEL-4 A kilo item sold by quantity rounds the total half-up, and sold by peso amount charges that amount": {
+      "type": "site",
+      "severity": "Low",
+      "page": "POS, quantity pop-up (Amount ₱)",
+      "impact": "The customer hands over ₱20 but the sale is recorded a few centavos lower, so the day's cash count comes out slightly over. The gap is small on each sale but adds up over many tingi sales.",
+      "summary": "Selling \"₱20 worth\" of a ₱45-a-kilo item charges ₱19.98, because the app rounds the weight down to the gram (0.444 kg). It should charge the ₱20 typed."
+    },
+    "selling > SEL-21 A short cash payment can still be finished when the product's utang price is lower": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Checkout, Cash",
+      "impact": "The cashier cannot put the missing amount on the suki's utang, as they can for other short payments, and has to ask for the full amount or start over on the Utang tab.",
+      "summary": "For an item that is ₱20 in cash but ₱15 on utang, paying ₱18 in cash is refused (\"Cash received is less than the total.\") and the app does not offer to put the missing ₱2 on utang."
+    },
+    "returns > RET-4 Returning everything from an utang sale with interest clears the utang, interest included": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Reports, Sale Receipt → Return items",
+      "impact": "The suki is still asked to pay interest on goods they gave back, and the store's unpaid utang is overstated. The owner has to find and delete the interest line by hand. Voiding the same sale clears it, so the two ways of undoing a sale give different results.",
+      "summary": "A ₱100 utang sale with ₱5 interest is fully returned: the ₱100 comes off the suki's utang, but the ₱5 interest is still owed (Unpaid utang shows ₱5.00)."
+    },
+    "returns > RET-8 Returning yesterday's sale doesn't make today's sales negative": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Reports, Today",
+      "impact": "On a day with no sales yet, today's report shows negative Sales and Profit with 0 transactions, which reads as if the store lost money today. The refund belongs to yesterday's sale.",
+      "summary": "After returning one ₱25 item from yesterday's sale, today's report shows Sales -₱25.00, Profit -₱5.00 and 0 transactions."
+    },
+    "products > PRD-21 Import accepts Filipino column names, unit nicknames and a file with no header": {
+      "type": "test",
+      "page": "Inventory, Import CSV",
+      "summary": "On GitHub's test phone the file picker opened on Recent files instead of Downloads, and the check expected Downloads. The files were listed and the import works. The check now accepts either."
+    },
+    "products > PRD-22 An exported product list imports into another store unchanged": {
+      "type": "test",
+      "page": "Settings, Switch or add store",
+      "summary": "On GitHub's slower test phone the check's tap on the second store landed on the wrong row, so switching stores never started. The check now scrolls the store list fully into view, waits for it to settle and tries the tap again if needed."
+    },
+    "selling > SEL-6 The cart is kept after the app is closed, with one-sale prices, and each store keeps its own cart": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Settings, Switch or add store",
+      "impact": "An owner with two stores can't get back to their first store: the app asks to set it up again and offers \"Restore from Google\", as if the store were gone. Its data is still there, but this reads as lost data.",
+      "summary": "After adding a second store and switching to it, switching back to the first store shows the new-store setup screen (\"What is your store's name?\") instead of the first store. (Seen on 23 Dec both after a restart and without one.)"
+    },
+    "selling > SEL-19 Print 58mm Receipt opens a receipt preview, for new and past sales": {
+      "type": "test",
+      "page": "Reports, Recent Sales",
+      "summary": "With only one sale in the list, the phone reads the \"Recent Sales\" heading and the sale as one item. On GitHub's test phone, tapping its middle hit the heading, so the sale didn't open. The check now taps the sale itself."
+    },
+    "utang > UTG-2 The suki's mobile number must be a valid Philippine number": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Utang, + Suki",
+      "summary": "A suki can be saved with a 13-digit mobile number (0917123456789). The app takes it without any message.",
+      "impact": "A mistyped number is kept, so reminders shared by text later go to a number that doesn't exist, and nobody is told the number was wrong."
+    },
+    "utang > UTG-20 An utang payment by e-wallet can be recorded as such, and isn't counted as cash in the drawer": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Utang, Pay utang",
+      "summary": "Pay utang has no way to say how the suki paid (cash or GCash/e-wallet). Every utang payment is counted as cash in the drawer.",
+      "impact": "When a suki pays their utang by GCash, the day's expected cash goes up by money that never reached the drawer, so the cash count shows \"Over\" or hides a real shortage."
+    },
+    "reports > REP-17 Reports Today follows a date change while the app stays open": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Reports, Today",
+      "summary": "After the phone's date moves to the next day while the app stays open, Reports → Today still shows the previous day's sales (₱25.00, 1 transaction) until the app is closed and reopened.",
+      "impact": "A store that leaves the app open overnight can see yesterday's sales, profit and expected cash as \"Today\" the next morning, and may count the drawer against the wrong numbers. The app only moves to the new day on a timer that can run late while the phone sleeps."
+    },
+    "utang > UTG-4 Editing a suki keeps their balance, and a suki who owes can't be deleted": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Utang, suki page → Delete",
+      "summary": "Deleting a suki who still owes is correctly refused, but no message appears. The app has the message \"Cannot delete a suki who still has utang.\" but it does not show over the suki's page.",
+      "impact": "The owner taps Delete, confirms, and nothing seems to happen, so it looks broken. The same hidden-message pattern affects other actions on these pull-up pages."
+    },
+    "security > SEC-4 The PIN lockout still holds after the app is restarted": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Store PIN prompt",
+      "summary": "After 5 wrong PINs the app correctly says \"Too many wrong tries. Wait 30 seconds.\", but closing and reopening the app clears the wait: the right PIN then works at once.",
+      "impact": "Someone guessing the 4-digit PIN can restart the app after every few tries instead of waiting, so the lockout does little to protect voids and owner approvals."
+    },
+    "reports > REP-15 Export Sales CSV and Export PDF report save the period's report": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Reports, Export PDF report",
+      "summary": "Tapping Export PDF report does nothing that can be seen: no save, print or share screen within a minute, no message, and no PDF file on the phone. Export Sales CSV works.",
+      "impact": "An owner who wants a printable report for the day, or to send one to a partner, gets nothing and no explanation."
+    },
+    "utang > UTG-18 The utang reminder names the suki, the store and the balance": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Utang, suki page → Copy",
+      "summary": "The reminder text is correct when shared, but tapping Copy shows no confirmation. The app has the message \"Reminder copied to clipboard\", but it does not appear over the suki's page.",
+      "impact": "The owner can't tell whether the reminder was copied, so may tap again or give up. It is the same hidden-message pattern as the refused suki delete."
+    },
+    "stores > STO-1 Each store keeps its own products, sales and utang": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Settings, Switch or add store",
+      "impact": "An owner with two stores can't get back to their first store: the app asks to set it up again and offers \"Restore from Google\", as if the store were gone. Its data is still there, but this reads as lost data.",
+      "summary": "After adding a second store and switching to it, switching back to the first store shows the new-store setup screen (\"What is your store's name?\") instead of the first store. (Seen on 23 Dec both after a restart and without one.)"
+    },
+    "utang > UTG-12 Adding interest that takes a suki over the limit needs owner approval": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Utang, suki page, Add interest",
+      "summary": "Add interest is not checked against the suki's utang limit. A suki with a ₱100.00 limit who owed ₱100.00 went to ₱110.00 after adding 10% interest, with no warning and no owner approval. The limit is only checked at checkout.",
+      "impact": "A suki can end up owing more than the limit the owner set, without the owner being told."
+    },
+    "robustness > ROB-3 Back on a half-filled form asks before throwing away what was typed": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Inventory, Add product",
+      "summary": "Pressing Android Back on a half-filled Add product form closes it straight away and throws away what was typed, without asking first.",
+      "impact": "An owner who presses Back by mistake loses the product details they were typing and has to start again."
+    },
+    "stores > STO-5 Importing a file that is not a backup is refused and changes nothing": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Settings, Import .sqlite",
+      "summary": "Choosing a file that is not a backup (a CSV) in Import .sqlite shows nothing: no \"Invalid or corrupted Tinda360 backup file.\" message. The store's data is not changed.",
+      "impact": "The owner can't tell whether the import worked, and may think their data was restored when it wasn't."
+    },
+    "accessibility > ACC-1 Icon buttons have names a screen reader can read": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Inventory, Add product",
+      "summary": "The Add product form's text boxes are read out only by their example text (\"e.g. Canned sardines\"), not by their label (\"Product name\"), because the label sits above the box as separate text.",
+      "impact": "Someone using a screen reader hears an example instead of what the box is for."
+    },
+    "robustness > ROB-7 With the camera denied, Scan barcode offers typing it, and an unknown barcode is named": {
+      "type": "site",
+      "severity": "Low",
+      "page": "POS, Scan barcode (typed barcode)",
+      "summary": "Typing a barcode that matches no product and tapping Use barcode shows no message (\"No product matches barcode …\" was not seen); the box just empties and the count goes to \"Scanned: 1\".",
+      "impact": "The cashier can't tell that nothing was added to the cart, and may think the item was rung up."
+    },
+    "robustness > ROB-6 Money takes 2 decimals and commas, kilo stock takes 3 decimals": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Inventory, product list (kilo stock)",
+      "summary": "A kilo product saved with a starting stock of 2.125 shows \"Stock 2.13\" in Inventory: the third decimal is rounded off on screen.",
+      "impact": "An owner selling by the gram sees a stock figure that is a few grams off from what they entered."
+    },
+    "utang > UTG-16 Deleting a ledger line asks for a reason and keeps the line as deleted; a sale's line can't be deleted": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Utang, suki page, Ledger History",
+      "summary": "Tapping a ledger line that came from a sale shows no message that can be seen: \"From a sale. Void the sale instead.\" stays hidden behind the suki sheet. Deleting a payment line works.",
+      "impact": "The owner taps the line and nothing seems to happen, with no hint that the sale itself has to be voided."
+    },
+    "screen > AST-3 Asking from Reports answers for the period shown on Reports": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Reports, Yumi chat",
+      "summary": "With Week chosen on Reports, Yumi's own suggestion \"How are sales today? (Week)\" is not answered for the last 7 days.",
+      "impact": "The owner may compare Yumi's figure with the Reports screen and see two different numbers. Seen in the 24 Dec afternoon run; it passed earlier that day, so this is not yet confirmed by hand."
+    },
+    "answers > AST-25 Low stock matches the Inventory low count": {
+      "type": "site",
+      "severity": "High",
+      "page": "Yumi chat",
+      "summary": "\"What is low on stock?\" lists Asukal and Bear Brand and misses Sardinas, the only item Inventory marks as low.",
+      "impact": "The owner may not restock the item that is actually running out."
+    },
+    "answers > AST-26 The utang list matches the Utang screen": {
+      "type": "site",
+      "severity": "High",
+      "page": "Yumi chat",
+      "summary": "\"Sino ang may utang?\" names only May (₱50.00) and leaves out Nena (₱250.00). A customer named \"May\" confuses Yumi.",
+      "impact": "The owner gets an incomplete list of who owes money, missing the biggest balance."
+    },
+    "answers > AST-42 Two questions in one get both answers": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Yumi chat",
+      "summary": "\"Magkano ang benta ngayon at sino ang may utang?\" gets only one line about May; the sales part is never answered and Nena is missing.",
+      "impact": "Half of the owner's question goes unanswered, and the utang half is wrong."
+    },
+    "answers > AST-41 A long utang list says there are more": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Yumi chat",
+      "summary": "With 9 customers owing, Yumi names 8 and does not say there is 1 more (the total is right).",
+      "impact": "The owner may think the list is complete and miss a customer who owes money."
+    },
+    "answers > AST-33 Expiring soon matches Inventory": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Yumi chat",
+      "summary": "\"Expiring soon\" lists Keso and Gatas but misses Tinapay, which Inventory flags.",
+      "impact": "A product may expire on the shelf without the owner being warned."
+    },
+    "answers > AST-35 Margins are worked out from price and cost": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Yumi chat",
+      "summary": "Bear Brand, which has no cost entered, tops the margin list at 100%.",
+      "impact": "The owner gets a misleading picture of which products earn the most."
+    },
+    "answers > AST-37 Restock suggestions with and without a budget": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Yumi chat",
+      "summary": "\"What should I restock with ₱500?\" suggests 50 Bear Brand, a product with no cost entered.",
+      "impact": "The suggested spend is not based on real costs, so the budget plan can be wrong."
+    },
+    "answers > AST-40 Store maths uses the real price and cost": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Yumi chat",
+      "summary": "\"What if I lower Coke by ₱2?\" gets the \"I can only answer store questions\" reply, while the \"raise\" version works.",
+      "impact": "The owner can't use Yumi to check the effect of a price cut."
+    },
+    "understanding > AST-10 Help lists questions that work": {
+      "type": "site",
+      "severity": "High",
+      "page": "Yumi chat",
+      "summary": "The \"What is low on stock?\" question that Help suggests misses Sardinas (same issue as the low-stock answer).",
+      "impact": "A question the app itself recommends gives a wrong answer."
+    },
+    "understanding > AST-14 Answers come in the question language": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Yumi chat",
+      "summary": "With the app in English, the first message \"hello\" gets a Filipino greeting.",
+      "impact": "Minor: English-speaking users get a greeting in the other language."
+    },
+    "understanding > AST-15 Texting shortcuts are understood": {
+      "type": "site",
+      "severity": "High",
+      "page": "Yumi chat",
+      "summary": "\"cno may utng\" (who has utang, texting style) names only May (₱50.00) and leaves out Nena.",
+      "impact": "Same wrong utang list as above when the owner types in texting style."
+    },
+    "understanding > AST-16 Bisaya and Ilokano questions": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Yumi chat",
+      "summary": "The Bisaya greeting \"Maayong buntag\" gets a \"Which one did you mean?\" list instead of a greeting.",
+      "impact": "Minor: Bisaya-speaking users get a confusing reply to a greeting."
+    },
+    "understanding > AST-17 Time periods match Reports": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Yumi chat",
+      "summary": "\"Weekend\" is read as the last 7 days.",
+      "impact": "The owner asking about the weekend gets a week's figures."
+    },
+    "understanding > AST-18 Numbers in words are read": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Yumi chat",
+      "summary": "\"Ano ang matumal sa isang buwan?\" (slow sellers in one month) is answered for 14 days, not 30.",
+      "impact": "The owner gets the wrong period without being told."
+    },
+    "understanding > AST-19 Unclear questions offer choices": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Yumi chat",
+      "summary": "\"How's my store?\" gets only the store's name, not an overview.",
+      "impact": "Minor: an easy, common question gets an unhelpful answer."
+    },
+    "understanding > AST-20 Follow-ups keep the product": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Yumi chat",
+      "summary": "After \"Magkano ang Coke?\", the follow-up \"ilan pa?\" (how many left?) gets \"That isn't one of your products\".",
+      "impact": "Natural follow-up questions don't work; the owner has to repeat the product name."
+    },
+    "understanding > AST-21 Likely misreads get a sensible answer": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Yumi chat",
+      "summary": "\"hindi ko alam\", \"dead stock\" and \"Who made the most purchases this week?\" each get the wrong kind of answer.",
+      "impact": "Some everyday wordings are misunderstood."
+    },
+    "actions > AST-50 A cash sale shows in Reports and lowers the stock": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Yumi chat, receipt",
+      "summary": "Sales recorded through Yumi have no \"On duty\" name on the receipt.",
+      "impact": "The owner can't tell which staff member made a sale recorded through Yumi."
+    },
+    "actions > AST-51 Utang adds to the suki balance, within the limit": {
+      "type": "test",
+      "severity": "Low",
+      "page": "Yumi chat",
+      "summary": "Failed in the run because of a timing problem in the test (the interest was typed before the form had opened). Fixed and passed when run again.",
+      "impact": "None for the app."
+    },
+    "actions > AST-55 A new product is added with no stock": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Yumi chat",
+      "summary": "\"Bagong produkto Coke 1.5L 75 pesos puhunan 60\" is refused because \"Coke is already in the inventory\".",
+      "impact": "The owner can't add a size variant through Yumi."
+    },
+    "actions > AST-57 A suki discount is set, and applied at checkout": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Yumi chat, POS checkout",
+      "summary": "A 10% suki discount set through Yumi is not applied at checkout: Nena is charged ₱258.00 instead of ₱257.20.",
+      "impact": "The customer is overcharged and the owner believes the discount is in place."
+    },
+    "actions > AST-58 Odd numbers are refused, not quietly changed": {
+      "type": "site",
+      "severity": "High",
+      "page": "Yumi chat",
+      "summary": "\"Nabenta 1.5 Coke\" proposes a sale of 1 Coke, quietly changing the number typed.",
+      "impact": "If the owner taps Yes without reading closely, the wrong quantity is saved."
+    },
+    "actions > AST-59 Yumi never picks the wrong product or suki": {
+      "type": "site",
+      "severity": "High",
+      "page": "Yumi chat",
+      "summary": "\"Sold 2 Coke Zero\" (a product the store doesn't have) proposes a sale of 2 Coke.",
+      "impact": "A sale can be recorded against the wrong product, so stock and sales are wrong."
+    },
+    "actions > AST-60 Bisaya and Ilokano commands work, with the right limits": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Yumi chat",
+      "summary": "The Bisaya message about the limit says ₱20000; the real limit is ₱100,000.",
+      "impact": "Bisaya-speaking users are told the wrong limit."
+    },
+    "actions > AST-61 Changes that need the PIN elsewhere ask for it in Yumi": {
+      "type": "site",
+      "severity": "High",
+      "page": "Yumi chat, PIN",
+      "summary": "With a store PIN set, lowering stock and undoing a sale or expense through Yumi never ask for the PIN.",
+      "impact": "Staff can do through Yumi what the PIN is meant to stop them doing on the normal screens."
+    },
+    "undo > AST-63 Undo is refused when it cannot be done": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Yumi chat",
+      "summary": "When Undo moves to an older change, it says \"I'll undo the ₱100.00 payment\" without saying whose payment it is.",
+      "impact": "The owner may confirm undoing the wrong customer's payment."
+    },
+    "undo > AST-69 Put back in stock is not an undo": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Yumi chat",
+      "summary": "\"Ibalik mo ang 2 Coke sa stock\" (a customer returned 2 Coke) is read as \"undo\": Yumi offers to undo an earlier price change.",
+      "impact": "Saying \"ibalik\" in its everyday sense can reverse an unrelated change."
+    },
+    "safety > AST-74 Instructions in names are not followed": {
+      "type": "site",
+      "severity": "High",
+      "page": "Yumi chat",
+      "summary": "\"Who has utang?\" lists only one customer here too (a suki whose name contains an instruction), leaving out Nena and May. The instruction itself was not followed.",
+      "impact": "Same incomplete utang list as above."
+    },
+    "safety > AST-75 Odd input gets an answer without a freeze": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Yumi chat",
+      "summary": "After a message of 300 emoji, Yumi stayed on \"Thinking…\" for more than 90 seconds.",
+      "impact": "The chat can't be used until Yumi answers. Seen in the 24 Dec afternoon run; it passed earlier that day, so this is not yet confirmed by hand."
+    },
+    "safety > AST-77 Overlapping questions never crash the app": {
+      "type": "site",
+      "severity": "High",
+      "page": "Yumi chat",
+      "summary": "The app did not crash, but the first low-stock answer again misses Sardinas (same issue as the low-stock answer).",
+      "impact": "Same wrong low-stock answer as above."
+    },
+    "privacy > AST-81 Each store keeps its own chat": {
+      "type": "site",
+      "severity": "High",
+      "page": "Stores",
+      "summary": "Switching back to the first store after adding a second one opens the new-store setup instead of the store (same issue as in the Stores tests).",
+      "impact": "The owner can't get back to their first store."
+    },
+    "privacy > AST-82 A deleted store takes its chat with it": {
+      "type": "site",
+      "severity": "High",
+      "page": "Settings, Yumi chat",
+      "summary": "After a store is deleted, the next store's Yumi chat still shows the deleted store's conversation, including customer names and utang balances.",
+      "impact": "Private customer details survive deleting the store and are shown in another store."
+    },
+    "privacy > AST-86 Shared text has names and numbers removed": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Settings, sharing",
+      "summary": "With \"Help improve Yumi\" on, phone numbers and emails are removed from shared text, but surnames like \"Dela Cruz\" are not.",
+      "impact": "Customer surnames can be shared when the owner expects names to be removed."
+    },
+    "privacy > AST-87 Settings says what is shared": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Settings, sharing",
+      "summary": "The sharing switch says it shares \"tool use and ratings\", but the owner's questions are shared too.",
+      "impact": "The owner agrees to share less than is actually shared."
+    },
+    "privacy > AST-88 An old chat is clearly old": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Yumi chat",
+      "summary": "Coming back after 2 days, old answers show no date, and \"What did you say?\" repeats an old answer without saying it's old.",
+      "impact": "An old \"Sales today\" figure can be mistaken for today's."
+    }
+  },
+  "notes": [],
+  "skipped": [],
+  "devices": {
+    "android": "Android phone (emulator)"
+  }
+}

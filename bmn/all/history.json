@@ -1,0 +1,319 @@
+[
+  {
+    "when": "2026-12-22T09:29:19.959Z",
+    "source": "GitHub",
+    "passed": 1115,
+    "failed": 121,
+    "issues": 52,
+    "skipped": 77,
+    "keys": [
+      "signed-in/events.spec.ts > form messages are announced to screen readers",
+      "signed-in/manage.spec.ts > the withdraw confirmation stays hidden until Withdraw is clicked",
+      "signed-in/manage.spec.ts > Withdraw asks to confirm and Keep it cancels",
+      "accessibility.spec.ts > /contact-us/ has no serious accessibility problems",
+      "accessibility.spec.ts > /about/ has no serious accessibility problems",
+      "accessibility.spec.ts > /faq/ has no serious accessibility problems",
+      "accessibility.spec.ts > /editorial-policy/ has no serious accessibility problems",
+      "accessibility.spec.ts > /corrections/ has no serious accessibility problems",
+      "accessibility.spec.ts > /privacy-policy/ has no serious accessibility problems",
+      "accessibility.spec.ts > /terms/ has no serious accessibility problems",
+      "article.spec.ts > mute button says what it does",
+      "community-boards.spec.ts > category breadcrumb opens Builders filtered to that category",
+      "events.spec.ts > every topic shows exactly the events with that topic, and Clear resets it",
+      "events.spec.ts > listing still shows events or a message",
+      "home.spec.ts > site code and resources load without errors",
+      "markets.spec.ts > the table says prices are unavailable",
+      "pages.spec.ts > / loads",
+      "pages.spec.ts > /page/2/ loads",
+      "pages.spec.ts > /archive/ loads",
+      "pages.spec.ts > /search/ loads",
+      "pages.spec.ts > /tag/news/ loads",
+      "pages.spec.ts > /tag/artificial-intelligence/ loads",
+      "pages.spec.ts > /press-releases/ loads",
+      "pages.spec.ts > /podcast/ loads",
+      "pages.spec.ts > /markets/ loads",
+      "pages.spec.ts > /events/ loads",
+      "pages.spec.ts > /events/community/ loads",
+      "pages.spec.ts > /builders/ loads",
+      "pages.spec.ts > /jobs/ loads",
+      "pages.spec.ts > /space/ loads",
+      "pages.spec.ts > /advertise/ loads",
+      "pages.spec.ts > /solutions/ loads",
+      "pages.spec.ts > /partners/ loads",
+      "pages.spec.ts > /contact-us/ loads",
+      "pages.spec.ts > /about/ loads",
+      "pages.spec.ts > /faq/ loads",
+      "pages.spec.ts > /editorial-policy/ loads",
+      "pages.spec.ts > /corrections/ loads",
+      "pages.spec.ts > /privacy-policy/ loads",
+      "pages.spec.ts > /terms/ loads",
+      "pages.spec.ts > /press-release/ loads",
+      "pages.spec.ts > /space/leaderboard loads",
+      "pages.spec.ts > /space/rules loads",
+      "pages.spec.ts > /portal/login loads",
+      "pages.spec.ts > /portal/register loads",
+      "pages.spec.ts > /portal/reset loads",
+      "pages.spec.ts > organiser page loads",
+      "pages.spec.ts > builder page loads",
+      "pages.spec.ts > job page loads",
+      "pages.spec.ts > Space post page loads",
+      "pages.spec.ts > Space member page loads",
+      "pages.spec.ts > author page loads"
+    ]
+  },
+  {
+    "when": "2026-12-22T10:50:44.236Z",
+    "source": "Local run",
+    "passed": 1084,
+    "failed": 52,
+    "issues": 13,
+    "skipped": 185,
+    "keys": [
+      "accessibility.spec.ts > /contact-us/ has no serious accessibility problems",
+      "accessibility.spec.ts > /about/ has no serious accessibility problems",
+      "accessibility.spec.ts > /faq/ has no serious accessibility problems",
+      "accessibility.spec.ts > /editorial-policy/ has no serious accessibility problems",
+      "accessibility.spec.ts > /corrections/ has no serious accessibility problems",
+      "accessibility.spec.ts > /privacy-policy/ has no serious accessibility problems",
+      "accessibility.spec.ts > /terms/ has no serious accessibility problems",
+      "article.spec.ts > mute button says what it does",
+      "community-boards.spec.ts > category breadcrumb opens Builders filtered to that category",
+      "events.spec.ts > listing still shows events or a message",
+      "markets.spec.ts > the table says prices are unavailable",
+      "security.spec.ts > the report-only security policy has somewhere to send reports",
+      "security.spec.ts > Cloudflare's bot check is not blocked on Space and sign-in pages"
+    ]
+  },
+  {
+    "when": "2026-12-22T15:18:16.403Z",
+    "source": "Local run",
+    "passed": 1189,
+    "failed": 55,
+    "issues": 16,
+    "skipped": 77,
+    "keys": [
+      "signed-in/events.spec.ts > form messages are announced to screen readers",
+      "signed-in/manage.spec.ts > the withdraw confirmation stays hidden until Withdraw is clicked",
+      "signed-in/manage.spec.ts > Withdraw asks to confirm and Keep it cancels",
+      "accessibility.spec.ts > /contact-us/ has no serious accessibility problems",
+      "accessibility.spec.ts > /about/ has no serious accessibility problems",
+      "accessibility.spec.ts > /faq/ has no serious accessibility problems",
+      "accessibility.spec.ts > /editorial-policy/ has no serious accessibility problems",
+      "accessibility.spec.ts > /corrections/ has no serious accessibility problems",
+      "accessibility.spec.ts > /privacy-policy/ has no serious accessibility problems",
+      "accessibility.spec.ts > /terms/ has no serious accessibility problems",
+      "article.spec.ts > mute button says what it does",
+      "community-boards.spec.ts > category breadcrumb opens Builders filtered to that category",
+      "events.spec.ts > listing still shows events or a message",
+      "markets.spec.ts > the table says prices are unavailable",
+      "security.spec.ts > the report-only security policy has somewhere to send reports",
+      "security.spec.ts > Cloudflare's bot check is not blocked on Space and sign-in pages"
+    ]
+  },
+  {
+    "when": "2026-12-22T16:08:53.309Z",
+    "source": "Local run",
+    "passed": 1197,
+    "failed": 55,
+    "issues": 16,
+    "skipped": 69,
+    "keys": [
+      "signed-in/events.spec.ts > form messages are announced to screen readers",
+      "signed-in/manage.spec.ts > the withdraw confirmation stays hidden until Withdraw is clicked",
+      "signed-in/manage.spec.ts > Withdraw asks to confirm and Keep it cancels",
+      "accessibility.spec.ts > /contact-us/ has no serious accessibility problems",
+      "accessibility.spec.ts > /about/ has no serious accessibility problems",
+      "accessibility.spec.ts > /faq/ has no serious accessibility problems",
+      "accessibility.spec.ts > /editorial-policy/ has no serious accessibility problems",
+      "accessibility.spec.ts > /corrections/ has no serious accessibility problems",
+      "accessibility.spec.ts > /privacy-policy/ has no serious accessibility problems",
+      "accessibility.spec.ts > /terms/ has no serious accessibility problems",
+      "article.spec.ts > mute button says what it does",
+      "community-boards.spec.ts > category breadcrumb opens Builders filtered to that category",
+      "events.spec.ts > listing still shows events or a message",
+      "markets.spec.ts > the table says prices are unavailable",
+      "security.spec.ts > the report-only security policy has somewhere to send reports",
+      "security.spec.ts > Cloudflare's bot check is not blocked on Space and sign-in pages"
+    ]
+  },
+  {
+    "when": "2026-12-23T06:23:42.125Z",
+    "source": "Local",
+    "passed": 1252,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 69,
+    "keys": []
+  },
+  {
+    "when": "2026-12-23T11:32:50.118Z",
+    "source": "Local",
+    "passed": 1265,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 54,
+    "keys": []
+  },
+  {
+    "when": "2026-12-23T15:01:39.412Z",
+    "source": "Local",
+    "passed": 1265,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 54,
+    "keys": []
+  },
+  {
+    "when": "2026-12-24T00:17:28.965Z",
+    "source": "Local",
+    "passed": 1628,
+    "failed": 24,
+    "issues": 10,
+    "skipped": 62,
+    "keys": [
+      "signed-in/accessibility.spec.ts > /portal/press-release/new has no serious accessibility problems",
+      "signed-in/press-releases.spec.ts > a real release is sent to the editors and listed as yours",
+      "accessibility.spec.ts > article page has no serious accessibility problems",
+      "accessibility.spec.ts > author page has no serious accessibility problems",
+      "accessibility.spec.ts > Markets tabs move with the arrow keys, Home and End",
+      "accessibility.spec.ts > Events tabs move with the arrow keys, Home and End",
+      "article.spec.ts > FAQ data for search engines matches questions on the page",
+      "home.spec.ts > Escape closes the mobile menu and puts focus back on the menu button",
+      "pages.spec.ts > /events/organiser/?o=qa-does-not-exist shows not found",
+      "sign-in-with-account.spec.ts > says the address is already registered and points to sign in or reset"
+    ]
+  },
+  {
+    "when": "2026-12-24T08:03:21.373Z",
+    "source": "Local",
+    "passed": 1628,
+    "failed": 23,
+    "issues": 9,
+    "skipped": 63,
+    "keys": [
+      "signed-in/accessibility.spec.ts > /portal/press-release/new has no serious accessibility problems",
+      "accessibility.spec.ts > article page has no serious accessibility problems",
+      "accessibility.spec.ts > author page has no serious accessibility problems",
+      "accessibility.spec.ts > Markets tabs move with the arrow keys, Home and End",
+      "accessibility.spec.ts > Events tabs move with the arrow keys, Home and End",
+      "article.spec.ts > FAQ data for search engines matches questions on the page",
+      "home.spec.ts > Escape closes the mobile menu and puts focus back on the menu button",
+      "pages.spec.ts > /events/organiser/?o=qa-does-not-exist shows not found",
+      "sign-in-with-account.spec.ts > says the address is already registered and points to sign in or reset"
+    ],
+    "first": {
+      "signed-in/accessibility.spec.ts > /portal/press-release/new has no serious accessibility problems": "2026-12-24T00:17:28.965Z",
+      "accessibility.spec.ts > article page has no serious accessibility problems": "2026-12-24T00:17:28.965Z",
+      "accessibility.spec.ts > author page has no serious accessibility problems": "2026-12-24T00:17:28.965Z",
+      "accessibility.spec.ts > Markets tabs move with the arrow keys, Home and End": "2026-12-24T00:17:28.965Z",
+      "accessibility.spec.ts > Events tabs move with the arrow keys, Home and End": "2026-12-24T00:17:28.965Z",
+      "article.spec.ts > FAQ data for search engines matches questions on the page": "2026-12-24T00:17:28.965Z",
+      "home.spec.ts > Escape closes the mobile menu and puts focus back on the menu button": "2026-12-24T00:17:28.965Z",
+      "pages.spec.ts > /events/organiser/?o=qa-does-not-exist shows not found": "2026-12-24T00:17:28.965Z",
+      "sign-in-with-account.spec.ts > says the address is already registered and points to sign in or reset": "2026-12-24T00:17:28.965Z"
+    },
+    "info": {
+      "signed-in/accessibility.spec.ts > /portal/press-release/new has no serious accessibility problems": {
+        "area": "Accessibility (signed in)",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The text toolbar buttons on the press release form are read out with different names from what they show (for example the Heading button)."
+      },
+      "accessibility.spec.ts > article page has no serious accessibility problems": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "Some text on articles (the English-language label) does not stand out enough from its background."
+      },
+      "accessibility.spec.ts > author page has no serious accessibility problems": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The stats box on author pages is read out with a different name from what it shows on screen."
+      },
+      "accessibility.spec.ts > Markets tabs move with the arrow keys, Home and End": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The Markets tabs only half work with the keyboard: the left arrow does nothing from the second tab, the FX tab cannot be reached with the arrows, and Home and End do nothing. The page counts 3 tabs where there are 4."
+      },
+      "accessibility.spec.ts > Events tabs move with the arrow keys, Home and End": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The Events tabs do not respond to the arrow keys, Home or End."
+      },
+      "article.spec.ts > FAQ data for search engines matches questions on the page": {
+        "area": "Articles",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "Some articles carry question-and-answer data for search engines (FAQ) whose questions aren't shown anywhere in the article."
+      },
+      "home.spec.ts > Escape closes the mobile menu and puts focus back on the menu button": {
+        "area": "Homepage",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "Pressing Escape does not close the open menu on phones and tablets."
+      },
+      "pages.spec.ts > /events/organiser/?o=qa-does-not-exist shows not found": {
+        "area": "Pages load",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "An organiser page that doesn't exist loads as a normal page instead of a \"not found\" page. It says \"No events found for that organizer.\""
+      },
+      "sign-in-with-account.spec.ts > says the address is already registered and points to sign in or reset": {
+        "area": "Contact & sign in",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "Registering with an email that already has an account sends the visitor to the sign-in page without saying why."
+      }
+    },
+    "flaky": 0,
+    "notes": 11
+  },
+  {
+    "when": "2026-12-26T04:37:35.558Z",
+    "source": "Local",
+    "passed": 1650,
+    "failed": 2,
+    "issues": 2,
+    "skipped": 62,
+    "keys": [
+      "signed-in/press-releases.spec.ts > formatting toolbar buttons are all labelled",
+      "signed-in/press-releases.spec.ts > bold and lists from the toolbar end up in the release text"
+    ],
+    "first": {
+      "signed-in/press-releases.spec.ts > formatting toolbar buttons are all labelled": "2026-12-26T04:37:35.558Z",
+      "signed-in/press-releases.spec.ts > bold and lists from the toolbar end up in the release text": "2026-12-26T04:37:35.558Z"
+    },
+    "info": {
+      "signed-in/press-releases.spec.ts > formatting toolbar buttons are all labelled": {
+        "area": "Press releases (signed in)",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "Our check looks for the old names of the text toolbar buttons. The website has improved these names, so the check needs updating."
+      },
+      "signed-in/press-releases.spec.ts > bold and lists from the toolbar end up in the release text": {
+        "area": "Press releases (signed in)",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "Our check looks for the old names of the text toolbar buttons. The website has improved these names, so the check needs updating."
+      }
+    },
+    "flaky": 0,
+    "notes": 10
+  },
+  {
+    "when": "2026-12-26T05:17:20.798Z",
+    "source": "Local",
+    "passed": 1652,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 62,
+    "keys": [],
+    "first": {},
+    "info": {},
+    "flaky": 0,
+    "notes": 10
+  }
+]

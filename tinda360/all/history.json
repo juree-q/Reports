@@ -1,0 +1,106 @@
+[
+  {
+    "when": "2026-12-22T12:24:30.922Z",
+    "source": "Local",
+    "passed": 333,
+    "failed": 15,
+    "issues": 6,
+    "skipped": 47,
+    "keys": [
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks",
+      "download.spec.ts > the Download button gives visitors the app file",
+      "download.spec.ts > tapping Download starts the download",
+      "links.spec.ts > external links are not dead",
+      "links.spec.ts > every link in llms.txt works",
+      "pages.spec.ts > /privacy loads"
+    ]
+  },
+  {
+    "when": "2026-12-22T14:46:36.210Z",
+    "source": "Local",
+    "passed": 424,
+    "failed": 22,
+    "issues": 7,
+    "skipped": 47,
+    "keys": [
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks",
+      "download.spec.ts > visitors are told the app is for Android phones before they download it",
+      "download.spec.ts > the Download button gives visitors the app file",
+      "download.spec.ts > tapping Download starts the download",
+      "links.spec.ts > external links are not dead",
+      "links.spec.ts > every link in llms.txt works",
+      "pages.spec.ts > /privacy fits the screen"
+    ]
+  },
+  {
+    "when": "2026-12-23T04:47:39.082Z",
+    "source": "Local",
+    "passed": 444,
+    "failed": 7,
+    "issues": 2,
+    "skipped": 42,
+    "keys": [
+      "home.spec.ts > the footer links to the policies, research, changelog, email and source code",
+      "links.spec.ts > every link in llms.txt works"
+    ]
+  },
+  {
+    "when": "2026-12-23T05:16:08.720Z",
+    "source": "Local",
+    "passed": 451,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 42,
+    "keys": []
+  },
+  {
+    "when": "2026-12-24T08:00:03.746Z",
+    "source": "Local",
+    "passed": 385,
+    "failed": 1,
+    "issues": 1,
+    "skipped": 35,
+    "keys": [
+      "accessibility.spec.ts > /research can be used with the keyboard and shows where focus is"
+    ],
+    "first": {
+      "accessibility.spec.ts > /research can be used with the keyboard and shows where focus is": "2026-12-24T08:00:03.746Z"
+    },
+    "info": {
+      "accessibility.spec.ts > /research can be used with the keyboard and shows where focus is": {
+        "area": "Accessibility",
+        "severity": "",
+        "kind": "test",
+        "summary": "The keyboard check stops partway down the research page. Checked by hand, the Tab key reaches every link and table on the page, so the page itself works. The check gets stuck in the play controls of the videos recently added to the page."
+      }
+    },
+    "flaky": 0,
+    "notes": 2
+  },
+  {
+    "when": "2026-12-26T05:00:35.850Z",
+    "source": "Local",
+    "passed": 386,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 35,
+    "keys": [],
+    "first": {},
+    "info": {},
+    "flaky": 0,
+    "notes": 2
+  },
+  {
+    "when": "2026-12-26T05:17:23.286Z",
+    "source": "Local",
+    "passed": 402,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 35,
+    "keys": [],
+    "first": {},
+    "info": {},
+    "flaky": 0,
+    "notes": 1
+  }
+]

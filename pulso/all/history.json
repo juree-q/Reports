@@ -1,0 +1,481 @@
+[
+  {
+    "when": "2026-12-22T08:31:51.041Z",
+    "source": "GitHub",
+    "passed": 195,
+    "failed": 226,
+    "issues": 88,
+    "skipped": 16,
+    "keys": [
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /leaderboard meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /create meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /watchlist meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /portfolio meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /p2p meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /terms meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /privacy meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > a market page meets WCAG 2.2 AA checks",
+      "create.spec.ts > loads with automatic resolution sources",
+      "create.spec.ts > the event closes by the date in its question",
+      "data-freshness.spec.ts > no closed market is listed as open",
+      "data-freshness.spec.ts > no open market is past its closing time",
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing",
+      "events.spec.ts > a range event lists its outcomes and how it resolves",
+      "events.spec.ts > range outcome prices add up to about one peso",
+      "events.spec.ts > ladder levels get less likely as they go up",
+      "events.spec.ts > an outcome opens its own market",
+      "home.spec.ts > loads its live data and shows events",
+      "home.spec.ts > choosing a category shows only that category and goes into the address",
+      "home.spec.ts > the Open list has no events whose closing date has passed",
+      "home.spec.ts > Load more / See more adds more events",
+      "home.spec.ts > featured carousel moves between events",
+      "home.spec.ts > event card opens its market and its YES button preselects YES",
+      "home.spec.ts > YES and NO prices on each card add up to one peso",
+      "language-theme.spec.ts > switching to Filipino translates the page and is remembered",
+      "language-theme.spec.ts > a market page is fully translated",
+      "language-theme.spec.ts > cycles light, dark and system and is remembered",
+      "leaderboard.spec.ts > ranks accounts by profit and loss",
+      "leaderboard.spec.ts > top of the table matches the leaderboard data",
+      "leaderboard.spec.ts > the account count is easy to read",
+      "leaderboard.spec.ts > a bot links to its profile with its positions",
+      "leaderboard.spec.ts > pages through the table",
+      "links.spec.ts > internal links resolve",
+      "links.spec.ts > external links that open a new tab cannot control this page",
+      "market.spec.ts > shows the question, its category and odds that add up",
+      "market.spec.ts > chart timeframes switch",
+      "market.spec.ts > order book asks are all above its bids",
+      "market.spec.ts > detail tabs switch with the mouse and the arrow keys",
+      "market.spec.ts > Resolution tab shows the criteria and the source",
+      "market.spec.ts > Comments ask a visitor to log in",
+      "market.spec.ts > related events are from the same category",
+      "market.spec.ts > watch is kept in this browser and shows on the watchlist",
+      "market.spec.ts > share copies a link that opens this event",
+      "market.spec.ts > ?side=YES preselects YES in the order ticket",
+      "market.spec.ts > ?side=NO preselects NO in the order ticket",
+      "market.spec.ts > a market past its closing time is not tradable",
+      "market.spec.ts > order book prices name themselves for screen readers",
+      "order-ticket.spec.ts > starts as a limit buy of YES with a visitor balance",
+      "order-ticket.spec.ts > clicking an ask sets a buy at that price",
+      "order-ticket.spec.ts > clicking a bid sets a sell at that price",
+      "order-ticket.spec.ts > price steps by one centavo and best bid and ask fill it in",
+      "order-ticket.spec.ts > quick sizes set the number of shares",
+      "order-ticket.spec.ts > payout figures match the price and shares",
+      "order-ticket.spec.ts > NO side pays if NO wins",
+      "order-ticket.spec.ts > price of 150 is refused with a message",
+      "order-ticket.spec.ts > price of 0 is refused with a message",
+      "order-ticket.spec.ts > shares of 0 is refused with a message",
+      "order-ticket.spec.ts > shares of -5 is refused with a message",
+      "order-ticket.spec.ts > shares of 5000 is refused with a message",
+      "order-ticket.spec.ts > a market order that costs more than the balance is flagged",
+      "order-ticket.spec.ts > a visitor is asked to log in before trading and nothing is sent",
+      "pages.spec.ts > / loads",
+      "pages.spec.ts > /leaderboard loads",
+      "pages.spec.ts > /create loads",
+      "pages.spec.ts > /watchlist loads",
+      "pages.spec.ts > /portfolio loads",
+      "pages.spec.ts > /p2p loads",
+      "pages.spec.ts > /terms loads",
+      "pages.spec.ts > /privacy loads",
+      "pages.spec.ts > every page title names Pulso",
+      "pages.spec.ts > the logo leads home",
+      "pages.spec.ts > an unknown market shows a not-found page",
+      "pages.spec.ts > an unknown multi-choice event shows a not-found page",
+      "search.spec.ts > finds events and keeps the query in the address",
+      "search.spec.ts > a search link reopens the same results",
+      "search.spec.ts > no match shows a helpful message",
+      "search.spec.ts > search does not run code typed into it",
+      "security.spec.ts > browsers are told to always use https",
+      "security.spec.ts > pages send protective headers",
+      "security.spec.ts > the API answers with the same protective headers",
+      "security.spec.ts > a visitor account shares nothing personal",
+      "seo.spec.ts > a shared market link previews that market",
+      "seo.spec.ts > pages describe themselves differently",
+      "seo.spec.ts > the sitemap lists the main pages and live markets",
+      "watchlist.spec.ts > watching from a card adds it and unwatching removes it",
+      "watchlist.spec.ts > watching needs no account and sends nothing",
+      "layout.spec.ts > a market page fits the screen and keeps the order ticket"
+    ]
+  },
+  {
+    "when": "2026-12-22T15:02:52.708Z",
+    "source": "Local",
+    "passed": 381,
+    "failed": 28,
+    "issues": 17,
+    "skipped": 18,
+    "keys": [
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /leaderboard meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /create meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /watchlist meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /portfolio meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /p2p meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /terms meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /privacy meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > a market page meets WCAG 2.2 AA checks",
+      "create.spec.ts > loads with automatic resolution sources",
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing",
+      "home.spec.ts > the homepage shows no events whose closing date has passed",
+      "pages.spec.ts > an unknown market shows a not-found page",
+      "pages.spec.ts > an unknown multi-choice event shows a not-found page",
+      "security.spec.ts > browsers are told to always use https",
+      "seo.spec.ts > a shared market link previews that market",
+      "seo.spec.ts > pages describe themselves differently"
+    ]
+  },
+  {
+    "when": "2026-12-22T17:50:35.671Z",
+    "source": "Local",
+    "passed": 382,
+    "failed": 30,
+    "issues": 18,
+    "skipped": 15,
+    "keys": [
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /leaderboard meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /create meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /watchlist meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /portfolio meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /p2p meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /terms meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /privacy meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > a market page meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > the home page main heading comes before the other headings",
+      "create.spec.ts > loads with automatic resolution sources",
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing",
+      "home.spec.ts > the homepage shows no events whose closing date has passed",
+      "pages.spec.ts > an unknown market shows a not-found page",
+      "pages.spec.ts > an unknown multi-choice event shows a not-found page",
+      "security.spec.ts > browsers are told to always use https",
+      "seo.spec.ts > a shared market link previews that market",
+      "seo.spec.ts > pages describe themselves differently"
+    ]
+  },
+  {
+    "when": "2026-12-23T04:47:54.901Z",
+    "source": "Local",
+    "passed": 379,
+    "failed": 26,
+    "issues": 12,
+    "skipped": 22,
+    "keys": [
+      "accessibility.spec.ts > the home page main heading comes before the other headings",
+      "create.spec.ts > loads with automatic resolution sources",
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing",
+      "home.spec.ts > event card opens its market and its YES button preselects YES",
+      "language-theme.spec.ts > switching to Filipino translates the page and is remembered",
+      "language-theme.spec.ts > switching back to English restores it",
+      "market.spec.ts > order book asks are all above its bids",
+      "order-ticket.spec.ts > clicking an ask sets a buy at that price",
+      "pages.spec.ts > an unknown market shows a not-found page",
+      "pages.spec.ts > an unknown multi-choice event shows a not-found page",
+      "security.spec.ts > browsers are told to always use https",
+      "seo.spec.ts > a shared market link previews that market"
+    ]
+  },
+  {
+    "when": "2026-12-23T05:05:48.100Z",
+    "source": "Local",
+    "passed": 394,
+    "failed": 15,
+    "issues": 7,
+    "skipped": 18,
+    "keys": [
+      "accessibility.spec.ts > the home page main heading comes before the other headings",
+      "create.spec.ts > loads with automatic resolution sources",
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing",
+      "pages.spec.ts > an unknown market shows a not-found page",
+      "pages.spec.ts > an unknown multi-choice event shows a not-found page",
+      "security.spec.ts > browsers are told to always use https",
+      "seo.spec.ts > a shared market link previews that market"
+    ]
+  },
+  {
+    "when": "2026-12-23T18:26:59.565Z",
+    "source": "Local",
+    "passed": 526,
+    "failed": 20,
+    "issues": 13,
+    "skipped": 19,
+    "keys": [
+      "signed-in/account.spec.ts > a failed save puts the email setting back",
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks",
+      "accessibility.spec.ts > /create can be used with the keyboard and shows where focus is",
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing",
+      "events.spec.ts > a range event lists its outcomes and how it resolves",
+      "events.spec.ts > an outcome's YES and NO buttons open its market with that side chosen",
+      "events.spec.ts > an outcome opens its own market",
+      "home.spec.ts > the featured carousel holds still when less motion is asked for",
+      "pages.spec.ts > an unknown market shows a not-found page",
+      "pages.spec.ts > an unknown multi-choice event shows a not-found page",
+      "security.spec.ts > browsers are told to always use https",
+      "seo.spec.ts > a shared market link previews that market",
+      "settled-market.spec.ts > says which side won"
+    ]
+  },
+  {
+    "when": "2026-12-23T19:11:46.155Z",
+    "source": "Local",
+    "passed": 531,
+    "failed": 15,
+    "issues": 8,
+    "skipped": 19,
+    "keys": [
+      "signed-in/account.spec.ts > a failed save puts the email setting back",
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks",
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing",
+      "pages.spec.ts > an unknown market shows a not-found page",
+      "pages.spec.ts > an unknown multi-choice event shows a not-found page",
+      "security.spec.ts > browsers are told to always use https",
+      "seo.spec.ts > a shared market link previews that market",
+      "settled-market.spec.ts > says which side won"
+    ],
+    "first": {
+      "signed-in/account.spec.ts > a failed save puts the email setting back": "2026-12-23T18:26:59.565Z",
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks": "2026-12-22T08:31:51.041Z",
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing": "2026-12-22T08:31:51.041Z",
+      "pages.spec.ts > an unknown market shows a not-found page": "2026-12-22T08:31:51.041Z",
+      "pages.spec.ts > an unknown multi-choice event shows a not-found page": "2026-12-22T08:31:51.041Z",
+      "security.spec.ts > browsers are told to always use https": "2026-12-22T08:31:51.041Z",
+      "seo.spec.ts > a shared market link previews that market": "2026-12-22T08:31:51.041Z",
+      "settled-market.spec.ts > says which side won": "2026-12-23T18:26:59.565Z"
+    },
+    "info": {
+      "signed-in/account.spec.ts > a failed save puts the email setting back": {
+        "area": "Account (signed in)",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "When saving the \"Email me when an event I hold resolves\" setting fails, the switch stays changed. The error message appears, but the switch doesn't go back to the setting that is still saved."
+      },
+      "accessibility.spec.ts > / meets WCAG 2.2 AA checks": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The homepage fails an automated accessibility check, for example text that is too faint, or a button whose hidden label does not match what is on screen."
+      },
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing": {
+        "area": "Markets kept up to date",
+        "severity": "High",
+        "kind": "new",
+        "summary": "Dozens of multi-choice events (58 on 24 December, mostly daily Bitcoin, Ethereum and other coin price questions) are still open more than a day after their closing date, some since 22 November, and have not been settled."
+      },
+      "pages.spec.ts > an unknown market shows a not-found page": {
+        "area": "Pages load",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "A market address that does not exist correctly shows \"Event not found.\" and tells search engines the page does not exist, but its browser-tab title still says \"Event · Pulso\" instead of \"Page not found\"."
+      },
+      "pages.spec.ts > an unknown multi-choice event shows a not-found page": {
+        "area": "Pages load",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "An event address that does not exist correctly shows \"Event not found.\" with a link back to the events, but its browser-tab title is just \"Pulso\" instead of saying the page was not found."
+      },
+      "security.spec.ts > browsers are told to always use https": {
+        "area": "Security",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "The site tells browsers they do not need to remember to use a secure (https) connection."
+      },
+      "seo.spec.ts > a shared market link previews that market": {
+        "area": "Search engines & sharing",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "When a market link is shared on social media or chat, the preview shows the general Pulso title instead of the market's question."
+      },
+      "settled-market.spec.ts > says which side won": {
+        "area": "Market pages",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "A settled market's page doesn't say which side won. It shows \"RESOLVED\" and \"YES — · NO —\". The result appears only as a line in the Activity list, such as \"Market resolved YES\"."
+      }
+    },
+    "flaky": 1,
+    "notes": 12
+  },
+  {
+    "when": "2026-12-24T08:33:22.692Z",
+    "source": "Local",
+    "passed": 532,
+    "failed": 14,
+    "issues": 7,
+    "skipped": 19,
+    "keys": [
+      "signed-in/account.spec.ts > a failed save puts the email setting back",
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing",
+      "pages.spec.ts > an unknown market shows a not-found page",
+      "pages.spec.ts > an unknown multi-choice event shows a not-found page",
+      "security.spec.ts > browsers are told to always use https",
+      "seo.spec.ts > a shared market link previews that market",
+      "settled-market.spec.ts > says which side won"
+    ],
+    "first": {
+      "signed-in/account.spec.ts > a failed save puts the email setting back": "2026-12-23T18:26:59.565Z",
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing": "2026-12-22T08:31:51.041Z",
+      "pages.spec.ts > an unknown market shows a not-found page": "2026-12-22T08:31:51.041Z",
+      "pages.spec.ts > an unknown multi-choice event shows a not-found page": "2026-12-22T08:31:51.041Z",
+      "security.spec.ts > browsers are told to always use https": "2026-12-22T08:31:51.041Z",
+      "seo.spec.ts > a shared market link previews that market": "2026-12-22T08:31:51.041Z",
+      "settled-market.spec.ts > says which side won": "2026-12-23T18:26:59.565Z"
+    },
+    "info": {
+      "signed-in/account.spec.ts > a failed save puts the email setting back": {
+        "area": "Account (signed in)",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "When saving the \"Email me when an event I hold resolves\" setting fails, the switch stays changed. The error message appears, but the switch doesn't go back to the setting that is still saved."
+      },
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing": {
+        "area": "Markets kept up to date",
+        "severity": "High",
+        "kind": "site",
+        "summary": "Dozens of multi-choice events (58 on 24 December, mostly daily Bitcoin, Ethereum and other coin price questions) are still open more than a day after their closing date, some since 22 November, and have not been settled."
+      },
+      "pages.spec.ts > an unknown market shows a not-found page": {
+        "area": "Pages load",
+        "severity": "Low",
+        "kind": "site",
+        "summary": "A market address that does not exist correctly shows \"Event not found.\" and tells search engines the page does not exist, but its browser-tab title still says \"Event · Pulso\" instead of \"Page not found\"."
+      },
+      "pages.spec.ts > an unknown multi-choice event shows a not-found page": {
+        "area": "Pages load",
+        "severity": "Low",
+        "kind": "site",
+        "summary": "An event address that does not exist correctly shows \"Event not found.\" with a link back to the events, but its browser-tab title is just \"Pulso\" instead of saying the page was not found."
+      },
+      "security.spec.ts > browsers are told to always use https": {
+        "area": "Security",
+        "severity": "Medium",
+        "kind": "site",
+        "summary": "The site tells browsers they do not need to remember to use a secure (https) connection."
+      },
+      "seo.spec.ts > a shared market link previews that market": {
+        "area": "Search engines & sharing",
+        "severity": "Low",
+        "kind": "site",
+        "summary": "When a market link is shared on social media or chat, the preview shows the general Pulso title instead of the market's question."
+      },
+      "settled-market.spec.ts > says which side won": {
+        "area": "Market pages",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "A settled market's page doesn't say which side won. It shows \"RESOLVED\" and \"YES — · NO —\". The result appears only as a line in the Activity list, such as \"Market resolved YES\"."
+      }
+    },
+    "flaky": 0,
+    "notes": 12
+  },
+  {
+    "when": "2026-12-26T04:58:45.450Z",
+    "source": "Local",
+    "passed": 543,
+    "failed": 4,
+    "issues": 3,
+    "skipped": 18,
+    "keys": [
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing",
+      "security.spec.ts > browsers are told to always use https",
+      "signup-email.spec.ts > a new visitor can sign up and confirm their email"
+    ],
+    "first": {
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing": "2026-12-22T08:31:51.041Z",
+      "security.spec.ts > browsers are told to always use https": "2026-12-22T08:31:51.041Z",
+      "signup-email.spec.ts > a new visitor can sign up and confirm their email": "2026-12-26T04:58:45.450Z"
+    },
+    "info": {
+      "data-freshness.spec.ts > multi-choice events are settled within a day of closing": {
+        "area": "Markets kept up to date",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "Our check expects every event to be settled within a day of closing, but some events close to forecasts before their result can be known. On 26 December it flagged 21 events: 20 were still waiting for a later exchange rate or earthquake count, as their own rules say, and 1 is left to an administrator if the stock exchange didn't trade that day."
+      },
+      "security.spec.ts > browsers are told to always use https": {
+        "area": "Security",
+        "severity": "Medium",
+        "kind": "site",
+        "summary": "The site tells browsers they do not need to remember to use a secure (https) connection."
+      },
+      "signup-email.spec.ts > a new visitor can sign up and confirm their email": {
+        "area": "Log in & sign up",
+        "severity": "",
+        "kind": "new",
+        "summary": "Signing up worked and the confirmation email arrived, but our check couldn't find the confirmation link in it. We haven't confirmed yet whether the email changed or the check needs updating."
+      }
+    },
+    "flaky": 1,
+    "notes": 11
+  },
+  {
+    "when": "2026-12-26T05:34:53.522Z",
+    "source": "Local",
+    "passed": 543,
+    "failed": 4,
+    "issues": 3,
+    "skipped": 18,
+    "keys": [
+      "data-freshness.spec.ts > multi-choice events are settled within a day of their result being due",
+      "security.spec.ts > browsers are told to always use https",
+      "signup-email.spec.ts > a new visitor can sign up and confirm their email"
+    ],
+    "first": {
+      "data-freshness.spec.ts > multi-choice events are settled within a day of their result being due": "2026-12-26T05:34:53.522Z",
+      "security.spec.ts > browsers are told to always use https": "2026-12-22T08:31:51.041Z",
+      "signup-email.spec.ts > a new visitor can sign up and confirm their email": "2026-12-26T04:58:45.450Z"
+    },
+    "info": {
+      "data-freshness.spec.ts > multi-choice events are settled within a day of their result being due": {
+        "area": "Markets kept up to date",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "Some multi-choice events are still open more than a day after their result was due. On 26 December it was one: \"Will the PSEi close at or above 5,650 on 2026-12-24?\". Its rules leave it to an administrator if the stock exchange didn't trade that day."
+      },
+      "security.spec.ts > browsers are told to always use https": {
+        "area": "Security",
+        "severity": "Medium",
+        "kind": "site",
+        "summary": "The site tells browsers they do not need to remember to use a secure (https) connection."
+      },
+      "signup-email.spec.ts > a new visitor can sign up and confirm their email": {
+        "area": "Log in & sign up",
+        "severity": "Low",
+        "kind": "test",
+        "summary": "Our check couldn't see the confirmation link in the sign-up email. A sign-up email checked by hand on 26 December does have the link, so the likely cause is the throwaway inbox our check uses, which showed another website's email as empty the same day."
+      }
+    },
+    "flaky": 0,
+    "notes": 11
+  },
+  {
+    "when": "2026-12-26T06:34:36.512Z",
+    "source": "Local",
+    "passed": 547,
+    "failed": 3,
+    "issues": 2,
+    "skipped": 18,
+    "keys": [
+      "data-freshness.spec.ts > multi-choice events are settled within a day of their result being due",
+      "security.spec.ts > browsers are told to always use https"
+    ],
+    "first": {
+      "data-freshness.spec.ts > multi-choice events are settled within a day of their result being due": "2026-12-26T05:34:53.522Z",
+      "security.spec.ts > browsers are told to always use https": "2026-12-22T08:31:51.041Z"
+    },
+    "info": {
+      "data-freshness.spec.ts > multi-choice events are settled within a day of their result being due": {
+        "area": "Markets kept up to date",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "Some multi-choice events are still open more than a day after their result was due. On 26 December it was one: \"Will the PSEi close at or above 5,650 on 2026-12-24?\". Its rules leave it to an administrator if the stock exchange didn't trade that day."
+      },
+      "security.spec.ts > browsers are told to always use https": {
+        "area": "Security",
+        "severity": "Medium",
+        "kind": "site",
+        "summary": "The site tells browsers they do not need to remember to use a secure (https) connection."
+      }
+    },
+    "flaky": 0,
+    "notes": 11
+  }
+]
