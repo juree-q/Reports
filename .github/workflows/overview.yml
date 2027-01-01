@@ -1,0 +1,90 @@
+name: Overview and cleanup
+
+# 1. Whenever any site's report is published (by a GitHub run or from the Mac), rebuild the
+#    all-websites overview (index.html) from every site's published history.
+# GitHub rebuilds the site by itself after each push.
+# 2. Once a day, clear the repo's old history: every publish keeps the previous report in Git's
+#    history, which grew to over 3 GB. Only the current files are needed; the trend charts read
+#    each site's history.json, not Git's history.
+on:
+  push:
+    branches: [main]
+    paths: ['*/all/history.json', '_overview/**']
+  schedule:
+    - cron: '0 19 * * *' # 3:00 AM Manila
+  workflow_dispatch:
+    inputs:
+      cleanup:
+        description: Also clear old history now
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# One job at a time, so a rebuild and a clean-up never push over each other.
+concurrency:
+  group: reports-main
+  cancel-in-progress: false
+
+jobs:
+  overview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          sparse-checkout: |
+            /*
+            !/*/
+            /_overview/
+            /*/all/history.json
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Build the overview
+        run: |
+          d="$RUNNER_TEMP/data"; mkdir -p "$d"
+          for slug in bmn nen pulso tinda360 tinda360-app bukluran ytteria; do
+            if [ -f "$slug/all/history.json" ]; then cp "$slug/all/history.json" "$d/$slug-history.json"; fi
+            if [ -f "_overview/wording/$slug-wording.json" ]; then cp "_overview/wording/$slug-wording.json" "$d/"; fi
+          done
+          node _overview/make-overview.cjs "$d" index.html
+
+      - name: Publish it if it changed
+        run: |
+          git add index.html
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git -c user.name=juree-q -c user.email=juree-q@users.noreply.github.com commit -q -m "Update the all-websites overview"
+          for try in 1 2 3; do
+            git push -q origin HEAD:main && exit 0
+            sleep 15; git pull -q --rebase origin main
+          done
+          exit 1
+
+  cleanup:
+    needs: overview
+    if: ${{ always() && (github.event_name == 'schedule' || inputs.cleanup) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Replace the history with one commit of the current files
+        run: |
+          for try in 1 2 3; do
+            git fetch -q --depth 1 origin main && git checkout -q --detach FETCH_HEAD
+            live=$(git rev-parse HEAD)
+            git checkout -q --orphan "fresh-$try"
+            git -c user.name=juree-q -c user.email=juree-q@users.noreply.github.com commit -q -m "Current reports (older history cleared $(TZ=Asia/Manila date '+%b %-d, %Y'))"
+            # Only replaces main if nobody published in the meantime; otherwise tries again.
+            git push -q --force-with-lease="main:$live" origin HEAD:main && exit 0
+            sleep 20
+          done
+          exit 1

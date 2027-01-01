@@ -1,0 +1,218 @@
+[
+  {
+    "when": "2026-12-22T12:24:30.922Z",
+    "source": "Local",
+    "passed": 333,
+    "failed": 15,
+    "issues": 6,
+    "skipped": 47,
+    "keys": [
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks",
+      "download.spec.ts > the Download button gives visitors the app file",
+      "download.spec.ts > tapping Download starts the download",
+      "links.spec.ts > external links are not dead",
+      "links.spec.ts > every link in llms.txt works",
+      "pages.spec.ts > /privacy loads"
+    ]
+  },
+  {
+    "when": "2026-12-22T14:46:36.210Z",
+    "source": "Local",
+    "passed": 424,
+    "failed": 22,
+    "issues": 7,
+    "skipped": 47,
+    "keys": [
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks",
+      "download.spec.ts > visitors are told the app is for Android phones before they download it",
+      "download.spec.ts > the Download button gives visitors the app file",
+      "download.spec.ts > tapping Download starts the download",
+      "links.spec.ts > external links are not dead",
+      "links.spec.ts > every link in llms.txt works",
+      "pages.spec.ts > /privacy fits the screen"
+    ]
+  },
+  {
+    "when": "2026-12-23T04:47:39.082Z",
+    "source": "Local",
+    "passed": 444,
+    "failed": 7,
+    "issues": 2,
+    "skipped": 42,
+    "keys": [
+      "home.spec.ts > the footer links to the policies, research, changelog, email and source code",
+      "links.spec.ts > every link in llms.txt works"
+    ]
+  },
+  {
+    "when": "2026-12-23T05:16:08.720Z",
+    "source": "Local",
+    "passed": 451,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 42,
+    "keys": []
+  },
+  {
+    "when": "2026-12-24T08:00:03.746Z",
+    "source": "Local",
+    "passed": 385,
+    "failed": 1,
+    "issues": 1,
+    "skipped": 35,
+    "keys": [
+      "accessibility.spec.ts > /research can be used with the keyboard and shows where focus is"
+    ],
+    "first": {
+      "accessibility.spec.ts > /research can be used with the keyboard and shows where focus is": "2026-12-24T08:00:03.746Z"
+    },
+    "info": {
+      "accessibility.spec.ts > /research can be used with the keyboard and shows where focus is": {
+        "area": "Accessibility",
+        "severity": "",
+        "kind": "test",
+        "summary": "The keyboard check stops partway down the research page. Checked by hand, the Tab key reaches every link and table on the page, so the page itself works. The check gets stuck in the play controls of the videos recently added to the page."
+      }
+    },
+    "flaky": 0,
+    "notes": 2
+  },
+  {
+    "when": "2026-12-26T05:00:35.850Z",
+    "source": "Local",
+    "passed": 386,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 35,
+    "keys": [],
+    "first": {},
+    "info": {},
+    "flaky": 0,
+    "notes": 2
+  },
+  {
+    "when": "2026-12-26T05:17:23.286Z",
+    "source": "Local",
+    "passed": 402,
+    "failed": 0,
+    "issues": 0,
+    "skipped": 35,
+    "keys": [],
+    "first": {},
+    "info": {},
+    "flaky": 0,
+    "notes": 1
+  },
+  {
+    "when": "2026-12-29T09:42:36.278Z",
+    "source": "Local",
+    "passed": 397,
+    "failed": 5,
+    "issues": 2,
+    "skipped": 35,
+    "keys": [
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks",
+      "home.spec.ts > the research numbers on the homepage match the research paper"
+    ],
+    "first": {
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks": "2026-12-22T12:24:30.922Z",
+      "home.spec.ts > the research numbers on the homepage match the research paper": "2026-12-29T09:42:36.278Z"
+    },
+    "info": {
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "site",
+        "summary": "One of the new tables on the research page is wider than a phone screen and has to be swiped sideways. In Safari it cannot be reached or scrolled with a keyboard. Current Chrome handles it. It is the one with the columns Reading, Arguments, Creating, Updating, Knowledge and Following instructions."
+      },
+      "home.spec.ts > the research numbers on the homepage match the research paper": {
+        "area": "Homepage & menus",
+        "severity": "",
+        "kind": "test",
+        "summary": "The research page was updated on 29 December 2026. The homepage shows the numbers of the newer model (4.99M, 53, 770/900 and 627/739), and the research page lists the same numbers in its comparison table. Our check only reads the large figures at the top of the research page, which still describe the earlier model."
+      }
+    },
+    "flaky": 0,
+    "notes": 1
+  },
+  {
+    "when": "2026-12-30T16:38:46.123Z",
+    "source": "Local",
+    "passed": 406,
+    "failed": 2,
+    "issues": 2,
+    "skipped": 37,
+    "keys": [
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks",
+      "docs.spec.ts > wide tables in the research paper can be scrolled with a keyboard"
+    ],
+    "first": {
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks": "2026-12-22T12:24:30.922Z",
+      "docs.spec.ts > wide tables in the research paper can be scrolled with a keyboard": "2026-12-30T16:38:46.123Z"
+    },
+    "info": {
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "site",
+        "summary": "One of the new tables on the research page is wider than a phone screen and has to be swiped sideways. In Safari it cannot be reached or scrolled with a keyboard. Current Chrome on Android phones handles this by itself. It is the one with the columns Reading, Arguments, Creating, Updating, Knowledge and Following instructions. The people affected use Safari. It says Android phone here because our check looks for the missing setting in that view."
+      },
+      "docs.spec.ts > wide tables in the research paper can be scrolled with a keyboard": {
+        "area": "Policy, changelog & research pages",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "In Safari on a phone-sized screen, pressing Tab skips one of the wide tables on the research page, so its cut-off columns cannot be scrolled into view with a keyboard. It is the one with the columns Reading, Arguments, Creating, Updating, Knowledge and Following instructions."
+      }
+    },
+    "flaky": 1,
+    "notes": 2
+  },
+  {
+    "when": "2026-12-31T05:25:58.324Z",
+    "source": "Local",
+    "passed": 406,
+    "failed": 6,
+    "issues": 4,
+    "skipped": 37,
+    "keys": [
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks",
+      "docs.spec.ts > wide tables in the research paper can be scrolled with a keyboard",
+      "links.spec.ts > the GitHub page has the source code of an app that is called open source",
+      "links.spec.ts > changelog entries link to their commits, as the plain-text changelog says"
+    ],
+    "first": {
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks": "2026-12-22T12:24:30.922Z",
+      "docs.spec.ts > wide tables in the research paper can be scrolled with a keyboard": "2026-12-30T16:38:46.123Z",
+      "links.spec.ts > the GitHub page has the source code of an app that is called open source": "2026-12-31T05:25:58.324Z",
+      "links.spec.ts > changelog entries link to their commits, as the plain-text changelog says": "2026-12-31T05:25:58.324Z"
+    },
+    "info": {
+      "accessibility.spec.ts > /research meets WCAG 2.2 AA checks": {
+        "area": "Accessibility",
+        "severity": "Low",
+        "kind": "site",
+        "summary": "One of the new tables on the research page is wider than a phone screen and has to be swiped sideways. In Safari it cannot be reached or scrolled with a keyboard. Current Chrome on Android phones handles this by itself. It is the one with the columns Reading, Arguments, Creating, Updating, Knowledge and Following instructions. The people affected use Safari. It says Android phone here because our check looks for the missing setting in that view."
+      },
+      "docs.spec.ts > wide tables in the research paper can be scrolled with a keyboard": {
+        "area": "Policy, changelog & research pages",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "In Safari on a phone-sized screen, pressing Tab skips one of the wide tables on the research page, so its cut-off columns cannot be scrolled into view with a keyboard. It is the one with the columns Reading, Arguments, Creating, Updating, Knowledge and Following instructions."
+      },
+      "links.spec.ts > the GitHub page has the source code of an app that is called open source": {
+        "area": "Links",
+        "severity": "Medium",
+        "kind": "new",
+        "summary": "The homepage says the app is free and open source, but the GitHub page it links to says it \"contains no application source\". It has a description of the app and the app file to download, but not the code."
+      },
+      "links.spec.ts > changelog entries link to their commits, as the plain-text changelog says": {
+        "area": "Links",
+        "severity": "Low",
+        "kind": "new",
+        "summary": "The plain-text copy of the changelog says each entry links to its commit (the record of that code change). The Changelog page shows the commit codes, but none of them is a link."
+      }
+    },
+    "flaky": 0,
+    "notes": 2
+  }
+]

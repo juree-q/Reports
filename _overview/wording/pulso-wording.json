@@ -1,0 +1,714 @@
+{
+  "_about": [
+    "Wording for the plain-English summary page built by .github/scripts/make-summary.cjs.",
+    "issues: approved wording for known failures, keyed \"<spec file> > <test title>\". type is site (a website issue) or test (our check needs fixing).",
+    "notes: plain wording for notes from passing checks; match is text found in the note.",
+    "skipped: groups for skipped checks; match is a case-insensitive pattern tested against the skip reason, first match wins; label is used for several checks, one for a single check.",
+    "areas: readable area names by spec file, or by a test group name where one file covers several areas.",
+    "devices: plain names for the Playwright projects, shown as \"Seen on\" when a run covers several devices."
+  ],
+  "priorities": {
+    "Critical": "Show-stoppers: the site or a page does not load, or people cannot sign in or register.",
+    "High": "A major feature does not work.",
+    "Medium": "Something does not work properly, or text or behaviour is misleading.",
+    "Low": "Text, sizing, overlaps, missing spaces, colour and contrast, and nice-to-haves."
+  },
+  "areas": {
+    "files": {
+      "accessibility.spec.ts": "Accessibility",
+      "auth.setup.ts": "Account (signed in)",
+      "auth.teardown.ts": "Account (signed in)",
+      "create.spec.ts": "Create an event",
+      "data-freshness.spec.ts": "Markets kept up to date",
+      "events.spec.ts": "Multi-choice events",
+      "failures.spec.ts": "When the server fails",
+      "home.spec.ts": "Homepage",
+      "language-theme.spec.ts": "Language & theme",
+      "layout.spec.ts": "Phone & tablet layout",
+      "leaderboard.spec.ts": "Leaderboard",
+      "links.spec.ts": "Links",
+      "login.spec.ts": "Log in & sign up",
+      "market.spec.ts": "Market pages",
+      "order-ticket.spec.ts": "Order ticket",
+      "pages.spec.ts": "Pages load",
+      "search.spec.ts": "Search",
+      "security.spec.ts": "Security",
+      "seo.spec.ts": "Search engines & sharing",
+      "settled-market.spec.ts": "Market pages",
+      "signed-in/account.spec.ts": "Account (signed in)",
+      "signed-in/cookies.spec.ts": "Account (signed in)",
+      "signup-email.spec.ts": "Log in & sign up",
+      "watchlist.spec.ts": "Watchlist"
+    },
+    "groups": {}
+  },
+  "issues": {
+    "data-freshness.spec.ts > multi-choice events are settled within a day of closing": {
+      "type": "site",
+      "severity": "High",
+      "page": "Multi-choice events",
+      "summary": "More than 100 multi-choice events (such as daily Bitcoin and Ethereum price questions) are still open weeks after their closing date and have not been settled.",
+      "impact": "People who made forecasts are not paid out, and the event lists fill up with questions that have already ended."
+    },
+    "home.spec.ts > the homepage shows no events whose closing date has passed": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Homepage",
+      "summary": "The homepage's category rows (such as Economy and Cost of Living) still show markets that have already closed, marked \"⏳ Closing\" with YES and NO prices. Some closed two weeks ago.",
+      "impact": "Visitors see out-of-date questions and may try to buy on markets that have ended. The market's own page correctly says Closed and cannot be traded."
+    },
+    "create.spec.ts > loads with automatic resolution sources": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Create an event",
+      "summary": "The \"Resolved automatically by Pulso bots\" option on Create an event doesn't work. The list of sources never loads, and the form says \"Automatic sources could not be loaded. You can still submit an event for admin review.\"",
+      "impact": "People can't pick an automatic source for settling their event. They have to choose \"Other source\" and wait for an admin to review it."
+    },
+    "pages.spec.ts > an unknown market shows a not-found page": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market pages",
+      "summary": "A market address that does not exist shows \"Event not found.\" to visitors, but tells search engines it is a normal, working page. Its browser-tab title is just \"Event · Pulso\".",
+      "impact": "Search engines may keep listing addresses that lead nowhere. Visitors are not affected: they see the \"not found\" message and a link back to the events."
+    },
+    "pages.spec.ts > an unknown multi-choice event shows a not-found page": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Multi-choice events",
+      "summary": "An event address that does not exist shows only the raw text \"resource not found\" (in English, even in Filipino mode).",
+      "impact": "Visitors with a broken or old link see a technical message instead of a helpful \"page not found\" page."
+    },
+    "security.spec.ts > browsers are told to always use https": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Whole site",
+      "summary": "The site tells browsers they do not need to remember to use a secure (https) connection.",
+      "impact": "Visitors are less protected on public Wi-Fi, where someone could intercept the first, insecure visit."
+    },
+    "seo.spec.ts > a shared market link previews that market": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market pages",
+      "summary": "When a market link is shared on social media or chat, the preview shows the general Pulso title instead of the market's question.",
+      "impact": "Shared links all look the same, so fewer people click them."
+    },
+    "seo.spec.ts > pages describe themselves differently": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Leaderboard, Create, Terms and Privacy",
+      "summary": "These pages use the same description as the homepage.",
+      "impact": "Search engines show the same text for every page, which makes results less useful and less likely to be clicked."
+    },
+    "accessibility.spec.ts > / meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Homepage",
+      "summary": "The homepage fails an automated accessibility check, for example text that is too faint, or a button whose hidden label does not match what is on screen.",
+      "impact": "People who use screen readers or voice control, or who have low vision, may find parts of the page hard to use. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > a market page meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page",
+      "summary": "A market page fails an automated accessibility check, for example text that is too faint, or a button whose hidden label does not match what is on screen.",
+      "impact": "People who use screen readers or voice control, or who have low vision, may find parts of the page hard to use. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > pages look right in dark mode": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Homepage in dark mode",
+      "summary": "In dark mode, some text is too faint against its background.",
+      "impact": "People with low vision may not be able to read it. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /leaderboard meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Leaderboard page",
+      "summary": "The Leaderboard page fails an automated accessibility check, for example text that is too faint, or a button whose hidden label does not match what is on screen.",
+      "impact": "People who use screen readers or voice control, or who have low vision, may find parts of the page hard to use. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /create meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Create an event page",
+      "summary": "The Create an event page fails an automated accessibility check, for example text that is too faint, or a button whose hidden label does not match what is on screen.",
+      "impact": "People who use screen readers or voice control, or who have low vision, may find parts of the page hard to use. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /watchlist meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Watchlist page",
+      "summary": "The Watchlist page fails an automated accessibility check, for example text that is too faint, or a button whose hidden label does not match what is on screen.",
+      "impact": "People who use screen readers or voice control, or who have low vision, may find parts of the page hard to use. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /portfolio meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Portfolio page",
+      "summary": "The Portfolio page fails an automated accessibility check, for example text that is too faint, or a button whose hidden label does not match what is on screen.",
+      "impact": "People who use screen readers or voice control, or who have low vision, may find parts of the page hard to use. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /p2p meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "P2P market page",
+      "summary": "The P2P market page fails an automated accessibility check, for example text that is too faint, or a button whose hidden label does not match what is on screen.",
+      "impact": "People who use screen readers or voice control, or who have low vision, may find parts of the page hard to use. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /terms meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Terms of use page",
+      "summary": "The Terms of use page fails an automated accessibility check, for example text that is too faint, or a button whose hidden label does not match what is on screen.",
+      "impact": "People who use screen readers or voice control, or who have low vision, may find parts of the page hard to use. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > /privacy meets WCAG 2.2 AA checks": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Privacy page",
+      "summary": "The Privacy page fails an automated accessibility check, for example text that is too faint, or a button whose hidden label does not match what is on screen.",
+      "impact": "People who use screen readers or voice control, or who have low vision, may find parts of the page hard to use. It fails the WCAG AA accessibility standard."
+    },
+    "accessibility.spec.ts > the home page main heading comes before the other headings": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Homepage",
+      "summary": "The homepage's main title (\"What happens next, Pilipinas?\") is not its first heading. The featured event's question, \"Start an event\" and \"Trending now\" come before it.",
+      "impact": "Screen-reader users who jump between headings meet these sections before the page's title, which makes the page harder to follow."
+    },
+    "data-freshness.spec.ts > no open market is past its closing time": {
+      "type": "site",
+      "severity": "High",
+      "page": "Homepage and Open list",
+      "summary": "Some markets listed as open are past their closing time.",
+      "impact": "Visitors may try to trade on markets that have already ended."
+    },
+    "events.spec.ts > a range event lists its outcomes and how it resolves": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Multi-choice events",
+      "summary": "A range event page doesn't show its answers or how it will be settled.",
+      "impact": "Visitors can't see what they are forecasting on or how the winner is decided."
+    },
+    "events.spec.ts > an outcome opens its own market": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Multi-choice events",
+      "summary": "Clicking an answer on a multi-choice event doesn't open that answer's market.",
+      "impact": "Visitors can't trade on a specific answer."
+    },
+    "home.spec.ts > Load more / See more adds more events": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Homepage",
+      "summary": "The \"Load more\" button (\"See more\" on phones) is missing or doesn't add more events.",
+      "impact": "Visitors can only see the first events in the list."
+    },
+    "home.spec.ts > YES and NO prices on each card add up to one peso": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Homepage",
+      "summary": "On some event cards, the YES and NO prices don't add up to P1.00.",
+      "impact": "The odds shown are inconsistent, which misleads people."
+    },
+    "home.spec.ts > choosing a category shows only that category and goes into the address": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Homepage",
+      "summary": "Choosing a category doesn't show only that category's events, or isn't kept in the page address.",
+      "impact": "Visitors can't narrow the list to one topic or share a link to it."
+    },
+    "home.spec.ts > event card opens its market and its YES button preselects YES": {
+      "type": "site",
+      "severity": "High",
+      "page": "Homepage",
+      "summary": "Clicking an event card, or its YES button, doesn't open the market with YES chosen.",
+      "impact": "Visitors can't get from the homepage to trading."
+    },
+    "home.spec.ts > featured carousel moves between events": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Homepage",
+      "summary": "The featured events carousel doesn't move between events.",
+      "impact": "Visitors only see the first featured event."
+    },
+    "home.spec.ts > loads its live data and shows events": {
+      "type": "site",
+      "severity": "Critical",
+      "page": "Homepage",
+      "summary": "The homepage doesn't load its events.",
+      "impact": "Visitors see an empty homepage and can't find anything to forecast on."
+    },
+    "language-theme.spec.ts > a market page order ticket is in Filipino": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page",
+      "summary": "Parts of a market page stay in English in Filipino mode.",
+      "impact": "Filipino readers get a mixed-language page."
+    },
+    "language-theme.spec.ts > cycles light, dark and system and is remembered": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Whole site",
+      "summary": "The theme button doesn't switch between light, dark and system, or the choice isn't remembered.",
+      "impact": "Visitors can't keep the look they prefer."
+    },
+    "language-theme.spec.ts > switching to Filipino translates the page and is remembered": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Whole site",
+      "summary": "Switching to Filipino doesn't translate the page, or the choice isn't remembered.",
+      "impact": "Filipino readers can't use the site in their language."
+    },
+    "layout.spec.ts > a market page fits the screen and keeps the order ticket": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Market page on phones and tablets",
+      "summary": "A market page doesn't fit the screen, or its order ticket is missing.",
+      "impact": "Phone and tablet visitors can't trade comfortably, or at all."
+    },
+    "leaderboard.spec.ts > a bot links to its profile with its positions": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Leaderboard",
+      "summary": "Clicking an account on the leaderboard doesn't open its profile and positions.",
+      "impact": "Visitors can't see how the top accounts trade."
+    },
+    "leaderboard.spec.ts > pages through the table": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Leaderboard",
+      "summary": "The leaderboard's page buttons don't move through the table.",
+      "impact": "Visitors can only see the top of the ranking."
+    },
+    "leaderboard.spec.ts > ranks accounts by profit and loss": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Leaderboard",
+      "summary": "The leaderboard isn't sorted by profit and loss.",
+      "impact": "The ranking is wrong, which misleads people."
+    },
+    "leaderboard.spec.ts > the account count is easy to read": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Leaderboard",
+      "summary": "The leaderboard's account count is missing or hard to read.",
+      "impact": "A small presentation issue."
+    },
+    "leaderboard.spec.ts > top of the table matches the leaderboard data": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Leaderboard",
+      "summary": "The top of the leaderboard doesn't match Pulso's own ranking data.",
+      "impact": "Visitors may see the wrong accounts or figures."
+    },
+    "links.spec.ts > external links that open a new tab cannot control this page": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Links",
+      "summary": "Some links that open in a new tab let the new page take control of this one.",
+      "impact": "A linked site could send visitors to a fake page, a known phishing trick."
+    },
+    "links.spec.ts > internal links resolve": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Links",
+      "summary": "Some links within the site are broken, or far fewer links were found than usual.",
+      "impact": "Visitors hit dead ends."
+    },
+    "market.spec.ts > ?side=NO preselects NO in the order ticket": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page",
+      "summary": "A link to a market with NO chosen doesn't open with NO selected in the order ticket.",
+      "impact": "Visitors following a \"Buy NO\" link land on the wrong side."
+    },
+    "market.spec.ts > ?side=YES preselects YES in the order ticket": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page",
+      "summary": "A link to a market with YES chosen doesn't open with YES selected in the order ticket.",
+      "impact": "Visitors following a \"Buy YES\" link land on the wrong side."
+    },
+    "market.spec.ts > Comments ask a visitor to log in": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page",
+      "summary": "The comments area doesn't ask signed-out visitors to log in.",
+      "impact": "Visitors don't know how to join the discussion."
+    },
+    "market.spec.ts > Resolution tab shows the criteria and the source": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Market page",
+      "summary": "The Resolution tab doesn't show how the market will be settled, or its source.",
+      "impact": "People can't check the rules before trading."
+    },
+    "market.spec.ts > a market past its closing time is not tradable": {
+      "type": "site",
+      "severity": "High",
+      "page": "Market page",
+      "summary": "A market past its closing time can still be traded.",
+      "impact": "People could trade after the outcome is known."
+    },
+    "market.spec.ts > chart timeframes switch": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page",
+      "summary": "The chart's time range buttons don't change the chart.",
+      "impact": "Visitors can't see price history over different periods."
+    },
+    "market.spec.ts > detail tabs switch with the mouse and the arrow keys": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page",
+      "summary": "The tabs under the chart don't switch by clicking or with the arrow keys.",
+      "impact": "Visitors, including keyboard users, can't reach the order book, trades or resolution details."
+    },
+    "market.spec.ts > order book asks are all above its bids": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Market page",
+      "summary": "In the order book, some selling prices are at or below the buying prices.",
+      "impact": "The order book looks broken, which misleads traders."
+    },
+    "market.spec.ts > order book prices name themselves for screen readers": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page",
+      "summary": "Order-book prices have no clear spoken label for screen readers.",
+      "impact": "Blind visitors can't tell what each price button does."
+    },
+    "market.spec.ts > related events are from the same category": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page",
+      "summary": "Related events on a market page are from a different category.",
+      "impact": "The suggestions are less useful."
+    },
+    "market.spec.ts > share copies a link that opens this event": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page",
+      "summary": "The Share button doesn't copy a working link to the market.",
+      "impact": "Visitors can't easily share a market."
+    },
+    "market.spec.ts > shows the question, its category and odds that add up": {
+      "type": "site",
+      "severity": "High",
+      "page": "Market page",
+      "summary": "A market page doesn't show its question, category or odds correctly.",
+      "impact": "Visitors can't see what they are forecasting on."
+    },
+    "market.spec.ts > watch is kept in this browser and shows on the watchlist": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page",
+      "summary": "Watching a market isn't remembered, or doesn't show on the Watchlist.",
+      "impact": "Visitors lose track of markets they follow."
+    },
+    "order-ticket.spec.ts > NO side pays if NO wins": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Market page, order ticket",
+      "summary": "The payout shown when buying NO is wrong.",
+      "impact": "People see the wrong amount they could win."
+    },
+    "order-ticket.spec.ts > a visitor is asked to log in before trading and nothing is sent": {
+      "type": "site",
+      "severity": "High",
+      "page": "Market page, order ticket",
+      "summary": "Signed-out visitors aren't asked to log in before trading, or an order is sent anyway.",
+      "impact": "Visitors can't start trading, or an order could be sent without an account."
+    },
+    "order-ticket.spec.ts > clicking a bid sets a sell at that price": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page, order ticket",
+      "summary": "Clicking a buying price in the order book doesn't set up a sell at that price.",
+      "impact": "Traders have to type the price in by hand."
+    },
+    "order-ticket.spec.ts > clicking an ask sets a buy at that price": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page, order ticket",
+      "summary": "Clicking a selling price in the order book doesn't set up a buy at that price.",
+      "impact": "Traders have to type the price in by hand."
+    },
+    "order-ticket.spec.ts > payout figures match the price and shares": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Market page, order ticket",
+      "summary": "The order ticket's cost and payout figures don't match the price and number of shares.",
+      "impact": "People see the wrong amounts before trading."
+    },
+    "order-ticket.spec.ts > price steps by one centavo and best bid and ask fill it in": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page, order ticket",
+      "summary": "The price buttons don't step by one centavo, or the best bid and ask buttons don't fill in the price.",
+      "impact": "Traders have to type the price in by hand."
+    },
+    "order-ticket.spec.ts > quick sizes set the number of shares": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Market page, order ticket",
+      "summary": "The quick share amount buttons don't set the number of shares.",
+      "impact": "Traders have to type the amount in by hand."
+    },
+    "order-ticket.spec.ts > starts as a limit buy of YES with a visitor balance": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Market page, order ticket",
+      "summary": "The order ticket doesn't start as a buy of YES at a set price, with the visitor's balance shown.",
+      "impact": "Visitors may start from the wrong kind of order."
+    },
+    "pages.spec.ts > / loads": {
+      "type": "site",
+      "severity": "Critical",
+      "page": "Homepage",
+      "summary": "The homepage doesn't load properly: some of its content or data fails to load.",
+      "impact": "Visitors may see a broken or empty homepage."
+    },
+    "pages.spec.ts > /leaderboard loads": {
+      "type": "site",
+      "severity": "Critical",
+      "page": "Leaderboard page",
+      "summary": "The Leaderboard page doesn't load properly: some of its content or data fails to load.",
+      "impact": "Visitors may see a broken or empty page."
+    },
+    "pages.spec.ts > /p2p loads": {
+      "type": "site",
+      "severity": "Critical",
+      "page": "P2P market page",
+      "summary": "The P2P market page doesn't load properly: some of its content or data fails to load.",
+      "impact": "Visitors may see a broken or empty page."
+    },
+    "pages.spec.ts > /portfolio loads": {
+      "type": "site",
+      "severity": "Critical",
+      "page": "Portfolio page",
+      "summary": "The Portfolio page doesn't load properly: some of its content or data fails to load.",
+      "impact": "Visitors may see a broken or empty page."
+    },
+    "pages.spec.ts > /privacy loads": {
+      "type": "site",
+      "severity": "Critical",
+      "page": "Privacy page",
+      "summary": "The Privacy page doesn't load properly: some of its content or data fails to load.",
+      "impact": "Visitors may see a broken or empty page."
+    },
+    "pages.spec.ts > /terms loads": {
+      "type": "site",
+      "severity": "Critical",
+      "page": "Terms of use page",
+      "summary": "The Terms of use page doesn't load properly: some of its content or data fails to load.",
+      "impact": "Visitors may see a broken or empty page."
+    },
+    "pages.spec.ts > /watchlist loads": {
+      "type": "site",
+      "severity": "Critical",
+      "page": "Watchlist page",
+      "summary": "The Watchlist page doesn't load properly: some of its content or data fails to load.",
+      "impact": "Visitors may see a broken or empty page."
+    },
+    "pages.spec.ts > every page title names Pulso": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Whole site",
+      "summary": "Some page titles in the browser tab don't include \"Pulso\".",
+      "impact": "Tabs and bookmarks are harder to recognise."
+    },
+    "pages.spec.ts > the logo leads home": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Whole site",
+      "summary": "Clicking the Pulso logo doesn't go to the homepage.",
+      "impact": "Visitors lose an easy way back to the start."
+    },
+    "search.spec.ts > a search link reopens the same results": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Search",
+      "summary": "Opening a search link doesn't show the same results.",
+      "impact": "Shared search links don't work."
+    },
+    "search.spec.ts > finds events and keeps the query in the address": {
+      "type": "site",
+      "severity": "High",
+      "page": "Search",
+      "summary": "Search doesn't find events, or doesn't keep the search in the page address.",
+      "impact": "Visitors can't find specific events."
+    },
+    "search.spec.ts > no match shows a helpful message": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Search",
+      "summary": "A search with no results shows no message.",
+      "impact": "Visitors can't tell whether search worked."
+    },
+    "search.spec.ts > search does not run code typed into it": {
+      "type": "site",
+      "severity": "High",
+      "page": "Search",
+      "summary": "Search may run code typed into it.",
+      "impact": "Attackers could use crafted search links to run code in visitors' browsers."
+    },
+    "security.spec.ts > a visitor account shares nothing personal": {
+      "type": "site",
+      "severity": "High",
+      "page": "Whole site",
+      "summary": "Pulso may share personal account details with signed-out visitors.",
+      "impact": "Visitors' private information could be exposed."
+    },
+    "security.spec.ts > pages send protective headers": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Whole site",
+      "summary": "Pages are missing some of their protective security settings.",
+      "impact": "Visitors are less protected against common web attacks."
+    },
+    "security.spec.ts > the API answers with the same protective headers": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Whole site",
+      "summary": "Pulso's data service is missing some protective security settings, or doesn't reply with data.",
+      "impact": "Visitors are less protected against common web attacks."
+    },
+    "seo.spec.ts > the sitemap lists the main pages and live markets": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Search engines & sharing",
+      "summary": "The sitemap doesn't list the main pages and live markets.",
+      "impact": "Search engines may miss pages, so fewer people find Pulso."
+    },
+    "watchlist.spec.ts > watching from a card adds it and unwatching removes it": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Watchlist",
+      "summary": "Watching or unwatching from an event card doesn't update the Watchlist.",
+      "impact": "Visitors lose track of events they follow."
+    },
+    "watchlist.spec.ts > watching needs no account and sends nothing": {
+      "type": "site",
+      "severity": "Low",
+      "page": "Watchlist",
+      "summary": "The Watch button is missing, needs an account, or sends data to Pulso's server.",
+      "impact": "Visitors can't follow events without signing up, or their choices leave the device."
+    },
+    "language-theme.spec.ts > switching back to English restores it": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Language & theme",
+      "summary": "Switching from Filipino back to English doesn't change the page back to English.",
+      "impact": "Visitors who tried Filipino can get stuck in a language they didn't want."
+    },
+    "settled-market.spec.ts > says which side won": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Market pages",
+      "summary": "A settled market's page doesn't say which side won. It shows \"RESOLVED\" and \"YES — · NO —\". The result appears only as a line in the Activity list, such as \"Market resolved YES\".",
+      "impact": "People who held a position have to hunt for the result, and the line can scroll out of the Activity list as more activity is added."
+    },
+    "signed-in/account.spec.ts > a failed save puts the email setting back": {
+      "type": "site",
+      "severity": "Medium",
+      "page": "Portfolio",
+      "summary": "When saving the \"Email me when an event I hold resolves\" setting fails, the switch stays changed. The error message appears, but the switch doesn't go back to the setting that is still saved.",
+      "impact": "People may believe they turned the result emails on or off when nothing changed."
+    }
+  },
+  "notes": [
+    {
+      "match": "category list starts on Geopolitics",
+      "area": "Create an event",
+      "text": "The category list starts on \"Geopolitics\" instead of asking people to choose one."
+    },
+    {
+      "match": "titles do not end with",
+      "area": "Multi-choice events",
+      "text": "Multi-choice event pages are missing \"· Pulso\" at the end of the browser tab title, unlike every other page."
+    },
+    {
+      "match": "chart labels stay in English",
+      "area": "Language & theme",
+      "text": "In Filipino mode, the chart labels (such as \"Yes 54%, No 46%\") stay in English."
+    },
+    {
+      "match": "no thousands separators",
+      "area": "Leaderboard",
+      "text": "The leaderboard count is shown without commas (\"434179 bots\" instead of \"434,179\")."
+    },
+    {
+      "match": "raw status code",
+      "area": "Log in & sign up",
+      "text": "Login errors show a technical code such as \"Request failed (401)\" instead of a plain message."
+    },
+    {
+      "match": "Continue with Google",
+      "area": "Log in & sign up",
+      "text": "\"Continue with Google\" is shown, but clicking it only says Google sign-in is not available yet."
+    },
+    {
+      "match": "password is cleared after a failed sign-up",
+      "area": "Log in & sign up",
+      "text": "After a failed sign-up, the password has to be typed again."
+    },
+    {
+      "match": "old login error",
+      "area": "Log in & sign up",
+      "text": "An old error message (such as the Google one) stays on screen after switching to Forgot password."
+    },
+    {
+      "match": "footer has no Terms or Privacy",
+      "area": "Pages load",
+      "text": "The footer has no links to the Terms or Privacy pages; they are only in the login window."
+    },
+    {
+      "match": "no canonical link",
+      "area": "Search engines & sharing",
+      "text": "Pages don't tell search engines their main address, which can lead to duplicate listings."
+    },
+    {
+      "match": "Escape does not close the phone menu",
+      "area": "Phone & tablet layout",
+      "text": "On phones, pressing Escape doesn't close the menu."
+    }
+  ],
+  "skipped": [
+    {
+      "match": "no Tab key",
+      "label": "only apply to desktop",
+      "one": "only applies to desktop"
+    },
+    {
+      "match": "hidden on this screen size",
+      "label": "only apply to larger screens",
+      "one": "only applies to larger screens"
+    },
+    {
+      "match": "Chromium only",
+      "label": "only run in Chrome",
+      "one": "only runs in Chrome"
+    },
+    {
+      "match": "^Low to no impact issue found",
+      "label": "are known minor issues, switched off on purpose",
+      "one": "is a known minor issue, switched off on purpose"
+    },
+    {
+      "match": "^no |right now|within the .* balance|today",
+      "label": "need content the site doesn't have today",
+      "one": "needs content the site doesn't have today"
+    }
+  ],
+  "devices": {
+    "desktop": "Desktop",
+    "mobile": "Android phone",
+    "iphone": "iPhone",
+    "tablet": "Tablet",
+    "signed-in": "Desktop (signed in)",
+    "signed-in setup": "Desktop (signed in)",
+    "signed-in teardown": "Desktop (signed in)"
+  }
+}

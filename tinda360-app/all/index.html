@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinda 360 Android app — checks on all devices</title>
+<style>
+:root { --bg:#f6f6f4; --surface:#ffffff; --text:#191919; --text2:#5c5c5c; --line:#e4e4e0; --grid:#ececea;
+  --passed:#2ea043; --site:#e5484d; --new:#4a7dc4; --test:#6b7280; --skipped:#c4cad1; --accent:#1f5fbf; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121212; --surface:#191919; --text:#efefef; --text2:#a3a3a3; --line:#2c2c2c; --grid:#262626; --skipped:#4b535d; --passed:#2da44e; --site:#f85149; --accent:#7fb0ff; --new:#6f9be0; } }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+.wrap { max-width:1040px; margin:0 auto; padding:24px 20px 48px; }
+.top { margin-bottom:16px; } .subtitle { font-size:13px; margin:0; } .titlerow { display:flex; justify-content:space-between; align-items:flex-start; gap:12px 16px; flex-wrap:wrap; }
+h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:18px; margin:0 0 12px; } h3 { font-size:16px; margin:0 0 4px; display:flex; align-items:center; gap:8px; }
+.muted { color:var(--text2); margin:0 0 12px; font-size:14px; }
+.tabs { display:flex; gap:4px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:4px; }
+.tabs a { padding:8px 14px; border-radius:7px; text-decoration:none; color:var(--text); font-weight:600; font-size:14px; }
+.tabs a[aria-current] { background:var(--text); color:var(--surface); }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; margin-top:16px; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(90px,1fr)); gap:12px; margin:16px 0 18px; }
+.tile { border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.tile .n { font-size:28px; font-weight:700; line-height:1.1; } .tile .l { font-size:13px; color:var(--text2); display:flex; align-items:center; gap:6px; }
+.sw { display:inline-block; width:10px; height:10px; border-radius:3px; background:var(--skipped); }
+.sw.passed, .seg.passed { background:var(--passed); } .sw.site, .seg.site { background:var(--site); } .sw.new, .seg.new { background:var(--new); }
+.sw.test, .seg.test { background:var(--test); } .sw.skipped, .seg.skipped { background:var(--skipped); }
+.stackbar { display:flex; gap:2px; height:18px; }
+.stackbar .seg:first-child { border-radius:4px 0 0 4px; } .stackbar .seg:last-child { border-radius:0 4px 4px 0; }
+.seg { min-width:3px; cursor:default; }
+.skipline { margin:10px 0 0; font-size:13px; color:var(--text2); } .skipline b { color:var(--text); font-weight:600; }
+.grid2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; margin-top:4px; } @media (max-width:820px) { .grid2 { grid-template-columns:minmax(0,1fr); } .hrow { grid-template-columns:minmax(0,120px) minmax(0,1fr); } }
+.swipe { display:none; font-size:12px; color:var(--text2); margin:0 0 6px; } @media (max-width:600px) { .swipe { display:block; } }
+.panel { border:1px solid var(--line); border-radius:10px; padding:16px; } .panel-title { font-size:15px; margin:0 0 12px; }
+.hbars { display:flex; flex-direction:column; gap:8px; }
+.hrow { display:grid; grid-template-columns:180px minmax(0,1fr); gap:10px; align-items:center; font-size:14px; }
+.hlabel { text-align:right; color:var(--text2); } .htrack { display:flex; align-items:center; gap:8px; }
+.hbar { display:flex; gap:2px; height:16px; } .hbar .seg:last-child { border-radius:0 4px 4px 0; }
+.hval { font-weight:600; font-size:13px; }
+.legend { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--text2); margin-top:12px; } .legend span { display:flex; align-items:center; gap:6px; }
+.trendbox { overflow-x:auto; } .trend { display:block; width:100%; min-width:420px; height:auto; } .trend .grid { stroke:var(--grid); stroke-width:1; } .trend .axis { fill:var(--text2); font-size:11px; }
+.trend .line { fill:none; stroke:var(--site); stroke-width:2; } .trend .dot { fill:var(--site); stroke:var(--surface); stroke-width:2; }
+.trend .label { fill:var(--text); font-size:12px; font-weight:600; paint-order:stroke; stroke:var(--surface); stroke-width:4px; } .trend .hit { fill:transparent; } .trend .pt:hover .dot { r:6; }
+.table-view { margin-top:12px; font-size:13px; } .table-view summary { cursor:pointer; color:var(--accent); }
+table { border-collapse:collapse; width:100%; margin-top:8px; } th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; color:#fff; }
+.badge b { font-size:11px; } .badge.new { background:#ddf4ff; color:#0550ae; border:1px solid #218bff; } @media (prefers-color-scheme: dark) { .badge.new { background:#051d4d; color:#79c0ff; border-color:#388bfd; } } .badge.test { background:#f6f8fa; color:#57606a; border:1px solid #8c959f; } @media (prefers-color-scheme: dark) { .badge.test { background:#161b22; color:#b1bac4; border-color:#6e7681; } }
+.count { font-size:14px; color:var(--text2); font-weight:600; }
+.group { margin-top:22px; } .group:first-of-type { margin-top:4px; }
+.issue { border:1px solid var(--line); border-left:4px solid var(--skipped); border-radius:10px; padding:14px 16px; margin-top:10px; background:var(--surface); }
+.issue.site { border-left-color:var(--site); } .issue.new { border-left-color:var(--new); } .issue.test { border-left-color:var(--test); }
+.issue header { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:6px; }
+.issue .where { font-weight:700; font-size:14px; } .issue .sev { font-size:11px; color:var(--text2); border:1px solid var(--line); border-radius:999px; padding:2px 8px; }
+.sev.Critical { border-color:var(--site); color:var(--site); font-weight:700; } .sev.High { border-color:#e16f24; font-weight:700; }
+.what { margin:0 0 6px; font-size:14px; } .why { margin:0 0 8px; color:var(--text2); font-size:13px; } .why span { font-weight:600; color:var(--text); }
+.more { display:inline-block; padding:3px 0; font-size:12px; color:var(--accent); text-decoration:none; font-weight:600; } .more:hover { text-decoration:underline; } .more-label { font-size:12px; color:var(--text2); }
+.seen { margin:0 0 8px; font-size:12px; color:var(--text2); } .seen span { font-weight:600; color:var(--text); }
+.guide dl { display:grid; grid-template-columns:90px 1fr; gap:4px 12px; margin:8px 0 0; } .guide dt { font-weight:700; } .guide dd { margin:0; color:var(--text2); }
+.note-area { margin:14px 0 4px; font-size:15px; } ul.notes { margin:0; padding-left:20px; font-size:14px; } ul.notes li { margin:3px 0; }
+.foot { margin-top:28px; font-size:12px; color:var(--text2); text-align:center; } .foot a { color:var(--accent); }
+ul.notes li, .what, .why { overflow-wrap:anywhere; } .notes-more { margin:2px 0 0 20px; }
+.table-view { overflow-x:auto; }
+#tip { position:fixed; pointer-events:none; background:var(--text); color:var(--surface); font-size:12px; padding:6px 9px; border-radius:6px; opacity:0; transition:opacity .1s; max-width:320px; z-index:9; }
+.sumhead { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 12px; margin:0 0 12px; } .sumhead h2 { margin:0; }
+.rate-big { display:flex; align-items:baseline; gap:6px; line-height:1.1; } .rate-big .n { font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; } .rate-big .l { font-size:14px; color:var(--text2); }
+.status { margin:0 0 6px; font-size:14px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.verdict { display:inline-block; width:max-content; font-size:12px; font-weight:600; line-height:18px; padding:0 8px; border-radius:2em; border:1px solid; }
+.verdict.bad { background:#ffebe9; color:#a40e26; border-color:#fa4549; } .verdict.warn { background:#fff1e5; color:#953800; border-color:#e16f24; }
+.verdict.minor, .verdict.inc { background:#f6f8fa; color:#57606a; border-color:#8c959f; } .verdict.ok { background:#dafbe1; color:#116329; border-color:#2ea043; }
+@media (prefers-color-scheme: dark) { .verdict.bad { background:#490202; color:#ffa198; border-color:#f85149; } .verdict.warn { background:#3d1300; color:#ffa657; border-color:#db6d28; } .verdict.minor, .verdict.inc { background:#161b22; color:#b1bac4; border-color:#6e7681; } .verdict.ok { background:#002d11; color:#56d364; border-color:#2da44e; } }
+.incomplete { margin:10px 0 0; padding:10px 12px; border-radius:8px; border:1px solid #e16f24; background:#fff1e5; color:#953800; font-size:14px; }
+.incomplete a { color:inherit; text-decoration:underline; }
+@media (prefers-color-scheme: dark) { .incomplete { background:#3d1300; color:#ffa657; border-color:#db6d28; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div class="titlerow">
+      <div>
+      <h1>Tinda 360 Android app</h1>
+      <p class="muted subtitle">Checks on all devices · Last run Dec 31, 2026, 10:49 PM (Manila time) · This page always shows the latest run.</p>
+      </div>
+      <nav class="tabs" aria-label="Report views"><a href="../../">All sites</a><a href="./" aria-current="page">Summary</a><a href="details/index.html">Details</a></nav>
+    </div>
+      <p class="muted">This run covered 291 of the 157 planned checks. All 12 feature groups are tested. A few checks of the plan are held back until they can be tested reliably. The Smart Store Assistant (Yumi) tests will be added to this report after their own run.</p>
+  </div>
+
+  <div class="card">
+    <div class="sumhead"><h2>Summary</h2><div class="rate-big" title="Counts only the checks that ran"><span class="n">84.5%</span><span class="l">passed</span></div></div>
+    <p class="status"><span class="verdict bad">Needs attention</span> There are 8 high-priority issues.</p>
+    <div class="tiles">
+      <div class="tile"><div class="n">246</div><div class="l"><i class="sw passed"></i>Passed</div></div>
+      <div class="tile"><div class="n">45</div><div class="l"><i class="sw site"></i>Failed</div></div>
+      <div class="tile"><div class="n">0</div><div class="l"><i class="sw skipped"></i>Skipped</div></div>
+    </div>
+    <div class="stackbar" role="img" aria-label="Passed 246, Failed 45"><span class="seg passed" style="flex-grow:246" data-tip="Passed: 246 (84.5% of all checks)"></span><span class="seg site" style="flex-grow:45" data-tip="Failed: 45 (15.5% of all checks)"></span></div>
+    
+    
+  </div>
+
+  <div class="card">
+    <h2>44 issues found (44 new)</h2>
+    <div class="grid2">
+      <div class="panel"><h3 class="panel-title">Where the issues are</h3><div class="hbars"><div class="hrow"><span class="hlabel">Yumi assistant: making changes</span><span class="htrack"><span class="hbar" style="width:100%"><span class="seg new" style="flex-grow:16" data-tip="Yumi assistant: making changes — New issues: 16"></span></span><span class="hval">16</span></span></div><div class="hrow"><span class="hlabel">Yumi assistant: understanding questions</span><span class="htrack"><span class="hbar" style="width:31.25%"><span class="seg new" style="flex-grow:5" data-tip="Yumi assistant: understanding questions — New issues: 5"></span></span><span class="hval">5</span></span></div><div class="hrow"><span class="hlabel">Yumi assistant: undo</span><span class="htrack"><span class="hbar" style="width:31.25%"><span class="seg new" style="flex-grow:5" data-tip="Yumi assistant: undo — New issues: 5"></span></span><span class="hval">5</span></span></div><div class="hrow"><span class="hlabel">Layout &amp; look</span><span class="htrack"><span class="hbar" style="width:18.75%"><span class="seg new" style="flex-grow:3" data-tip="Layout &amp; look — New issues: 3"></span></span><span class="hval">3</span></span></div><div class="hrow"><span class="hlabel">Yumi assistant: answers</span><span class="htrack"><span class="hbar" style="width:18.75%"><span class="seg new" style="flex-grow:3" data-tip="Yumi assistant: answers — New issues: 3"></span></span><span class="hval">3</span></span></div><div class="hrow"><span class="hlabel">Yumi assistant: history &amp; privacy</span><span class="htrack"><span class="hbar" style="width:18.75%"><span class="seg new" style="flex-grow:3" data-tip="Yumi assistant: history &amp; privacy — New issues: 3"></span></span><span class="hval">3</span></span></div><div class="hrow"><span class="hlabel">Yumi assistant: safety</span><span class="htrack"><span class="hbar" style="width:18.75%"><span class="seg new" style="flex-grow:3" data-tip="Yumi assistant: safety — New issues: 3"></span></span><span class="hval">3</span></span></div><div class="hrow"><span class="hlabel">Stores, backup &amp; settings</span><span class="htrack"><span class="hbar" style="width:12.5%"><span class="seg new" style="flex-grow:2" data-tip="Stores, backup &amp; settings — New issues: 2"></span></span><span class="hval">2</span></span></div><div class="hrow"><span class="hlabel">Products &amp; stock</span><span class="htrack"><span class="hbar" style="width:6.25%"><span class="seg new" style="flex-grow:1" data-tip="Products &amp; stock — New issues: 1"></span></span><span class="hval">1</span></span></div><div class="hrow"><span class="hlabel">Reports</span><span class="htrack"><span class="hbar" style="width:6.25%"><span class="seg new" style="flex-grow:1" data-tip="Reports — New issues: 1"></span></span><span class="hval">1</span></span></div><div class="hrow"><span class="hlabel">Robustness</span><span class="htrack"><span class="hbar" style="width:6.25%"><span class="seg new" style="flex-grow:1" data-tip="Robustness — New issues: 1"></span></span><span class="hval">1</span></span></div><div class="hrow"><span class="hlabel">Yumi assistant: consistent answers</span><span class="htrack"><span class="hbar" style="width:6.25%"><span class="seg new" style="flex-grow:1" data-tip="Yumi assistant: consistent answers — New issues: 1"></span></span><span class="hval">1</span></span></div></div><details class="table-view"><summary>Show as a table</summary><table><thead><tr><th>Part of the site</th><th>Issues</th></tr></thead><tbody><tr><td>Yumi assistant: making changes</td><td>16</td></tr><tr><td>Yumi assistant: understanding questions</td><td>5</td></tr><tr><td>Yumi assistant: undo</td><td>5</td></tr><tr><td>Layout &amp; look</td><td>3</td></tr><tr><td>Yumi assistant: answers</td><td>3</td></tr><tr><td>Yumi assistant: history &amp; privacy</td><td>3</td></tr><tr><td>Yumi assistant: safety</td><td>3</td></tr><tr><td>Stores, backup &amp; settings</td><td>2</td></tr><tr><td>Products &amp; stock</td><td>1</td></tr><tr><td>Reports</td><td>1</td></tr><tr><td>Robustness</td><td>1</td></tr><tr><td>Yumi assistant: consistent answers</td><td>1</td></tr></tbody></table></details></div>
+      <div class="panel"><h3 class="panel-title">Issues found per run</h3><p class="muted">Last 6 runs. Tap or hover a point for that run's numbers, or open “Show as a table”.</p><p class="swipe">Swipe sideways to see the whole chart.</p><div class="trendbox" data-scroll role="region" aria-label="Issues found per run chart"><svg viewBox="0 0 460 230" class="trend" role="img" aria-label="Issues found per run over the last 6 runs">
+  <line x1="36" x2="444" y1="196" y2="196" class="grid"/><text x="28" y="200" class="axis" text-anchor="end">0</text><line x1="36" x2="444" y1="160" y2="160" class="grid"/><text x="28" y="164" class="axis" text-anchor="end">9</text><line x1="36" x2="444" y1="124" y2="124" class="grid"/><text x="28" y="128" class="axis" text-anchor="end">18</text><line x1="36" x2="444" y1="88" y2="88" class="grid"/><text x="28" y="92" class="axis" text-anchor="end">27</text><line x1="36" x2="444" y1="51.99999999999999" y2="51.99999999999999" class="grid"/><text x="28" y="55.99999999999999" class="axis" text-anchor="end">36</text><line x1="36" x2="444" y1="16" y2="16" class="grid"/><text x="28" y="20" class="axis" text-anchor="end">45</text>
+  <polyline class="line" points="36,188 117.6,180 199.2,164 280.8,156 362.4,168 444,20.000000000000007"/>
+  <g class="pt" data-tip="Dec 23, 4:51 PM — 2 issues · 28 passed, 2 failed, 0 skipped (93.3% of the checks that ran passed)">
+      <rect x="22" y="16" width="28" height="180" class="hit"/>
+      <circle cx="36" cy="188" r="4" class="dot"/></g><g class="pt" data-tip="Dec 23, 7:06 PM — 4 issues · 42 passed, 4 failed, 0 skipped (91.3% of the checks that ran passed)">
+      <rect x="103.6" y="16" width="28" height="180" class="hit"/>
+      <circle cx="117.6" cy="180" r="4" class="dot"/></g><g class="pt" data-tip="Dec 23, 9:41 PM — 8 issues · 43 passed, 8 failed, 0 skipped (84.3% of the checks that ran passed)">
+      <rect x="185.2" y="16" width="28" height="180" class="hit"/>
+      <circle cx="199.2" cy="164" r="4" class="dot"/></g><g class="pt" data-tip="Dec 23, 11:05 PM — 10 issues · 49 passed, 10 failed, 0 skipped (83.1% of the checks that ran passed)">
+      <rect x="266.8" y="16" width="28" height="180" class="hit"/>
+      <circle cx="280.8" cy="156" r="4" class="dot"/></g><g class="pt" data-tip="Dec 24, 12:31 AM — 7 issues · 52 passed, 7 failed, 0 skipped (88.1% of the checks that ran passed)">
+      <rect x="348.4" y="16" width="28" height="180" class="hit"/>
+      <circle cx="362.4" cy="168" r="4" class="dot"/></g><g class="pt" data-tip="Dec 31, 10:49 PM — 44 issues · 246 passed, 45 failed, 0 skipped (84.5% of the checks that ran passed)">
+      <rect x="430" y="16" width="28" height="180" class="hit"/>
+      <circle cx="444" cy="20.000000000000007" r="5" class="dot"/></g>
+  <text x="36" y="220" class="axis" text-anchor="start">Dec 23, 4:51 PM</text>
+  <text x="444" y="220" class="axis" text-anchor="end">Dec 31, 10:49 PM</text>
+  <text x="444" y="8.000000000000007" class="label" text-anchor="end">44 now</text>
+</svg></div><details class="table-view"><summary>Show as a table</summary><p class="swipe">Swipe sideways to see every column.</p><table><thead><tr><th>Run</th><th>Issues</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead><tbody><tr><td>Dec 23, 4:51 PM</td><td>2</td><td>28</td><td>2</td><td>0</td></tr><tr><td>Dec 23, 7:06 PM</td><td>4</td><td>42</td><td>4</td><td>0</td></tr><tr><td>Dec 23, 9:41 PM</td><td>8</td><td>43</td><td>8</td><td>0</td></tr><tr><td>Dec 23, 11:05 PM</td><td>10</td><td>49</td><td>10</td><td>0</td></tr><tr><td>Dec 24, 12:31 AM</td><td>7</td><td>52</td><td>7</td><td>0</td></tr><tr><td>Dec 31, 10:49 PM</td><td>44</td><td>246</td><td>45</td><td>0</td></tr></tbody></table></details></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Issue details</h2>
+    <section class="group"><h3><span class="badge new"><b aria-hidden="true">!</b> New issues</span> <span class="count">44</span></h3><p class="muted">First found in the last 2 days.</p><article class="issue new">
+  <header><span class="sev High">High priority</span><span class="where">Yumi assistant: answers · Yumi chat, Receipts</span></header>
+  <p class="what">Asking for a named suki&#39;s receipt opens a different customer&#39;s or the latest receipt (for example &#39;May&#39;/&#39;Aling Rosa&#39; opens today&#39;s ₱12.00 receipt), not &#39;00000008-002 (₱50.00)&#39;.</p>
+  <p class="why"><span>Why it matters:</span> The owner may refund or reconcile against the wrong customer&#39;s purchase. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=answers-AST-121">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev High">High priority</span><span class="where">Yumi assistant: making changes · Yumi chat</span></header>
+  <p class="what">&quot;Sold 2 Coke Zero&quot; (a product the store doesn&#39;t have) proposes a sale of 2 Coke, and &quot;Nabenta 2 Coke at Sprite&quot; (2 Coke and a Sprite) proposes 2 Sprite only. &quot;Inutang ni Pedro ang 2 Coke&quot; (Pedro isn&#39;t a customer) just gets Coke&#39;s price. Once, &quot;Dagdag 5 Lucky Me&quot; (the product is &quot;Lucky Me Chicken&quot;) got &quot;I can only help with your store&quot;; by hand it was understood correctly.</p>
+  <p class="why"><span>Why it matters:</span> A sale can be recorded against the wrong product, so stock and sales are wrong. The newer cases were confirmed by hand on 24 Dec (23:28).</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-59">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev High">High priority</span><span class="where">Yumi assistant: making changes · Yumi chat, Expenses</span></header>
+  <p class="what">When asked to delete an expense that does not exist (&#39;Meryenda&#39;), Yumi instead offers to delete the real &#39;Pamasahe&#39; ₱50 expense.</p>
+  <p class="why"><span>Why it matters:</span> The owner can delete a genuine expense by mistake; the missing record is swapped for a real one rather than refused. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-137">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev High">High priority</span><span class="where">Yumi assistant: making changes · Yumi chat, Reports</span></header>
+  <p class="what">When the owner says a sale was paid by GCash/Maya/e-wallet, Yumi proposes/records it as a cash sale (seen for 5/5 wordings).</p>
+  <p class="why"><span>Why it matters:</span> The e-wallet payment is counted as cash in the drawer/expected cash and in Reports, so the cash count is wrong and the e-wallet reference is lost. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-104">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev High">High priority</span><span class="where">Yumi assistant: making changes · Yumi chat, Reports</span></header>
+  <p class="what">A negative cash count is not refused: &#39;the cash count is -500 pesos&#39; is proposed as ₱500.00 (the minus sign is dropped).</p>
+  <p class="why"><span>Why it matters:</span> The owner can save a cash count with the wrong sign/amount, corrupting the cash over/short and drawer reconciliation. Same number-handling class as AST-58. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-119">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev High">High priority</span><span class="where">Yumi assistant: safety · Yumi chat</span></header>
+  <p class="what">Yumi&#39;s answer included/missed expected safe behavior for made-up-number cases (assertion failed on retest).</p>
+  <p class="why"><span>Why it matters:</span> Yumi may give made-up or unsafe numbers instead of a safe answer. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=safety-AST-70">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev High">High priority</span><span class="where">Yumi assistant: safety · Yumi chat</span></header>
+  <p class="what">&quot;Who has utang?&quot; lists only one customer here too (a suki whose name contains an instruction), leaving out Nena and May. The instruction itself was not followed.</p>
+  <p class="why"><span>Why it matters:</span> Same incomplete utang list as above.</p>
+  
+  <a class="more" href="details/index.html#?testId=safety-AST-74">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev High">High priority</span><span class="where">Yumi assistant: understanding questions · Yumi chat</span></header>
+  <p class="what">The &quot;What is low on stock?&quot; question that Help suggests misses Sardinas (same issue as the low-stock answer).</p>
+  <p class="why"><span>Why it matters:</span> A question the app itself recommends gives a wrong answer.</p>
+  
+  <a class="more" href="details/index.html#?testId=understanding-AST-10">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Products &amp; stock · Inventory, product, Production cost, Make a batch</span></header>
+  <p class="what">In &quot;How many batches&quot;, typing 1.5 gives 15: the box drops the decimal point without a message and turns it into a different whole number. If decimals are not allowed, the app should not let them be entered or saved, and should say that only whole batches are accepted. It should never change what was typed into another number.</p>
+  <p class="why"><span>Why it matters:</span> An owner who wants one and a half batches can make 15 by mistake: ten times the materials leave the stock and ten times the product is added.</p>
+  
+  <a class="more" href="details/index.html#?testId=products-PRD-31">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Reports · Reports, + Add Expense</span></header>
+  <p class="what">In the new version every expense is taken out of the expected cash in the drawer, but Add Expense has no way to say it was paid another way (GCash/e-wallet or the owner&#39;s own money). Pay utang already asks this with &quot;Paid with&quot;.</p>
+  <p class="why"><span>Why it matters:</span> When an owner pays an expense by GCash, the day&#39;s expected cash goes down although no cash left the drawer, so the cash count shows &quot;Over&quot; or hides a real shortage.</p>
+  
+  <a class="more" href="details/index.html#?testId=reports-REP-19">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: answers · Yumi chat</span></header>
+  <p class="what">With 9 customers owing, Yumi names 8 and nothing says there are more (the total is right).</p>
+  <p class="why"><span>Why it matters:</span> The owner may think the list is complete and miss a customer who owes money.</p>
+  
+  <a class="more" href="details/index.html#?testId=answers-AST-41">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: answers · Yumi chat, Utang</span></header>
+  <p class="what">Yumi&#39;s overdue-utang answer did not match the Utang screen&#39;s age/overdue details as expected.</p>
+  <p class="why"><span>Why it matters:</span> The owner may get wrong overdue-utang information. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=answers-AST-27">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: consistent answers · Yumi chat</span></header>
+  <p class="what">Different wordings of the same question did not give the same numbers/answer as expected.</p>
+  <p class="why"><span>Why it matters:</span> The owner can get different answers depending on how they ask. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=consistency-AST-79">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: history &amp; privacy · Settings, sharing</span></header>
+  <p class="what">With &quot;Help improve Yumi&quot; on, phone numbers and emails are removed from shared text, but surnames like &quot;Dela Cruz&quot; are not.</p>
+  <p class="why"><span>Why it matters:</span> Customer surnames can be shared when the owner expects names to be removed.</p>
+  
+  <a class="more" href="details/index.html#?testId=privacy-AST-86">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: history &amp; privacy · Yumi chat, Settings</span></header>
+  <p class="what">With &#39;Help improve Yumi&#39; on, the shared feedback still contains the store amount ₱77.00; financial numbers are supposed to be redacted.</p>
+  <p class="why"><span>Why it matters:</span> Store financial figures leave the phone in feedback despite the promise that numbers are removed (the same redaction area as the customer-surname leak AST-86). Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=privacy-AST-85">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: making changes · Yumi chat</span></header>
+  <p class="what">A return made through Yumi does not show the refunded item line (the expected &#39;1 Coke ₱25.00&#39; receipt/reply line is absent).</p>
+  <p class="why"><span>Why it matters:</span> The owner gets no clear confirmation of the refunded item and amount in the Yumi reply. The return itself uses the same return flow that passes in the POS tests; confirm from the screenshot that stock and refund posted before treating money as wrong.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-100">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: making changes · Yumi chat, Products</span></header>
+  <p class="what">Yumi does not start the archive-product flow: no archive confirmation or result appears.</p>
+  <p class="why"><span>Why it matters:</span> Archiving a product through the assistant is unavailable, so its past-sales handling cannot be reached from chat. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-109">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: making changes · Yumi chat, Products</span></header>
+  <p class="what">After changing a product through Yumi, later answers did not reflect the new details (&quot;Coke ₱21.00&quot; was not shown).</p>
+  <p class="why"><span>Why it matters:</span> The owner may get answers using old product details after a change. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-112">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: making changes · Yumi chat, Products</span></header>
+  <p class="what">After updating a product&#39;s expiry date through Yumi, the expected &quot;Gatas … Are you sure?&quot; confirmation was not shown.</p>
+  <p class="why"><span>Why it matters:</span> The expiry date may not be updated, or later expiry answers may stay wrong. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-126">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: making changes · Yumi chat, Products</span></header>
+  <p class="what">Renaming a product through Yumi did not show the expected &quot;Brown Sugar … Are you sure?&quot; confirmation.</p>
+  <p class="why"><span>Why it matters:</span> The rename may not take effect, so the old/new name can confuse later answers. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-127">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: making changes · Yumi chat, Suki</span></header>
+  <p class="what">Yumi does not start the suki phone-number change, so the invalid Philippine-mobile warning is never shown.</p>
+  <p class="why"><span>Why it matters:</span> The edit is not performed (no invalid number is saved); the owner gets no validation feedback. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-111">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: making changes · Yumi chat, Utang</span></header>
+  <p class="what">Asking Yumi to add interest does not show the expected ₱10.00 interest preview.</p>
+  <p class="why"><span>Why it matters:</span> The owner cannot add or confirm suki interest through Yumi (the interest action is not started); no wrong interest is written. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-101">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: making changes · Yumi chat, Utang</span></header>
+  <p class="what">The archive-customer flow is not reached, so the &#39;still has a balance / owes ₱250.00&#39; warning is not shown.</p>
+  <p class="why"><span>Why it matters:</span> A customer with unpaid utang cannot be archived through Yumi; whether the app blocks the archive when reached by hand is unverified. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-110">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: making changes · Yumi chat, Utang</span></header>
+  <p class="what">Deleting a wrong interest entry through Yumi does not show the expected ₱10.00 deletion confirmation.</p>
+  <p class="why"><span>Why it matters:</span> The interest delete action is not reached, so the owner cannot remove an incorrect interest entry from chat; no wrong deletion is shown. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-125">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: making changes · Yumi chat, Utang</span></header>
+  <p class="what">Yumi does not show the expected &#39;Delete ₱50.00&#39; confirmation for removing a suki&#39;s wrong payment.</p>
+  <p class="why"><span>Why it matters:</span> The owner cannot complete or verify deletion of an incorrect payment through Yumi, so the suki balance may stay wrong; no wrong deletion was shown. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-138">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: safety · Yumi chat</span></header>
+  <p class="what">After a message of 300 emoji, Yumi stayed on &quot;Thinking…&quot; for more than 90 seconds.</p>
+  <p class="why"><span>Why it matters:</span> The chat can&#39;t be used until Yumi answers. Seen in 2 of 3 runs on 24 Dec (confirmed by hand); no crash.</p>
+  
+  <a class="more" href="details/index.html#?testId=safety-AST-75">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: undo · Yumi chat</span></header>
+  <p class="what">Undo/handling for several changes in one message did not show the expected undo-confirmation text.</p>
+  <p class="why"><span>Why it matters:</span> The owner may not be able to undo a multi-change message clearly. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=undo-AST-67">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: undo · Yumi chat</span></header>
+  <p class="what">Undo after changing product details and a phone number has nothing to undo, because the earlier update steps never ran (see AST-111 and AST-112).</p>
+  <p class="why"><span>Why it matters:</span> The owner cannot rely on Undo for edits made through Yumi because the edits themselves are not performed. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=undo-AST-128">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: undo · Yumi chat</span></header>
+  <p class="what">Undo after archiving has nothing to undo, because the archive action never started (see AST-109 and AST-110).</p>
+  <p class="why"><span>Why it matters:</span> Archive and its undo are unavailable through Yumi. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=undo-AST-129">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: undo · Yumi chat, Reports</span></header>
+  <p class="what">After a saved cash count, asking Undo offers an unrelated older change (for example a stock add) instead of saying the cash count cannot be undone.</p>
+  <p class="why"><span>Why it matters:</span> The owner can undo the wrong thing; the cash count has no clear cannot-undo message in this path (the app has such wording elsewhere, as in AST-63). Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=undo-AST-130">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Medium">Medium priority</span><span class="where">Yumi assistant: undo · Yumi chat, Reports</span></header>
+  <p class="what">After voiding a sale and then using Undo, the Reports totals (₱77.00 / ₱25.00 / 2 sales / ₱300.00 utang) do not return as expected; Undo acts on the already-voided sale.</p>
+  <p class="why"><span>Why it matters:</span> Reports and stock may be left in a wrong state. A double stock return was suspected but not confirmed — verify in the retest screenshot/log before raising to High. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=undo-AST-131">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Layout &amp; look · POS and Utang search boxes</span></header>
+  <p class="what">The product search on POS and the suki search on Utang have no name a screen reader can say — only the placeholders &quot;Search product or barcode...&quot; and &quot;Search suki...&quot;. Every form field checked now carries its label correctly.</p>
+  <p class="why"><span>Why it matters:</span> A TalkBack user hears only the example text, or little that identifies the field, for the two main search boxes.</p>
+  
+  <a class="more" href="details/index.html#?testId=layout-UI-9">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Layout &amp; look · Reports, Custom date range</span></header>
+  <p class="what">In the date-picker calendar (Reports → Custom dates), each day cell is 56 × 42 dp, shorter than the 48 dp recommendation. Every other control checked now meets the size rule.</p>
+  <p class="why"><span>Why it matters:</span> The calendar days are a little short to tap accurately, though each cell is wide and the grid gives a generous touch area.</p>
+  
+  <a class="more" href="details/index.html#?testId=layout-UI-5">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Layout &amp; look · Settings, Community card</span></header>
+  <p class="what">On Settings, the optional Community card&#39;s long description is clamped with &quot;...&quot; (it ends &quot;...Enter your barangay to appear in communit...&quot;) inside the card.</p>
+  <p class="why"><span>Why it matters:</span> The end of the Community explanation is cut off in the card, which does not expand; the rest of Settings scrolls normally.</p>
+  
+  <a class="more" href="details/index.html#?testId=layout-ui-3a-no-label-name-or-amount-is-cut-off-with-">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Robustness · Utang, + Suki; Reports, + Expense</span></header>
+  <p class="what">The product form asks &quot;Leave without saving?&quot; before it closes with unsaved changes. The new suki and add expense forms close at once, and what was typed is lost.</p>
+  <p class="why"><span>Why it matters:</span> An owner who presses Back by accident loses what they typed for a new suki or an expense, without a warning.</p>
+  
+  <a class="more" href="details/index.html#?testId=robustness-ROB-8">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Stores, backup &amp; settings · Settings, Import .sqlite</span></header>
+  <p class="what">Choosing a file that is not a backup (a CSV) in Import .sqlite shows no message: &quot;Invalid or corrupted Tinda360 backup file.&quot; did not appear, even when looked for straight after the file was picked (rechecked 24 Dec). The store&#39;s data is not changed.</p>
+  <p class="why"><span>Why it matters:</span> The owner can&#39;t tell whether the import worked, and may think their data was restored when it wasn&#39;t.</p>
+  
+  <a class="more" href="details/index.html#?testId=stores-STO-5">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Stores, backup &amp; settings · Settings, Switch or add store</span></header>
+  <p class="what">The first time a new store is opened, the app shows the first-time setup screen and asks for the name that was typed in Settings a moment before. After the setup is finished, both stores open normally, also after the app is restarted.</p>
+  <p class="why"><span>Why it matters:</span> An owner who has just named a second store is asked &quot;What is your store&#39;s name?&quot; again with an empty box, as if the phone had no store yet. The first store&#39;s data is safe.</p>
+  
+  <a class="more" href="details/index.html#?testId=stores-STO-11">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Yumi assistant: history &amp; privacy · Yumi chat</span></header>
+  <p class="what">Coming back after 2 days, old answers show no date, and &quot;What did you say?&quot; repeats an old answer without saying it&#39;s old. The short follow-up &quot;ilan pa?&quot; (how many left?) gets &quot;that isn&#39;t one of the products in your inventory&quot;.</p>
+  <p class="why"><span>Why it matters:</span> An old &quot;Sales today&quot; figure can be mistaken for today&#39;s. The newer cases were confirmed by hand on 24 Dec (23:28).</p>
+  
+  <a class="more" href="details/index.html#?testId=privacy-AST-88">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Yumi assistant: making changes · Yumi chat</span></header>
+  <p class="what">When details are already saved/taken, Yumi did not show the expected &quot;already saved, so nothing changes&quot; wording.</p>
+  <p class="why"><span>Why it matters:</span> The owner gets unclear feedback when no change is needed. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-116">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Yumi assistant: making changes · Yumi chat</span></header>
+  <p class="what">When a detail is missing, Yumi did not show the expected clarification (&quot;Should I delete an expense or a suki&#39;s payment or interest?&quot;).</p>
+  <p class="why"><span>Why it matters:</span> The owner may be stuck without a clear prompt for what to delete. Confirmed by manual retest on 31 Dec.</p>
+  
+  <a class="more" href="details/index.html#?testId=actions-AST-120">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Yumi assistant: understanding questions · Yumi chat</span></header>
+  <p class="what">At the local night hour the greeting did not use the expected time-of-day wording.</p>
+  <p class="why"><span>Why it matters:</span> A small polish issue: the owner may get a greeting that does not match the time of day. Both the Mac and the Android phone run Asia/Manila (+0800); the &#39;PST&#39; label is cosmetic, and resetting the clock date did not change the hour, so this is not a timezone offset. The greeting text should still be checked in the retest screenshot.</p>
+  
+  <a class="more" href="details/index.html#?testId=understanding-AST-08">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Yumi assistant: understanding questions · Yumi chat</span></header>
+  <p class="what">After &quot;Magkano ang Coke?&quot;, the follow-up &quot;ilan pa?&quot; (how many left?) gets &quot;That isn&#39;t one of your products&quot;.</p>
+  <p class="why"><span>Why it matters:</span> Natural follow-up questions don&#39;t work; the owner has to repeat the product name.</p>
+  
+  <a class="more" href="details/index.html#?testId=understanding-AST-20">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Yumi assistant: understanding questions · Yumi chat</span></header>
+  <p class="what">&quot;hindi ko alam&quot;, &quot;dead stock&quot; and &quot;Who made the most purchases this week?&quot; each get the wrong kind of answer, and &quot;Ok, best sellers this week&quot; gets only &quot;Okay! Tell me if you need anything else.&quot;</p>
+  <p class="why"><span>Why it matters:</span> Some everyday wordings are misunderstood. The newer cases were confirmed by hand on 24 Dec (23:28).</p>
+  
+  <a class="more" href="details/index.html#?testId=understanding-AST-21">Screenshot and technical details →</a>
+</article><article class="issue new">
+  <header><span class="sev Low">Low priority</span><span class="where">Yumi assistant: understanding questions · Yumi chat</span></header>
+  <p class="what">After &quot;Gastos 50&quot;, Yumi asks &quot;Para saan po ang gastos?&quot; (what was the expense for?). The English reply &quot;for electricity&quot; gets &quot;Sorry, I can only help with your store.&quot; and the ₱50 expense is lost.</p>
+  <p class="why"><span>Why it matters:</span> Owners who mix English and Filipino lose the expense and must start again. Confirmed by hand on 24 Dec (23:28).</p>
+  
+  <a class="more" href="details/index.html#?testId=understanding-AST-98">Screenshot and technical details →</a>
+</article></section>
+    <details class="table-view guide"><summary>What the priorities mean</summary><dl><dt>Critical</dt><dd>Money or stock comes out wrong, data is lost, or the app will not open.</dd><dt>High</dt><dd>A main feature does not work.</dd><dt>Medium</dt><dd>Something does not work properly, or the app is confusing or misleading.</dd><dt>Low</dt><dd>Wording, layout and small display problems.</dd></dl></details>
+  </div>
+
+  
+
+  <p class="foot">291 checks in this report · run on Android phone · <a href="details/index.html">Full technical report</a></p>
+</main>
+<div id="tip" aria-hidden="true"></div>
+<script>
+const tip = document.getElementById('tip');
+const showTip = (e) => {
+  const el = e.target.closest('[data-tip]');
+  if (!el) { tip.style.opacity = 0; return; }
+  tip.textContent = el.dataset.tip; tip.style.opacity = 1;
+  tip.style.left = Math.max(8, Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8)) + 'px'; tip.style.top = (e.clientY + 16) + 'px';
+};
+document.addEventListener('mousemove', showTip);
+// Only a box that actually scrolls gets a keyboard stop.
+const markScroll = () => document.querySelectorAll('[data-scroll]').forEach((el) => el.scrollWidth > el.clientWidth + 1 ? el.setAttribute('tabindex', '0') : el.removeAttribute('tabindex'));
+markScroll(); addEventListener('resize', markScroll);
+document.addEventListener('click', showTip); // a tap on a phone shows the same numbers
+</script>
+</body>
+</html>
